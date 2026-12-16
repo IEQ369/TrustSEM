@@ -33,3 +33,6 @@
 2026-12-16T00:26:56	trabajo-3.19/candidatos/mimo_nosup_v2.py	interno	MAE=12.22
 2026-12-16T00:28:14	trabajo-3.19/candidatos/mimo_nosup_v2.py	interno	MAE=12.06
 2026-12-16T00:30:05	borradores/mimo_c_nosup/candidato.py	interno	MAE=11.84
+2026-12-16T00:51:53	trabajo-3.19/candidatos/claude_code_r2.py	EXTERNO	MAE=11.82
+2026-12-16T00:52:42	trabajo-3.19/candidatos/claude_code_r2.py	EXTERNO	MAE=11.13
+2026-12-16T00:53:44	trabajo-3.19/candidatos/mimo_nosup_v2.py	EXTERNO	MAE=12.01

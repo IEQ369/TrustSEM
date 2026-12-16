@@ -11,7 +11,7 @@ Proyecto TrustSEM, reto 3.19 "Know when to stop" (Microscopy Hackathon 3). Respo
 - No cambies `AGENTS.md`, `ARQUITECTURA.md`, `ESTADO.md`, `trabajo-3.19/`, `equipo/`, `datos/` ni carpetas de otras personas, salvo que la persona coordinadora lo pida.
 
 ## Reglas del experimento
-- Ejecuta el banco **siempre con `--interno`**. La evaluación externa (sin esa opción) es de una sola vez y la decide la persona coordinadora.
+- Ejecuta el banco **siempre con `--interno`**. La evaluación externa (sin esa opción) **ya se ejecutó**: no la repitas ni ajustes nada con sus resultados.
 - Nunca ajustes nada usando las máscaras del espécimen retenido.
 - Antes de ejecutar un experimento, escribe la hipótesis y qué resultado la refutaría. Máximo 5 ejecuciones por candidato.
 - No presentes como logro diferencias de 1–2 pp: con 3 especímenes pueden ser ruido.

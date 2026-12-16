@@ -28,3 +28,5 @@
 - Origen: observación POST-HOC en el interno (MiMo 12,01 -> 7,18; B 13,96 -> 14,02).
 - Se sostiene solo si MiMo-promedio es < 14,26 (constante externa), < MiMo por región y mejora >= 2 pp a B-promedio.
 - Criterio de fallo de MiMo por región: MAE > 14,26 = no transfiere. n efectivo = 3.
+
+## Ejecutado el 2026-12-16 ~00:55, una vez cada corrida. Resultados: RESULTADOS-EXTERNOS.md

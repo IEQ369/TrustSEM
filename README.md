@@ -4,7 +4,7 @@
 Medimos la **fracción de área de carburo eutéctico** en imágenes SEM de hierro fundido con alto cromo, con un coste por cada imagen pedida.
 Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.com/DL4EM/michack3-reliable-sem).
 
-*English summary: team workspace for challenge 3.19. A pixel random forest estimates carbide fraction; so far no acquisition gate beats random upgrades, and the main limitation is transfer across specimens. Work in progress; the final held-out evaluation has not been run.*
+*English summary: team workspace for challenge 3.19. A pixel random forest estimates carbide fraction; so far no acquisition gate beats random upgrades, and the main limitation is transfer across specimens. Held-out result (run once): 11.8 pp vs 14.3 pp for the training-mean constant; not fully independent, n = 3 specimens.*
 
 ## Empieza aquí
 | Quiero... | Voy a |
