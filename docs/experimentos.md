@@ -13,6 +13,8 @@
 | Puerta por ambigüedad del bosque (preregistrada) | 13,44 vs azar 13,51 ± 0,21 | refutada |
 | SE+BSE como rasgos (preregistrada) | 14,81 | refutada |
 | Corrección de prevalencia EM (preregistrada) | 17,46 | refutada |
+| No supervisado: GMM por imagen, B elige el grupo (MiMo) | 12,01 (semillas 12,02–12,22) | cumple el criterio por muy poco; secundario |
+| Adaptación a la imagen con pseudo-etiquetas (MiMo) | 13,93 a 14,75 | no aporta |
 
 **IoU de B** — dentro del espécimen 0,69 (error 7,2 pp) vs cruzado 0,59 (14,0 pp); con BSE cara 0,73 (5,5) vs 0,62 (13,2).
 

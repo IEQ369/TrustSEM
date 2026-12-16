@@ -24,3 +24,4 @@ Compara tu `MAE(todas)` con los controles que imprime. Sesión corta: máximo ~8
 ## Actualización 2026-12-16 (preregistrado, no reintentar)
 - IoU B: intra-espécimen 0,69 (error 7,2 pp) vs cruzado 0,59 (14,0 pp) -> el problema es transferir entre especímenes.
 - SE+BSE como rasgos: 14,81 pp (refutado). Corrección de prevalencia EM: 17,46 pp (refutado).
+- No supervisado de MiMo (GMM por imagen, B elige grupo): 12,01 pp (semillas 12,02-12,22); AsCast 19,4, sigue mal las regiones. Secundario en el externo.
