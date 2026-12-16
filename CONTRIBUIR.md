@@ -9,8 +9,8 @@ Si quieres, renombra tu carpeta con tu nombre o apodo (recuerda que el repositor
 
 ## Con git
 ```bash
-git clone https://github.com/IEQ369/mh3-know-when-to-stop.git
-cd mh3-know-when-to-stop
+git clone https://github.com/IEQ369/TrustSEM.git
+cd TrustSEM
 # ...trabaja en tu carpeta...
 git pull --rebase
 git add aportes/persona-1

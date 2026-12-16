@@ -1,4 +1,4 @@
-# Know when to stop — Microscopy Hackathon 3 (reto 3.19)
+# TrustSEM — Know when to stop (Microscopy Hackathon 3, reto 3.19)
 ¿Puede un flujo de microscopía saber cuándo su medición es fiable y cuándo conviene pedir otra imagen?
 
 Medimos la **fracción de área de carburo eutéctico** en imágenes SEM de hierro fundido con alto cromo, con un coste por cada imagen pedida.
