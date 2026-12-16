@@ -8,6 +8,7 @@ pip install -e repos/michack3-reliable-sem scikit-learn scipy
 unzip datos/datos_procesados.zip -d repos/michack3-reliable-sem/data/
 EXTRA=0 python trabajo-3.19/harness.py trabajo-3.19/candidatos/claude_code_r2.py --interno   # B, ≈13,96
 ```
+- Todo lo final de una vez: `python trabajo-3.19/reproducir.py` (tabla por región, comparadores oficiales y gráfico).
 - Usa siempre `--interno`. **Sin esa opción corre la evaluación externa, que es de una sola vez.**
 - `claude_code_r2.py` reutiliza los rasgos del candidato B propuesto con MiMo (`otros-candidatos/mimo/`).
 - `EXTRA=1` necesita además el dataset completo (ver `datos_extra.py`).
