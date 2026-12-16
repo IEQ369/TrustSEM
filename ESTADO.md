@@ -1,4 +1,4 @@
-# Estado del proyecto (actualizado: 16 dic 2026, madrugada, Bolivia)
+# Estado del proyecto (actualizado: 16 dic 2026, tarde, Bolivia)
 **Entrega oficial:** jueves 17 dic 23:59 EST (viernes 00:59 Bolivia). **Meta interna:** jueves 20:00 Bolivia.
 
 ## Resultado final (evaluación externa, ejecutada una vez)
@@ -28,13 +28,17 @@ Para regenerar la tabla por región y el gráfico: `python trabajo-3.19/reproduc
 Ninguna regla para decidir cuándo pedir la imagen cara superó a elegir al azar.
 Con solo 3 especímenes, las diferencias de 1–2 pp no están demostradas.
 
+**Abstenerse por riesgo (16 dic):** con la BSE cara, rechazar la mitad más dudosa baja el error interno de 13,2 a 8,2 pp,
+pero sobre todo porque elige la muestra fácil. No detecta qué medición concreta está mal. Siguiente paso: buscar una señal
+que distinga imágenes dentro de una misma muestra.
+
 **Sobre el 12,01:** gana sobre todo en un espécimen, pierde en AsCast y es la mejor de varias variantes. No es el método principal.
 
 ## Pendiente
 - [x] Evaluación externa, una sola vez
 - [x] Gráfico error–coste–cobertura (SaulCr0c0)
 - [ ] Hoja de imágenes y observaciones (equipo)
-- [ ] Resumen de 1–2 páginas ([borrador](aportes/coordinacion/borradores/))
+- [ ] Resumen de 1–2 páginas ([borrador del 16 dic](aportes/coordinacion/borradores/SUMMARY_EN.md), sin revisar)
 - [ ] Video de ~2 minutos (borrador de guion)
 - [ ] Notebook ejecutable final
 
