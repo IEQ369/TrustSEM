@@ -38,13 +38,13 @@ def main():
     # Curva al azar: mejorar k regiones elegidas al azar (semillas 0-19)
     ks = np.arange(0, n + 1); medias, sds, costes = [], [], []
     for k in ks:
-        maes = []
+        maes, cs = [], []
         for s in range(20):
             rng = np.random.default_rng(s); sel = rng.permutation(n)[:k]
             e = e_b.copy(); c = c_b.copy(); e[sel] = e_a[sel]; c[sel] = c_a[sel]
-            maes.append(e.mean()); 
+            maes.append(e.mean()); cs.append(c.mean())
         medias.append(np.mean(maes)); sds.append(np.std(maes))
-        costes.append((c_b.sum() + (c_a - c_b)[:k].sum()) / n)  # coste medio aprox. (todas las regiones cuestan igual por vista)
+        costes.append(np.mean(cs))  # coste real de las regiones sorteadas (no todas cuestan igual)
     medias, sds = np.array(medias), np.array(sds)
     fig, ax = plt.subplots(figsize=(9, 6))
     ax.plot(costes, medias, "-", color="gray", label="mejoras al azar (media de 20 semillas)")
