@@ -88,17 +88,28 @@ lineas += ["", f"Constante (media de entrenamiento): {n5c}/12 dentro de 5 pp.",
            "El externo no es independiente (el desarrollo usó los 3 especímenes). n efectivo = 3."]
 (SALIDA / "comparadores.md").write_text("\n".join(lineas) + "\n")
 
-fig, ax = plt.subplots(figsize=(10, 6.2))
-ax.plot(curva[:, 0], curva[:, 1], color="0.35", label="B + mejoras al azar (20 semillas, ±1 desv.)")
-ax.fill_between(curva[:, 0], curva[:, 1] - curva[:, 2], curva[:, 1] + curva[:, 2], color="0.7", alpha=0.35)
-ax.axhline(oficiales["training_mean"]["mae_pp"], ls="--", color="k", label="media de entrenamiento")
-for nombre, (err, coste, _) in nuestros.items():
-    ax.scatter(coste, err, s=110, zorder=3, label=f"{nombre}: {err:.2f}")
-for nombre, etiqueta in [("always_low", "siempre bajo (Otsu)"), ("always_high", "siempre alto (Otsu)"),
-                         ("random_upgrade", "azar (Otsu)"), ("quality_gate", "puerta de calidad (Otsu)")]:
-    ax.scatter(oficiales[nombre]["cost_proxy"], oficiales[nombre]["mae_pp"], marker="x", s=80, label=f"{etiqueta}: {oficiales[nombre]['mae_pp']:.2f}")
-ax.set_xscale("log"); ax.set_xlabel("coste medio por región (proxy dwell × píxeles)"); ax.set_ylabel("error de la fracción (pp)")
-ax.set_title("Evaluación externa: error vs coste (cobertura 100 %; 3 especímenes, no independiente)")
-ax.legend(fontsize=8, ncol=2); fig.tight_layout(); fig.savefig(SALIDA / "error_coste.png", dpi=150)
+TEXTOS = {
+    "error_coste.png": ["B + mejoras al azar (20 semillas, ±1 desv.)", "media de entrenamiento",
+                        ["B BSE barata (principal)", "B BSE cara", "No supervisado"],
+                        ["siempre bajo (Otsu)", "siempre alto (Otsu)", "azar (Otsu)", "puerta de calidad (Otsu)"],
+                        "coste medio por región (proxy dwell × píxeles)", "error de la fracción (pp)",
+                        "Evaluación externa: error vs coste (cobertura 100 %; 3 especímenes, no independiente)"],
+    "error_vs_cost.png": ["forest + random upgrades (20 seeds, ±1 sd)", "training mean",
+                          ["our forest, cheap view (primary)", "our forest, expensive view", "unsupervised"],
+                          ["always cheap (Otsu)", "always expensive (Otsu)", "random upgrade (Otsu)", "quality gate (Otsu)"],
+                          "mean cost per region (proxy: dwell × pixels)", "fraction error (pp)",
+                          "Held-out error vs cost (100% coverage; 3 specimens, not independent)"],
+}
+for archivo, (t_azar, t_media, t_nuestros, t_starter, t_x, t_y, t_titulo) in TEXTOS.items():
+    fig, ax = plt.subplots(figsize=(10, 6.2))
+    ax.plot(curva[:, 0], curva[:, 1], color="0.35", label=t_azar)
+    ax.fill_between(curva[:, 0], curva[:, 1] - curva[:, 2], curva[:, 1] + curva[:, 2], color="0.7", alpha=0.35)
+    ax.axhline(oficiales["training_mean"]["mae_pp"], ls="--", color="k", label=t_media)
+    for nombre, (err, coste, _) in zip(t_nuestros, nuestros.values()):
+        ax.scatter(coste, err, s=110, zorder=3, label=f"{nombre}: {err:.2f}")
+    for nombre, etiqueta in zip(["always_low", "always_high", "random_upgrade", "quality_gate"], t_starter):
+        ax.scatter(oficiales[nombre]["cost_proxy"], oficiales[nombre]["mae_pp"], marker="x", s=80, label=f"{etiqueta}: {oficiales[nombre]['mae_pp']:.2f}")
+    ax.set_xscale("log"); ax.set_xlabel(t_x); ax.set_ylabel(t_y); ax.set_title(t_titulo)
+    ax.legend(fontsize=8, ncol=2); fig.tight_layout(); fig.savefig(SALIDA / archivo, dpi=150); plt.close(fig)
 print("\n".join(lineas))
 print("salidas en", SALIDA.relative_to(RAIZ))
