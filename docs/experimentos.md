@@ -16,6 +16,11 @@
 | No supervisado: GMM por imagen, B elige el grupo (MiMo) | 12,01 (semillas 12,02–12,22) | cumple el criterio por muy poco; secundario |
 | Adaptación a la imagen con pseudo-etiquetas (MiMo) | 13,93 a 14,75 | no aporta |
 | Regla de corte fijo aprendido (preregistrada) | 22,14 | refutada: el corte ideal depende del espécimen |
+| Abstenerse por riesgo, BSE barata (50 % de cobertura) | 12,37 vs azar 13,96 | no sirve (p 0,23) |
+| Abstenerse por riesgo, BSE cara (50 % de cobertura, 4 semillas) | 8,1–8,3 vs azar 13,1–13,5 | pasa, pero reconoce sobre todo la muestra fácil |
+| Lo mismo, permutando el riesgo dentro de cada muestra | 8,16 vs 9,20 | no pasa (p 0,16–0,27): no detecta mediciones malas |
+
+Detalle: [preregistro del riesgo](../trabajo-3.19/PREREGISTRO-RIESGO.md) (`python trabajo-3.19/diagnostico_riesgo.py`).
 
 **Diagnóstico con máscaras (no alcanzable):** con el mejor corte por imagen, 4,1 pp (brillo) / 6,0 (B cruzado) / 2,5 (B mismo espécimen).
 

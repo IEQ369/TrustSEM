@@ -36,3 +36,6 @@
 2026-12-16T00:51:53	trabajo-3.19/candidatos/claude_code_r2.py	EXTERNO	MAE=11.82
 2026-12-16T00:52:42	trabajo-3.19/candidatos/claude_code_r2.py	EXTERNO	MAE=11.13
 2026-12-16T00:53:44	trabajo-3.19/candidatos/mimo_nosup_v2.py	EXTERNO	MAE=12.01
+2026-12-16T13:32:58	trabajo-3.19/candidatos/claude_code_r2.py	interno	MAE=13.45
+2026-12-16T13:34:02	trabajo-3.19/candidatos/claude_code_r2.py	interno	MAE=13.11
+2026-12-16T13:35:08	trabajo-3.19/candidatos/claude_code_r2.py	interno	MAE=13.18
