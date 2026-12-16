@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+.env.*
+opencode.json
+salida_t*/
+*.npy
+processed/
+*.zip
+!datos/datos_procesados.zip
