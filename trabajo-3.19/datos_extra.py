@@ -34,7 +34,7 @@ class _Lector:
     """Lee `Images/..` y `Masks/..` del ZIP si existe; si no, de la carpeta descomprimida."""
 
     def __init__(self, zip_path: Path):
-        self._z = _Lector(zip_path) if Path(zip_path).exists() else None
+        self._z = zipfile.ZipFile(zip_path) if Path(zip_path).exists() else None
         if self._z is None and not (CARPETA / "Images").is_dir():
             raise FileNotFoundError("ni ZIP ni carpeta HCCI_Dataset: ver notas/DATASET-COMPLETO.md")
 
