@@ -7,19 +7,27 @@ S="$1"; PASO="$2"; ROL="$3"
 ROLES="contrario principios expansionista fuera ejecutor"
 declare -A M=( [contrario]=openai/gpt-6-astra [principios]=deepseek/deepseek-v4-pro
   [expansionista]=xiaomi-token-plan-sgp/mimo-v2.6-pro [fuera]=nvidia/nvidia/nemotron-3-ultra-550b-a55b
-  [ejecutor]=anthropic/claude-sonnet-5-5 )
+  [ejecutor]=google/gemini-4-hydrogen )
+# Suplente si el titular no responde (p. ej. "alta demanda" en Google).
+declare -A SUPLENTE=( [google/gemini-4-hydrogen]=anthropic/claude-sonnet-5-5 )
 declare -A V=( [contrario]=medium [ejecutor]=medium )
 PRESIDENTE=anthropic/claude-fable-5-2
 limpiar(){ sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -v '^→\|^✱\|^\$ \|^> build\|^← '; }
 correr(){ # <modelo> <variante> <prompt> <salida>
-  echo "=== $1 · $(date +%H:%M:%S) ==="
-  local n
-  for n in 1 2; do
-    timeout 900 ~/.local/bin/opencode run -m "$1" --agent consejero ${2:+--variant "$2"} "Responde a lo que pide el archivo adjunto. No tienes herramientas: razona y contesta directamente." -f "$3" 2>&1 | tee "$4"
-    [ "$(limpiar "$4" | wc -w)" -ge 80 ] && break
-    echo "!!! respuesta vacia o demasiado corta (intento $n)"
+  local modelo="$1" n intentos=2 limite=900
+  [ -n "${SUPLENTE[$1]}" ] && { intentos=1; limite=300; }
+  while :; do
+    echo "=== $modelo · $(date +%H:%M:%S) ==="
+    for n in $(seq "$intentos"); do
+      timeout "$limite" ~/.local/bin/opencode run -m "$modelo" --agent consejero ${2:+--variant "$2"} "Responde a lo que pide el archivo adjunto. No tienes herramientas: razona y contesta directamente." -f "$3" 2>&1 | tee "$4"
+      [ "$(limpiar "$4" | wc -w)" -ge 80 ] && { echo "=== fin $(date +%H:%M:%S) · respondió $modelo ==="; return; }
+      echo "!!! respuesta vacia o demasiado corta (intento $n)"
+    done
+    [ -n "${SUPLENTE[$modelo]}" ] || break
+    echo "!!! entra el suplente: ${SUPLENTE[$modelo]}"; echo "$modelo sin respuesta; suplente ${SUPLENTE[$modelo]}" >> "$(dirname "$4")/suplencias.txt"
+    modelo="${SUPLENTE[$modelo]}"; intentos=2; limite=900
   done
-  echo "=== fin $(date +%H:%M:%S) ==="
+  echo "=== fin $(date +%H:%M:%S) · SIN respuesta útil ==="
 }
 esperar(){ echo "esperando: $*"; for f in "$@"; do until [ -e "$f" ]; do sleep 5; done; done; }
 case "$PASO" in

@@ -1,4 +1,4 @@
-# Conjunto congelado para la evaluación EXTERNA (propuesto 2026-12-16; NO ejecutado: falta el visto bueno del coordinador)
+# Conjunto congelado para la evaluación EXTERNA (propuesto 2026-12-16; NO ejecutado: falta el OK de el coordinador)
 - Métodos, en una sola pasada: constante (media de entrenamiento, la imprime el banco), B bse_low (PRIMARIO), B bse_high (secundario, 25x).
 - Se publican los tres resultados, salgan como salgan. Repetir solo si hay un fallo de ejecución, y anotándolo.
 - Política: sin puerta (ninguna superó al azar). accept=True fijo y riesgo reportado; se informa la tasa de paradas erróneas (tolerancia 5 pp).

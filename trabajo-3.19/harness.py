@@ -189,6 +189,10 @@ def main(argv=None):
     for p in res["por_espécimen"]:
         print(f"  {p['specimen']:12s} n={p['n']} cobertura={p['cobertura']:.2f} MAE(todas)={p['mae_todas_pp']:.2f} "
               f"mejoras={p['mejoras_bse_high']}")
+    if a.interno:  # solo informa; no cambia ningún resultado (ver senal.py)
+        import senal
+        print(senal.movimiento(filas))
+        print(senal.informe(filas))
     salida = (a.salida or (RAIZ / "trabajo-3.19" / "resultados" / (a.candidato.stem + ("_interno" if a.interno else "_externo")))).resolve()
     salida.mkdir(parents=True, exist_ok=True)
     with (salida / "filas.csv").open("w", newline="") as f:

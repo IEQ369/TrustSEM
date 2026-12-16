@@ -8,7 +8,7 @@ class Metodo:
 ```
 Entorno: `.venvs/sem319/bin/python` (numpy, scipy, scikit-learn; `from reliable_sem.core import normalize, otsu, ThresholdModel`). Sin scikit-image ni PyTorch. **No leas `harness.py`, `core.py` ni candidatos ajenos** salvo que algo falle.
 ## Probar (solo modo interno; el banco cuenta tus ejecuciones, máximo 5)
-`PYTHONDONTWRITEBYTECODE=1 .venvs/sem319/bin/python trabajo-3.19/harness.py borradores/<nombre>/candidato_<nombre>.py --interno --salida borradores/<nombre>`
+`trabajo-3.19/caja.sh <nombre> banco borradores/<nombre>/candidato_<nombre>.py` (caja cerrada; sin `banco` ejecuta tu script libre, sin máscaras)
 Compara tu `MAE(todas)` con los controles que imprime. Sesión corta: máximo ~8 turnos, salidas de comandos ≤30 líneas.
 ## Controles (MAE interno): media de entrenamiento 15,36 · siempre baja 15,67 · siempre alta 14,41 · aleatorio 14,43
 ## Lecciones vigentes (medidas; no las repitas)
@@ -26,3 +26,13 @@ Compara tu `MAE(todas)` con los controles que imprime. Sesión corta: máximo ~8
 - SE+BSE como rasgos: 14,81 pp (refutado). Corrección de prevalencia EM: 17,46 pp (refutado).
 - No supervisado de MiMo (GMM por imagen, B elige grupo): 12,01 pp (semillas 12,02-12,22); AsCast 19,4, sigue mal las regiones. Secundario en el externo.
 - EXTERNO ya ejecutado (no repetir ni ajustar nada con él): B 11,82; B alta 11,13; no supervisado 12,01; constante 14,26. Ver RESULTADOS-EXTERNOS.md.
+- Abstención por riesgo del bosque (PREREGISTRO-RIESGO.md): bse_low 12,37 vs azar 13,96 (p 0,23); bse_high 8,16 vs 13,20, pero
+  permutando dentro de cada muestra 9,20 (p 0,25). No repetir esa señal. Flujo actual: FLUJO.md.
+- B predice casi un número fijo por muestra (dispersión 0,2). Sin normalización por rango (N1): dispersión 1,14 pero 19,06.
+  Resumen de todo por requisito del reto: HALLAZGOS.md.
+- Ronda 3 (detalle en ARBOL.md): promete añadir rasgos sin rango JUNTO a los de rango (12,5-14,0; la predicción sigue mejor
+  a cada imagen, pero AsCast empeora). Ninguna señal de duda nueva funcionó.
+- Unión de ambas (PREREGISTRO-UNION.md): 12,74, AsCast 19,8; no se adopta. Su ambigüedad pasa P5 en 4 semillas (observación
+  sin prerregistrar: falta confirmarla con imágenes nuevas).
+- La duda de la unión NO se confirma en imágenes nuevas (p 0,22; PREREGISTRO-CONFIRMACION.md).
+- Aviso: en bse_low los carburos son MÁS OSCUROS que la matriz en las 12 regiones; no hay inversión de polaridad en AsCast.

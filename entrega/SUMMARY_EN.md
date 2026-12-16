@@ -1,0 +1,66 @@
+# Know when to stop: what a cheap SEM view can and cannot tell you
+
+**Challenge 3.19, Machine Learning for Microscopy Hackathon 3** · Code: https://github.com/IEQ369/TrustSEM
+
+## Question and method
+How large is the eutectic-carbide area fraction in high-chromium cast iron, and is a 25× more expensive view worth
+buying? Data: 12 regions from 3 specimens, with approximate carbide masks. In back-scattered electron (BSE) images the
+Cr-rich carbides look darker than the iron matrix (lower mean atomic number), but grey levels differ between regions.
+A random forest classifies each pixel of the cheap BSE view from 14 multiscale features, each rank-normalized within
+its image. **Policy: stop after the cheap view and accept.** We train on two specimens and test on the third; fixed in
+writing, run once. It is **not independent**: development had already rotated all three specimens.
+
+## Results (fraction error in percentage points, pp; cost is a proxy, dwell × pixels)
+
+| Method (100% coverage) | AsCast | Q980 0h | Q980 9h | Mean | Cost |
+|---|---|---|---|---|---|
+| Constant (training mean) | 17.91 | 8.33 | 16.53 | 14.26 | 0.42 M |
+| **Our forest, cheap view** | 14.85 | 4.53 | 16.07 | **11.82** | 0.42 M |
+| Our forest, expensive view | 17.04 | 3.74 | 12.61 | 11.13 | 10.49 M |
+| Unsupervised clustering (secondary) | 19.38 | 10.42 | 6.21 | 12.01 | 0.42 M |
+
+Starter baselines (Otsu): always cheap 15.67, always expensive 14.41, random upgrade 14.43, quality gate 15.09,
+with abstention 35.33 (accepts 4 of 12). The expensive view costs 25× more for 0.7 pp.
+
+## Main finding: the number follows the training data more than the image
+![Predicted against true carbide fraction](pred_vs_true.png)
+
+- Training on one specimen and testing on the others, predictions within a specimen vary only 0.2 times as much as
+  the truth (B; 0.5 held-out, A). Held-out Pearson is −0.31 and only 3 of 12 regions are within 5 pp.
+- **Why:** rank-normalizing inside each image also removes part of what separates a carbide-rich region from a poor
+  one. Removing it makes predictions move, often the wrong way (error 14.0 → 19.1 pp).
+- **Adding** non-rank features tracks regions better (C, one seed; over 4 seeds correlation 0.62 instead of 0.25,
+  error 12.7) but makes AsCast worse (16.0 → 19.8), so it missed our adoption rule.
+- Pixel overlap with the mask (IoU): 0.69 within a specimen, 0.59 across specimens.
+
+## Extra views and confident errors
+- **Helpful:** Q980 9h overview, Vilella etch: 14.3 → 9.2 pp. **Harmful:** AsCast overview, Nital etch: 10.0 → 14.5.
+- **Confident error:** AsCast detail, Nital etch: predicted 27.6 %, true 62.0 %, risk no higher than the median.
+
+## Can it know when to stop? Not with what we tested
+- Rejecting the riskier half: cheap view 12.4 vs 14.0 pp at random (not distinguishable); expensive view 8.2 vs 13.2,
+  but mostly by picking the **easy specimen**.
+- One signal looked real (ambiguity of model C, noticed afterwards). On 24 images that played no part in choosing it
+  (same specimens, 5 and 20 kV), preregistered: gain 0.9 pp, **p = 0.22. Not confirmed.**
+- Disagreement between views or models, perturbations, predicted shapes and edges, and a quality rule for buying the
+  expensive view gave no stable signal.
+- Nital images were taken at 0.3 µs dwell and Vilella at 0.5 µs: rejecting Nital gives 11.7 pp (p = 0.11), but etching
+  and dwell are confounded.
+
+So we accept everything (9 of 12 held-out answers are off by more than 5 pp) and report the risk **without claiming it
+means confidence**. A real stop rule needs validation on specimens never used in development.
+
+## Exploratory physics of the imaging conditions (dark-pixel threshold, not our forest)
+The full dataset is the **same 12 fields** imaged many times. Mean fraction error of counting dark pixels: BSE 10.7,
+SE 28.4, InLens 32.1 pp. BSE by voltage: 5 kV 18.9, 10 kV 12.4, **20 kV 5.0** (same field and settings: 20 kV beats 10 kV
+in 68% of 92 pairs, only 50% for AsCast). Two different failure modes: etch grooves around carbides (AsCast) and a rough
+dark matrix (quenched specimens). We suggest, as a hypothesis to test, that the "other view" worth asking for is **BSE
+at higher voltage**; the challenge replay does not offer it.
+
+## Effort, reproduction, credits
+79 logged test-bench runs (76 internal, 3 held-out) plus extra checks; the delivered method had 10 internal runs, above
+our own limit of 5. With 12 regions, an isolated good result may be luck. Reproduce: `trabajo-3.19/reproducir.py`
+(table, error–cost plot) and `trabajo-3.19/figura_prediccion.py` (figure above).
+**Team:** IEQ369 (coordination, method, evaluation), SaulCr0c0 (check of evaluation and plots), ErikaCA99 (data and image inspection). Built with AI
+assistants: Claude Code and Claude Fable; candidates or reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and Google
+models. **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo 21931379, CC BY 4.0.
