@@ -18,7 +18,7 @@ flowchart LR
 ## El método principal (B)
 ```mermaid
 flowchart LR
-    I[BSE barata] --> N[Normalizar<br/>percentiles 1-99] --> X[16 rasgos por píxel<br/>suavizados, bordes, textura<br/>pasados a rango 0-1] --> RF[Random forest<br/>120 árboles, clases balanceadas] --> P[Probabilidad por píxel] --> Fr[fraction = píxeles con p > 0.5]
+    I[BSE barata] --> N[Normalizar<br/>percentiles 1-99] --> X[14 rasgos por píxel<br/>suavizados, bordes, textura<br/>pasados a rango 0-1] --> RF[Random forest<br/>120 árboles, clases balanceadas] --> P[Probabilidad por píxel] --> Fr[fraction = píxeles con p > 0.5]
     P --> Ri[risk = promedio de 4p·1-p]
 ```
 B siempre acepta (`accept=True`): ninguna regla de decisión probada superó a elegir al azar, así que no hay puerta activa.
