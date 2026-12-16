@@ -27,8 +27,8 @@ pip install numpy matplotlib
 Los datos están en `../datos/datos_procesados.zip` (44 MB). Descomprímelo: te queda una carpeta `processed/` con `index.json`, `images/` y `labels/`. Son recortes de 1024×1024 ya preparados con la licencia del dataset (CC BY 4.0: Bachmann, Stiefel, Müller, Mücklich, Zenodo 21931379).
 
 ## 4. Tu tarea
-- **Persona 1 (datos e imágenes):** `tarea1-datos/TAREA.md`
-- **Persona 2 (evaluación y gráficos):** `tarea2-evaluacion/TAREA.md`
+- **@ErikaCA99 — datos e imágenes:** [tarea1-datos/TAREA.md](tarea1-datos/TAREA.md)
+- **@SaulCr0c0 — evaluación y gráficos:** [tarea2-evaluacion/TAREA.md](tarea2-evaluacion/TAREA.md)
 
 ## 5. Reglas
 - Trabaja con los scripts tal cual; puedes **mejorarlos** si entiendes qué haces, pero anota qué cambiaste.

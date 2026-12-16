@@ -1,6 +1,5 @@
 # Cómo subir tus avances
-**Regla principal:** trabaja dentro de tu carpeta en `aportes/` (`persona-1`, `persona-2` o `coordinacion`). Así nadie pisa el trabajo de otro.
-Si quieres, renombra tu carpeta con tu nombre o apodo (recuerda que el repositorio es **público**).
+**Regla principal:** trabaja dentro de tu carpeta en `aportes/` (`ErikaCA99`, `SaulCr0c0` o `coordinacion`). Así nadie pisa el trabajo de otro.
 
 ## Opción fácil (sin usar la terminal)
 1. Acepta la invitación que te llega de GitHub (o por correo).
@@ -13,8 +12,8 @@ git clone https://github.com/IEQ369/TrustSEM.git
 cd TrustSEM
 # ...trabaja en tu carpeta...
 git pull --rebase
-git add aportes/persona-1
-git commit -m "persona-1: hoja de imágenes"
+git add aportes/TU_CARPETA
+git commit -m "avance: hoja de imágenes"
 git push
 ```
 
