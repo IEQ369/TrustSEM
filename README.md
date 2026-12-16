@@ -10,6 +10,8 @@ Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.
 | Quiero... | Voy a |
 |---|---|
 | Saber cómo vamos hoy | [ESTADO.md](ESTADO.md) |
+| Ver la arquitectura | [ARQUITECTURA.md](ARQUITECTURA.md) |
+| Dar instrucciones a mi asistente de IA | [AGENTS.md](AGENTS.md) |
 | Entender el problema y el sistema (sin saber ML) | [docs/como-funciona.md](docs/como-funciona.md) |
 | Leer las reglas del reto | [docs/reto.md](docs/reto.md) |
 | Ver qué se probó y con qué resultado | [docs/experimentos.md](docs/experimentos.md) |
