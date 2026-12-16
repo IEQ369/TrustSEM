@@ -15,6 +15,9 @@
 | Corrección de prevalencia EM (preregistrada) | 17,46 | refutada |
 | No supervisado: GMM por imagen, B elige el grupo (MiMo) | 12,01 (semillas 12,02–12,22) | cumple el criterio por muy poco; secundario |
 | Adaptación a la imagen con pseudo-etiquetas (MiMo) | 13,93 a 14,75 | no aporta |
+| Regla de corte fijo aprendido (preregistrada) | 22,14 | refutada: el corte ideal depende del espécimen |
+
+**Diagnóstico con máscaras (no alcanzable):** con el mejor corte por imagen, 4,1 pp (brillo) / 6,0 (B cruzado) / 2,5 (B mismo espécimen).
 
 **IoU de B** — dentro del espécimen 0,69 (error 7,2 pp) vs cruzado 0,59 (14,0 pp); con BSE cara 0,73 (5,5) vs 0,62 (13,2).
 

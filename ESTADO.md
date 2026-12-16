@@ -11,6 +11,10 @@
 
 B mejora a la constante en los 3 especímenes, pero el externo no es totalmente independiente. Ver [detalle y avisos](trabajo-3.19/RESULTADOS-EXTERNOS.md).
 
+**Aviso:** B casi no sigue la verdad región por región (correlación −0,31 en el externo): mejora a la constante sobre todo por el nivel, no porque mida bien cada imagen.
+
+Para regenerar la tabla por región y el gráfico: `python trabajo-3.19/reproducir.py` ([salidas](trabajo-3.19/resultados/reproduccion/)).
+
 ## Banco interno (desarrollo) (banco interno: entrena con 1 espécimen; NO es la evaluación final)
 | Método | Error (pp) | Coste |
 |---|---|---|

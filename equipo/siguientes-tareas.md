@@ -1,4 +1,6 @@
 # Siguientes tareas (16 dic)
+**Nuevo (16 dic):** `python trabajo-3.19/reproducir.py` ya genera tabla por región, comparadores y gráfico base; Saúl, úsalo como punto de partida de tu notebook.
+
 ## @SaulCr0c0 — la tarea 2 está hecha y bien (B = 13,96 / 13,20 comprobado)
 1. Corrige una frase de tus notas: AsCast no es el más difícil para **todos** (A y D fallan más en Q980_0h_WC).
 0. **El externo ya está corrido:** haz el gráfico final con `trabajo-3.19/resultados/externo_*/filas.csv` (tabla en `trabajo-3.19/RESULTADOS-EXTERNOS.md`). No ajustes métodos con él.

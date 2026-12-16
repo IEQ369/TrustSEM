@@ -17,6 +17,7 @@ Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.
 | Ver qué se probó y con qué resultado | [docs/experimentos.md](docs/experimentos.md) |
 | Saber mi tarea | [equipo/README.md](equipo/README.md) |
 | Subir lo que avancé | [CONTRIBUIR.md](CONTRIBUIR.md) |
+| Ver el consejo de IAs | [consejo/](consejo/) |
 | Ejecutar el código | [trabajo-3.19/README.md](trabajo-3.19/README.md) |
 
 ## Carpetas
