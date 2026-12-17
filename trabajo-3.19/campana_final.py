@@ -68,5 +68,5 @@ def e2():
         macro.append((e.mean(), c.mean()))
     print("   macro: N1 %.2f | control %.2f" % tuple(np.mean(macro, axis=0)))
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # (importable: leer, MAGENTA)
     e1(); e2()
