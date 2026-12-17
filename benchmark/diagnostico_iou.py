@@ -68,7 +68,7 @@ for s in especimenes:
         if r["specimen"] != s:
             filas.append({"regimen": "cruzado", "entrena": s, "evalua": r["specimen"], "roi": r["roi"], **medir(m, r)})
 
-salida = AQUI / "resultados" / ("iou_" + "+".join(VISTAS) + ".csv")
+salida = AQUI / "results" / ("iou_" + "+".join(VISTAS) + ".csv")
 with salida.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)
 

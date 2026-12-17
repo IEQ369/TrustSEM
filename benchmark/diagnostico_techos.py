@@ -71,7 +71,7 @@ for vista in ("bse_low", "bse_high"):
             f, lab, i, _ = cache[r["roi"]]
             anotar("Bi", r, *mejor_corte(m2.predict_proba(f[i])[:, 1], lab[i]))
 
-with (AQUI / "resultados" / "techos.csv").open("w", newline="") as fh:
+with (AQUI / "results" / "techos.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)
 for vista in ("bse_low", "bse_high"):
     print(vista)

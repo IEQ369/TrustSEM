@@ -4,7 +4,7 @@ Usage (from any folder):
   python figuras_ronda2.py --processed RUTA/processed --repo RUTA/TrustSEM --out figuras_listas
 
 Reads only: processed/ (images, labels, index.json from data/processed_data.zip),
-benchmark/resultados/externo_B_baja|alta/filas.csv (already produced predictions) and
+benchmark/results/externo_B_baja|alta/filas.csv (already produced predictions) and
 data/kv_examples/. It does NOT run any model or evaluation. Nothing here is tuned.
 Needs numpy, pandas, matplotlib, Pillow. Writes PNG (300 dpi) + PDF per figure and two CSV files.
 Data: HCCI SEM dataset, Bachmann, Stiefel, Mueller, Muecklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0.
@@ -135,7 +135,7 @@ def fig_pairs(R, out):
 
 # ---------------------------------------------------------------- B: representative examples
 def examples_table(repo):
-    U = repo / "benchmark" / "resultados"
+    U = repo / "benchmark" / "results"
     b = pd.read_csv(U / "externo_B_baja" / "filas.csv")
     a = pd.read_csv(U / "externo_B_alta" / "filas.csv")
     m = b[["specimen", "roi", "fraction", "verdad", "error_pp"]].merge(a[["roi", "fraction", "error_pp"]], on="roi", suffixes=("_low", "_high"))
@@ -173,7 +173,7 @@ def fig_examples(R, m, out):
                          "expensive_pred_pct": round(100 * row.fraction_high, 1), "expensive_err_pp": round(row.error_pp_high, 1)})
     fig.text(0.01, 0.006,
              "Left tile of each pair: BSE low dwell (cheap view); right tile: BSE high dwell (expensive view, about 25x cost). White/black line = expert-mask outline (approximate).\n"
-             "Numbers: carbide fraction in %, absolute error in percentage points, from the held-out predictions of the pixel forest (benchmark/resultados/externo_B_baja and externo_B_alta).\n"
+             "Numbers: carbide fraction in %, absolute error in percentage points, from the held-out predictions of the pixel forest (benchmark/results/externo_B_baja and externo_B_alta).\n"
              + CREDIT, fontsize=5.5, color="#444", va="bottom")
     fig.text(0.01, 0.995, "Representative regions: close, far, and what the expensive view changed", fontsize=8.5, weight="bold", va="top")
     save(fig, out, "fig_examples_hits_misses_dwell")

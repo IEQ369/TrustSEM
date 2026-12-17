@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-R = Path(__file__).resolve().parents[2] / "benchmark/resultados"
+R = Path(__file__).resolve().parents[2] / "benchmark/results"
 L = lambda p: list(csv.DictReader(open(p)))
 n1, b, t = L(R / "robustez_n1/filas.csv"), L(R / "robustez/filas.csv"), L(R / "campana_final/e2_b_vs_n1.csv")
 INK, GREY, LIGHT, RUST = "#171717", "#737373", "#D4D4D4", "#A33D2D"

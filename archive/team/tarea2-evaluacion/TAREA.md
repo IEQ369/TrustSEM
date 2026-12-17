@@ -1,7 +1,7 @@
 # Tarea 2 — Evaluación y gráficos
 **Por qué importa:** el reto exige un gráfico **error–coste–cobertura**, una tabla por espécimen y ejemplos de cuándo ayudó una foto extra y de errores "con confianza". Aquí partes de resultados ya calculados por nosotros (no tienes que entrenar nada).
 
-## Qué hay en `resultados/`
+## Qué hay en `results/`
 Un CSV por método, con una fila por región evaluada: `error_pp` (error en pp), `cost` (coste de las fotos pedidas), `risk` (qué tan dudoso lo juzgó el método), `vistas` (qué fotos usó). Son del **banco interno**: cada región aparece **2 veces** (con dos entrenamientos distintos), por eso en los reportes verás nombres como `Región#1` y `Región#2`.
 - `B_vista_baja`, `B_vista_alta`: el estimador principal con la foto barata o la cara.
 - `A_…`, `C_…`, `D_…`, `E_…`: otros métodos que probamos (los de nuestro historial).
@@ -11,7 +11,7 @@ Un CSV por método, con una fila por región evaluada: `error_pp` (error en pp),
 1. Prepara el entorno (ver `../README.md`, sección 3).
 2. Ejecuta:
    ```bash
-   python grafico.py --resultados resultados --salida salida_t2
+   python grafico.py --resultados results --salida salida_t2
    ```
    Crea `error_vs_coste.png`, `tabla_por_especimen.csv` y `casos.md`.
 3. **Revisa que los números tengan sentido** (esto es lo valioso de la tarea): B vista baja debe dar ≈13,96 y B vista alta ≈13,20 en la columna macro_promedio. Si no coinciden, avisa al grupo antes de seguir.

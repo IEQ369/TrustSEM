@@ -10,7 +10,7 @@ import datos_extra
 import unet_u1 as u
 import unet_risk_r1 as d1
 from harness import Dataset, VistaEntrenamiento
-SALIDA = AQUI / "resultados" / "confirmacion_d1"
+SALIDA = AQUI / "results" / "confirmacion_d1"
 
 def medir():
     ds = Dataset(AQUI.parent / "repos/michack3-reliable-sem/data/processed")

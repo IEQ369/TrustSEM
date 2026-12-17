@@ -29,9 +29,9 @@ def spearman(a, b):
 
 
 def main():
-    const = leer(RAIZ / "benchmark/resultados/PLANTILLA_interno/filas.csv")
+    const = leer(RAIZ / "benchmark/results/PLANTILLA_interno/filas.csv")
     cands = {}
-    for p in sorted(RAIZ.glob("benchmark/resultados/*_interno/filas.csv")) + sorted(RAIZ.glob("benchmark/resultados/*_R2-*/filas.csv")) + sorted(RAIZ.glob("benchmark/resultados/claude_code_r2_[as]*/filas.csv")):
+    for p in sorted(RAIZ.glob("benchmark/results/*_interno/filas.csv")) + sorted(RAIZ.glob("benchmark/results/*_R2-*/filas.csv")) + sorted(RAIZ.glob("benchmark/results/claude_code_r2_[as]*/filas.csv")):
         n = p.parent.name.replace("_interno", "")
         if n in {"PLANTILLA", "ejemplo_otsu"}:
             continue

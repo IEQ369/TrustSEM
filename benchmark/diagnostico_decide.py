@@ -15,7 +15,7 @@ import claude_code_decide as dec
 import harness
 import senal
 
-RES = AQUI / "resultados"
+RES = AQUI / "results"
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
 baja = list(csv.DictReader((RES / "figura/interno_base.csv").open()))
 alta = list(csv.DictReader((RES / "claude_code_r2_alta/filas.csv").open()))

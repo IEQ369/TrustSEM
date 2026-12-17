@@ -6,7 +6,7 @@
 **Refuta:** cualquier muestra > 12 pp (empata o pierde con B) o tasa de reserva > 25 %.
 **No hace:** no usa la prueba apartada (la de 12 regiones externas), no ajusta constantes, no elige entre candidatos. Cualquier uso de N1 en la prueba apartada requiere autorización explícita de el responsable del equipo y se declara post-hoc.
 
-## RESULTADO (17 dic ~02:33; ejecutado una vez, 277 imágenes BSE de los mismos 12 campos, `robustez_n1.py`, `resultados/robustez_n1/filas.csv`)
+## RESULTADO (17 dic ~02:33; ejecutado una vez, 277 imágenes BSE de los mismos 12 campos, `robustez_n1.py`, `results/robustez_n1/filas.csv`)
 **Corrección:** arriba cité "B dio 12,1/11,5/12,7" como cifras por muestra; son cifras POR kV (5/10/20). Por muestra B da 14,50 / 6,45 / 15,42 (media 12,13) en esas mismas imágenes.
 | | AsCast | Q980_0h | Q980_9h | media |
 |---|---|---|---|---|

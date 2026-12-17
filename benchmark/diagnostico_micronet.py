@@ -49,9 +49,9 @@ for s in especimenes:
     for r in ds.regions:
         if r["specimen"] != s:
             filas.append({"regimen": "cruzado", "entrena": s, "roi": r["roi"], **medir(m, r)})
-with (AQUI / "resultados/iou_micronet_m1.csv").open("w", newline="") as fh:
+with (AQUI / "results/iou_micronet_m1.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)
-for nombre, ruta in (("B (base)", "resultados/iou_bse_low.csv"), ("MicroNet", "resultados/iou_micronet_m1.csv")):
+for nombre, ruta in (("B (base)", "results/iou_bse_low.csv"), ("MicroNet", "results/iou_micronet_m1.csv")):
     R = list(csv.DictReader((AQUI / ruta).open()))
     for reg in ("intra", "cruzado"):
         g = [x for x in R if x["regimen"] == reg]

@@ -6,7 +6,7 @@
 2. **Instrucciones claras** (`README_notebook.md`, en inglés): versión de Python, comandos exactos para crear el entorno e instalar dependencias, de dónde salen los datos (`data/processed_data.zip` del repo), cuánto tarda y qué debería verse al final. Una persona externa tiene que poder seguirlas sin ayuda: pruébalo tú mismo en una carpeta limpia (o pídele a alguien que no conozca el proyecto que lo intente).
 3. **Google Colab, si es posible:** una primera celda que clone el repo público, instale lo necesario y descomprima los datos. Si no funciona en Colab, anota por qué.
 4. **Lectura automática de resultados:** el notebook lee los CSV desde UNA sola variable (`RESULTS_DIR`) y una función que valide columnas. Los resultados actuales son **provisionales** (pueden cambiar hoy): reemplazar la carpeta de resultados debe bastar para regenerar todas las figuras, sin tocar código.
-   Resultados actuales (carpeta `benchmark/resultados/` del repo): `externo_B_baja/filas.csv` y `externo_B_alta/filas.csv` (vista barata y cara, 12 regiones), `externo_resumen.txt`, `decision_interno.csv`.
+   Resultados actuales (carpeta `benchmark/results/` del repo): `externo_B_baja/filas.csv` y `externo_B_alta/filas.csv` (vista barata y cara, 12 regiones), `externo_resumen.txt`, `decision_interno.csv`.
 5. **Gráficas** (guárdalas como PNG de alta resolución **y** SVG o PDF, con ejes, unidades «pp» y leyendas claras, texto legible a tamaño de columna):
    - error vs coste;
    - error vs cobertura;

@@ -10,7 +10,7 @@ os.environ["EXTRA"] = "0"
 import raiz_n1_fable as n1, datos_extra, harness
 L = lambda p: list(csv.DictReader(open(p)))
 VERDE = (0, 255, 0); MAGENTA = (255, 0, 255)
-salida = AQUI / "resultados/campana_final"; salida.mkdir(parents=True, exist_ok=True)
+salida = AQUI / "results/campana_final"; salida.mkdir(parents=True, exist_ok=True)
 
 def leer(ex, id_):
     with Image.open(io.BytesIO(ex._z.read(f"Images/{id_}.png"))) as im: img = np.asarray(im.convert("RGB"))[..., 0]
@@ -18,7 +18,7 @@ def leer(ex, id_):
     return img, rgb
 
 def e1():
-    rows = [r for r in L(AQUI / "resultados/robustez_n1/filas.csv") if r["fallback"] == "0" and r["voltage"] in ("10", "20")]
+    rows = [r for r in L(AQUI / "results/robustez_n1/filas.csv") if r["fallback"] == "0" and r["voltage"] in ("10", "20")]
     ids = {r["specimen"]: [] for r in rows}
     camp = {}
     for r in rows:

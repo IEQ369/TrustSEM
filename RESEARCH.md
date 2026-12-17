@@ -43,13 +43,13 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 |---|---|---|
 | 14–15 Dec | Challenge released; team of three; starter, data and official rules read; 5 controls reproduced (Otsu, constant…) | `archive/docs/reto.md`, `benchmark/RETO-3.19.md` |
 | 15–16 Dec | Forest **B** and the internal bench; one written rule per idea ("preregistration"); more than 45 stop signals tried by then (over 50 by the end) | `benchmark/ARBOL.md`, `PREREGISTRO-*.md` |
-| 16 Dec evening | **Held-out run, once**: B 11.82 vs constant 14.26; expensive view 11.13 (≈25× the cost) | `RESULTADOS-EXTERNOS.md`, `resultados/externo_*` |
+| 16 Dec evening | **Held-out run, once**: B 11.82 vs constant 14.26; expensive view 11.13 (≈25× the cost) | `RESULTADOS-EXTERNOS.md`, `results/externo_*` |
 | 16 Dec | Exploratory physics (voltage, detector); MicroNet; object filter O1; small U-Net | `PREREGISTRO-MICRONET.md`, `-OBJETOS.md`, `-UNET.md` |
 | 17 Dec, early | Four independent AI agents in isolated copies (Fable, MiMo, DeepSeek, Sonnet+Fable): **N1**, **N6c**, **D1**, fine-tuned U-Net | `archive/agent-reports/agentes-17dic/` |
 | 17 Dec, morning | Our audit: reproduced N1, N6c, the U-Net and D1; I1, I2 refuted; ceiling of the second view; flag | `benchmark/PREREGISTRO-AUTONOMIA.md` |
 | 17 Dec, midday | Three further reviewers (GPT 6.3 astra, Fable, DeepSeek); two last preregistered checks (E1 refuted, E2 partial); research frozen | `archive/agent-reports/agentes-17dic-revision/` |
 | 17 Dec, afternoon | An outside reviewer's issue (#1) verified and its corrections applied | `submission/FROZEN_NUMBERS.md` |
-| 17 Dec, 15:50 | Last check, protocol written first, run once: delivered forest against N1 on the 114 unseen tiles (15.31 vs 7.79 pp; training mean 17.84). Exploratory; the delivered method does not change. Research frozen | `benchmark/PREREGISTRO-AUTONOMIA.md` (section "RESULTADO B"), `resultados/campana_final/e2_b_vs_n1.csv` |
+| 17 Dec, 15:50 | Last check, protocol written first, run once: delivered forest against N1 on the 114 unseen tiles (15.31 vs 7.79 pp; training mean 17.84). Exploratory; the delivered method does not change. Research frozen | `benchmark/PREREGISTRO-AUTONOMIA.md` (section "RESULTADO B"), `results/campana_final/e2_b_vs_n1.csv` |
 
 ## 4. Hypotheses, results and decisions (the ones that changed the story)
 | Idea | Result | Verdict | Source |
@@ -89,5 +89,5 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 The team was new to both machine learning and microscopy, and the repository keeps the material written to learn along the way (in Spanish): `archive/docs/como-funciona.md` (how the system works, without assuming ML), `archive/docs/reto.md` (the challenge rules), `archive/docs/experimentos.md` (what was tried), `archive/team/` (step-by-step task sheets for each member), `archive/contributions/` (each member's work and notes) and `archive/ai-council/` (the councils of AI advisers and their verdicts).
 
 ## 9. Where to look
-Per-idea rules and outcomes: `benchmark/PREREGISTRO-*.md` · tree of the internal bench: `benchmark/ARBOL.md` · findings: `benchmark/HALLAZGOS.md` · independent agents and the audit: `archive/agent-reports/agentes-17dic/` (reports, `MATRIZ_I3.md`) and `…/agentes-17dic-revision/` (three reviewers + our audit) · scripts: `benchmark/*.py` · results: `benchmark/resultados/` · frozen numbers: `submission/FROZEN_NUMBERS.md`.
+Per-idea rules and outcomes: `benchmark/PREREGISTRO-*.md` · tree of the internal bench: `benchmark/ARBOL.md` · findings: `benchmark/HALLAZGOS.md` · independent agents and the audit: `archive/agent-reports/agentes-17dic/` (reports, `MATRIZ_I3.md`) and `…/agentes-17dic-revision/` (three reviewers + our audit) · scripts: `benchmark/*.py` · results: `benchmark/results/` · frozen numbers: `submission/FROZEN_NUMBERS.md`.
 Data: HCCI SEM dataset (Zenodo 10.5281/zenodo.21931379, CC BY 4.0). Starter code: MIT. Pre-trained MicroNet weights (NASA; MIT-licensed, downloaded separately, not redistributed here). AI assistants are declared in the README.

@@ -7,7 +7,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 import adapt_mimo as a, confirmacion as c, datos_extra, harness
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
-salida = AQUI / "resultados/robustez_n6c"; salida.mkdir(parents=True, exist_ok=True)
+salida = AQUI / "results/robustez_n6c"; salida.mkdir(parents=True, exist_ok=True)
 campos = ["specimen","id","voltage","mag","dwell","etching","kind","truth","pred","error_pp","signed_pp"]
 with (salida / "filas.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=campos); w.writeheader()

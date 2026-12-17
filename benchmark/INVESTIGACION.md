@@ -26,7 +26,7 @@ pp = puntos porcentuales de error en la cantidad de carburo. "En el programa" = 
 ## Siguiente paso (sin probar)
 "Dos tonos" como señal de duda del programa · 20 kV como otra vista · quitar surcos y usar lisura · estimar el desfase.
 
-Cómo repetirlo: `patrones.py`, `fisica.py`, `fisica_graficas.py`. Figuras en `resultados/patrones/`.
+Cómo repetirlo: `patrones.py`, `fisica.py`, `fisica_graficas.py`. Figuras en `results/patrones/`.
 
 ## Prueba con MicroNet (16 dic)
 Red preentrenada en microscopía + el mismo bosque: **19,66 frente a 13,96**. Dentro de una muestra funciona (IoU 0,64),

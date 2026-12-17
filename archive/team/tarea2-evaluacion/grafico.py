@@ -1,6 +1,6 @@
 """Tarea 2: gráfico error–coste con controles y mejoras al azar (20 semillas).
-Uso:  python grafico.py --resultados resultados --salida salida_t2
-Necesita: numpy, matplotlib. Lee los CSV de `resultados/` (ya generados por nosotros, banco INTERNO).
+Uso:  python grafico.py --resultados results --salida salida_t2
+Necesita: numpy, matplotlib. Lee los CSV de `results/` (ya generados por nosotros, banco INTERNO).
 """
 import argparse, csv, json
 from pathlib import Path
@@ -23,7 +23,7 @@ def leer(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--resultados", default="resultados")
+    ap.add_argument("--resultados", default="results")
     ap.add_argument("--salida", default="salida_t2")
     a = ap.parse_args()
     R, out = Path(a.resultados), Path(a.salida)

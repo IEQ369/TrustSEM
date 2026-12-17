@@ -56,6 +56,6 @@ for nombre, g in reglas:
     por = {s: np.mean([e for k, e in filas if k == s]) for s in sorted({k for k, _ in filas})}
     print(f"{nombre}: MAE desarrollo {np.mean([e for _, e in filas]):.2f} pp | " + " ".join(f"{k}={v:.1f}" for k, v in por.items()))
 print("B (referencia): 13.96 | AsCast=15.9 Q980_0h_WC=10.5 Q980_9h_AC=15.4")
-with (AQUI / "resultados" / "corte_ideal.csv").open("w", newline="") as fh:
+with (AQUI / "results" / "corte_ideal.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=[k for k in info[0] if k != "img"], extrasaction="ignore")
     w.writeheader(); w.writerows(info)

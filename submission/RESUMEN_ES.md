@@ -67,7 +67,7 @@ El programa puede aceptar, pedir la imagen cara o abstenerse, usando si la foto 
 pruebas internas responde el 54 % y se equivoca 14,3; aceptando todo, 14,0; decidiendo al azar, 13,8. **No funciona
 mejor que el azar** (p = 0,67). Queda como experimental; la medida principal sigue aceptando todo.
 
-![Error frente a cobertura](../benchmark/resultados/error_vs_cobertura.png)
+![Error frente a cobertura](../benchmark/results/error_vs_cobertura.png)
 
 ## Cuánto probamos
 81 ejecuciones registradas (78 internas, 3 de la prueba apartada). Con 12 regiones y tantos intentos, un resultado

@@ -4,7 +4,7 @@ Fecha: 16 dic 2026. Todo el trabajo está en `archive/contributions/SaulCr0c0/`.
 
 ## Qué hice
 1. Ejecuté el script tal cual lo da la tarea (`archive/team/tarea2-evaluacion/grafico.py`) sobre
-   `resultados/` y comprobé el paso 3 de la TAREA: **B vista baja = 13,96** y
+   `results/` y comprobé el paso 3 de la TAREA: **B vista baja = 13,96** y
    **B vista alta = 13,20** en `macro_promedio` de `tabla_por_especimen.csv`. **Coincide.**
 2. Escribí mi versión, `grafico.py`, que genera en `salida_t2/`:
    - `error_vs_coste.png` — gráfico **error–coste–cobertura** (la cobertura es el tamaño
@@ -35,7 +35,7 @@ Fecha: 16 dic 2026. Todo el trabajo está en `archive/contributions/SaulCr0c0/`.
 
 ## Verificado / inferido / desconocido
 - **Verificado:** comprobación 13,96 / 13,20; errores por espécimen; coberturas; errores
-  sobre medidas aceptadas (todo calculado con los CSV de `resultados/`).
+  sobre medidas aceptadas (todo calculado con los CSV de `results/`).
 - **Inferido:** que pagar la foto cara no compensa y que el error lo domina el espécimen.
 - **Desconocido:** cómo puntuará el evaluador oficial el error vs la cobertura (¿sobre las
   medidas aceptadas o sobre todas?); si en el banco externo (2 especímenes de entrenamiento)

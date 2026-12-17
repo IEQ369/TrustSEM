@@ -9,7 +9,7 @@ Genera, a partir de los CSV ya calculados del banco INTERNO (no entrena nada):
 
 Uso:
   python grafico.py [--resultados DIR] [--salida DIR]
-  (por defecto lee ../../team/tarea2-evaluacion/resultados y escribe ./salida_t2)
+  (por defecto lee ../../team/tarea2-evaluacion/results y escribe ./salida_t2)
 
 Qué cambié respecto de archive/team/tarea2-evaluacion/grafico.py:
   1. Nombres legibles en las figuras (diccionario NOMBRES); el nombre del archivo
@@ -57,7 +57,7 @@ COLORES = {
 NOTA_BANCO = "Banco INTERNO: entrena con 1 espécimen; NO es la evaluación final."
 
 RAIZ = Path(__file__).resolve().parents[3]
-DEF_RESULTADOS = RAIZ / "archive/team" / "tarea2-evaluacion" / "resultados"
+DEF_RESULTADOS = RAIZ / "archive/team" / "tarea2-evaluacion" / "results"
 DEF_SALIDA = Path(__file__).resolve().parent / "salida_t2"
 
 

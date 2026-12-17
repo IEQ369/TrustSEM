@@ -12,8 +12,8 @@ from campana_final import leer, MAGENTA
 b.VISTA = "bse_low"
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
 L = lambda p: list(csv.DictReader(open(p)))
-tes = L(AQUI / "resultados/campana_final/e2_teselas.csv")
-salida = AQUI / "resultados/campana_final"; filas = []
+tes = L(AQUI / "results/campana_final/e2_teselas.csv")
+salida = AQUI / "results/campana_final"; filas = []
 for ret in sorted({r["specimen"] for r in tes}):
     m = b.Metodo(); m.fit(harness.VistaEntrenamiento(ds, [r for r in ds.regions if r["specimen"] != ret]))
     ex = datos_extra.DatosExtra({ret}); cache = {}

@@ -3,7 +3,7 @@
 import csv, collections
 from pathlib import Path
 import numpy as np
-R = Path(__file__).resolve().parent / "resultados"
+R = Path(__file__).resolve().parent / "results"
 L = lambda p: list(csv.DictReader(open(p)))
 rng = np.random.default_rng(20261217)
 

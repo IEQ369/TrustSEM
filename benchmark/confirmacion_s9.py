@@ -13,7 +13,7 @@ import datos_extra  # noqa: E402
 import mimo2_s9_sem as s9  # noqa: E402
 from harness import Dataset, VistaEntrenamiento  # noqa: E402
 
-SALIDA = AQUI / "resultados" / "confirmacion_s9"
+SALIDA = AQUI / "results" / "confirmacion_s9"
 
 
 def medir():

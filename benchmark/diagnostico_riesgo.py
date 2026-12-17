@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import spearmanr
 
-RES = Path(__file__).parent / "resultados"
+RES = Path(__file__).parent / "results"
 
 
 def leer(carpeta):

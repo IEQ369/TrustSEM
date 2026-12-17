@@ -15,7 +15,7 @@ equipo y las dejo en español. Si preferís el `NOTAS.md` en inglés, se cambia 
 | `build_notebook.py` | Genera el notebook a partir de las celdas en texto y permite ejecutarlo sin Jupyter (`--run`). Sirve para revisar el notebook en diff y para comprobar que todo corre |
 | `NOTAS.md` | Este archivo |
 
-Todo el notebook lee los resultados **solo** desde `benchmark/resultados/` (`externo_B_baja/filas.csv`,
+Todo el notebook lee los resultados **solo** desde `benchmark/results/` (`externo_B_baja/filas.csv`,
 `externo_B_alta/filas.csv`, `externo_resumen.txt`, `decision_interno.csv`; opcionales `externo_mimo_nosup/filas.csv` y
 `reproduccion/comparadores.md`). Una sola variable (`RESULTS_DIR`) y una función que valida columnas: si falta alguna, dice
 cuál falta. **No ejecuté `harness.py`, ni evaluaciones externas, ni toqué `benchmark/`**: el notebook solo lee los CSV
@@ -23,7 +23,7 @@ guardados.
 
 ## 2. Comprobación cifra por cifra contra `submission/SUMMARY_EN.md`
 
-Todo coincide con los CSV de `benchmark/resultados/`. Verificado con cálculo directo (no copiado del resumen):
+Todo coincide con los CSV de `benchmark/results/`. Verificado con cálculo directo (no copiado del resumen):
 
 | Cifra de SUMMARY_EN.md | Obtenido desde los CSV | ¿Cuadra? |
 |---|---|---|

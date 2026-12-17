@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-R = Path(__file__).resolve().parent / "resultados"
+R = Path(__file__).resolve().parent / "results"
 ESPEC = {"AsCast": ("#2a78d6", "o"), "Q980_0h_WC": ("#1baf7a", "s"), "Q980_9h_AC": ("#eda100", "^")}
 fig, ax = plt.subplots(1, 2, figsize=(10, 5.4), sharex=True, sharey=True)
 for a, ruta, titulo in zip(ax, ("figura/interno_base.csv", "micronet_m1/filas.csv"),

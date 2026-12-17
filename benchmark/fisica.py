@@ -12,7 +12,7 @@ from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter
 RAIZ = Path(__file__).resolve().parent.parent
 DS = RAIZ / "repos/michack3-reliable-sem/data/full/HCCI_Dataset"
 XLSX = RAIZ / "repos/michack3-reliable-sem/data/raw/Metadata_All_Samples.xlsx"
-OUT = RAIZ / "benchmark/resultados/patrones"
+OUT = RAIZ / "benchmark/results/patrones"
 
 
 def otsu(v):

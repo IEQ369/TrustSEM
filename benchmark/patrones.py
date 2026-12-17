@@ -12,7 +12,7 @@ from scipy.ndimage import gaussian_filter
 
 RAIZ = Path(__file__).resolve().parent.parent
 D = RAIZ / "repos/michack3-reliable-sem/data/processed"
-OUT = RAIZ / "benchmark/resultados/patrones"
+OUT = RAIZ / "benchmark/results/patrones"
 OUT.mkdir(parents=True, exist_ok=True)
 ESPEC = {"AsCast": "#2a78d6", "Q980_0h_WC": "#1baf7a", "Q980_9h_AC": "#eda100"}
 FORMA = {"Nital": "o", "Vilella": "^"}

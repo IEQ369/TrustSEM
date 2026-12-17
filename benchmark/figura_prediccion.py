@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-RES = RAIZ / "benchmark" / "resultados"
+RES = RAIZ / "benchmark" / "results"
 ESPEC = {"AsCast": ("#2a78d6", "o"), "Q980_0h_WC": ("#1baf7a", "s"), "Q980_9h_AC": ("#eda100", "^")}
 PANELES = [RES / "externo_B_baja" / "filas.csv", RES / "figura" / "interno_base.csv", RES / "figura" / "interno_union.csv"]
 # (MAE of the "training mean" constant in each protocol)

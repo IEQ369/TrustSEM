@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-RES = RAIZ / "benchmark/resultados"
+RES = RAIZ / "benchmark/results"
 sys.path[:0] = [str(RAIZ / "benchmark"), str(RAIZ / "repos/michack3-reliable-sem/src")]
 import harness  # noqa: E402
 

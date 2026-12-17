@@ -4,7 +4,7 @@
 
 Usage (from the root):  python benchmark/reproducir.py
 This is not a new evaluation: it repeats the frozen held-out runs (CONGELADO.md) to reproduce them,
-without tuning anything and without writing to intentos.log. Outputs in benchmark/resultados/reproduccion/.
+without tuning anything and without writing to intentos.log. Outputs in benchmark/results/reproduccion/.
 """
 import csv
 import json
@@ -22,7 +22,7 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 STARTER = RAIZ / "repos/michack3-reliable-sem"
-SALIDA = AQUI / "resultados" / "reproduccion"
+SALIDA = AQUI / "results" / "reproduccion"
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates")]
 os.environ["EXTRA"] = "0"
 import claude_code_r2 as b

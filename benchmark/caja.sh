@@ -27,14 +27,14 @@ a=(--unshare-all --die-with-parent --new-session --clearenv
    --setenv OMP_NUM_THREADS 4 --setenv OPENBLAS_NUM_THREADS 4 --setenv LOKY_MAX_CPU_COUNT 4)
 [[ "$SEED" =~ ^[0-9]+$ ]] && a+=(--setenv SEED "$SEED")
 # Anything that has already seen the held-out evaluation does not enter the sandbox.
-for x in "$T"/resultados/externo_B_* "$T"/resultados/externo_mimo_nosup "$T"/resultados/reproduccion; do [ -d "$x" ] && a+=(--tmpfs "$x"); done
-for x in "$T"/RESULTADOS-EXTERNOS.md "$T"/HALLAZGOS.md "$T"/CONTEXTO.md "$T"/resultados/externo_resumen.txt; do [ -f "$x" ] && a+=(--ro-bind /dev/null "$x"); done
+for x in "$T"/results/externo_B_* "$T"/results/externo_mimo_nosup "$T"/results/reproduccion; do [ -d "$x" ] && a+=(--tmpfs "$x"); done
+for x in "$T"/RESULTADOS-EXTERNOS.md "$T"/HALLAZGOS.md "$T"/CONTEXTO.md "$T"/results/externo_resumen.txt; do [ -f "$x" ] && a+=(--ro-bind /dev/null "$x"); done
 
 if [ "$MODO" = libre ]; then
   a+=(--tmpfs "$D/data/processed/labels")
   cmd=("$R/.venvs/sem319/bin/python" "$S")
 else
-  a+=(--bind "$T/resultados/intentos.log" "$T/resultados/intentos.log")
+  a+=(--bind "$T/results/intentos.log" "$T/results/intentos.log")
   nombre="${S##*/}"
   cmd=("$R/.venvs/sem319/bin/python" benchmark/harness.py "$S" --interno --salida "borradores/$N/${nombre%.py}")
 fi

@@ -14,7 +14,7 @@ IMPORTS_OK = {"numpy", "scipy", "sklearn", "reliable_sem", "math", "itertools", 
 LLAMADAS_MALAS = {"open", "exec", "eval", "compile", "__import__", "input"}
 ATRIBUTOS_MALOS = {"system", "popen", "run", "Popen", "check_output", "urlopen", "get", "post", "load", "loadtxt",
                    "read_text", "read_bytes", "listdir", "glob", "rglob", "walk"}
-TEXTOS_SOSPECHOSOS = ("AsCast", "Q980", "data/", ".npy", "labels", "resultados", "borradores", "/home/")
+TEXTOS_SOSPECHOSOS = ("AsCast", "Q980", "data/", ".npy", "labels", "results", "borradores", "/home/")
 
 
 def auditar(ruta: Path):

@@ -3,7 +3,7 @@ import csv
 import numpy as np
 from scipy.stats import spearmanr
 
-R = list(csv.DictReader(open("benchmark/resultados/patrones/fisica.csv")))
+R = list(csv.DictReader(open("benchmark/results/patrones/fisica.csv")))
 TXT = {"id", "muestra", "sem", "detector", "ataque", "tipo", "dwell"}
 for r in R:
     for k in r:

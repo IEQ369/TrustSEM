@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.stats import spearmanr
 
-R = list(csv.DictReader(open("benchmark/resultados/patrones/fisica.csv")))
+R = list(csv.DictReader(open("benchmark/results/patrones/fisica.csv")))
 TXT = {"id", "muestra", "sem", "detector", "ataque", "tipo", "dwell"}
 for r in R:
     for k in r:
@@ -56,7 +56,7 @@ for e, c in ESPEC.items():
 a.set_xlabel("qué tan de dos tonos es la imagen (sin máscara)"); a.set_ylabel("error al contar oscuros (pp)")
 a.set_title("BSE: ¿se puede saber sin máscara?", fontsize=10); limpiar(a)
 fig.suptitle("EXPLORATORIO: 774 imágenes del dataset completo; cada punto es una imagen", fontsize=13)
-fig.tight_layout(); fig.savefig("benchmark/resultados/patrones/fisica.png", dpi=125)
+fig.tight_layout(); fig.savefig("benchmark/results/patrones/fisica.png", dpi=125)
 
 print("Spearman medida SIN máscara vs error, dentro de cada muestra x detector x ataque (media de 18 grupos; signo coherente)")
 claves = sorted({(r["muestra"], r["detector"], r["ataque"]) for r in R if r["detector"] in DET})

@@ -194,7 +194,7 @@ def main(argv=None):
         import senal
         print(senal.movimiento(filas))
         print(senal.informe(filas))
-    salida = (a.salida or (RAIZ / "benchmark" / "resultados" / (a.candidato.stem + ("_interno" if a.interno else "_externo")))).resolve()
+    salida = (a.salida or (RAIZ / "benchmark" / "results" / (a.candidato.stem + ("_interno" if a.interno else "_externo")))).resolve()
     salida.mkdir(parents=True, exist_ok=True)
     with (salida / "filas.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)
@@ -202,7 +202,7 @@ def main(argv=None):
     print("guardado en", salida.relative_to(RAIZ) if RAIZ in salida.parents else salida)
     # Log of attempts (written by the bench, not by the models): makes it possible to verify the maximum of 5.
     import datetime
-    reg = RAIZ / "benchmark" / "resultados" / "intentos.log"
+    reg = RAIZ / "benchmark" / "results" / "intentos.log"
     reg.parent.mkdir(parents=True, exist_ok=True)
     with reg.open("a", encoding="utf-8") as f:
         f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')}\t{a.candidato.resolve().relative_to(RAIZ) if RAIZ in a.candidato.resolve().parents else a.candidato}\t{'interno' if a.interno else 'EXTERNO'}\tMAE={res['mae_todas_pp']:.2f}\n")

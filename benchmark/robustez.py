@@ -2,7 +2,7 @@
 """DESCRIPTIVE: the frozen method B against ALL the BSE images of the held-out specimen in the full dataset
 (other voltages, microscopes, magnifications). Trains on the 2 training specimens (10 kV crops) and measures on the third.
 Tunes nothing. The images are the SAME 12 fields under other conditions: it is not an independent test.
-Usage: python benchmark/robustez.py  ->  resultados/robustez/filas.csv"""
+Usage: python benchmark/robustez.py  ->  results/robustez/filas.csv"""
 import csv
 import os
 import sys
@@ -18,7 +18,7 @@ import datos_extra
 import harness
 
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
-salida = AQUI / "resultados/robustez"; salida.mkdir(parents=True, exist_ok=True)
+salida = AQUI / "results/robustez"; salida.mkdir(parents=True, exist_ok=True)
 campos = ["specimen", "id", "sem", "voltage", "mag", "dwell", "etching", "kind", "truth", "pred", "error_pp"]
 with (salida / "filas.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=campos); w.writeheader()

@@ -20,7 +20,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 def cargar():
     out = {}
-    for p in sorted(RAIZ.glob("benchmark/resultados/*_interno/filas.csv")) + sorted(RAIZ.glob("borradores/*/filas.csv")):
+    for p in sorted(RAIZ.glob("benchmark/results/*_interno/filas.csv")) + sorted(RAIZ.glob("borradores/*/filas.csv")):
         nombre = p.parent.name.replace("_interno", "")
         if nombre in {"PLANTILLA", "ejemplo_otsu"}:
             continue

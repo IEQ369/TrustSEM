@@ -3,7 +3,7 @@
 
 ## Qué tienes que hacer
 1. **Comparaciones visuales** de las 12 regiones (o de una selección clara): *BSE low* | *BSE high* | **máscara experta** (la máscara como contorno o superpuesta, no tapando la imagen). Datos: `data/processed_data.zip`.
-2. **Ejemplos representativos** (con la región y el motivo de cada uno): aciertos · errores · regiones donde *high-dwell* ayuda · regiones donde no ayuda. Las predicciones del sistema están en `benchmark/resultados/externo_B_baja/filas.csv` y `externo_B_alta/filas.csv` (columnas `fraction`, `verdad`, `error_pp`).
+2. **Ejemplos representativos** (con la región y el motivo de cada uno): aciertos · errores · regiones donde *high-dwell* ayuda · regiones donde no ayuda. Las predicciones del sistema están en `benchmark/results/externo_B_baja/filas.csv` y `externo_B_alta/filas.csv` (columnas `fraction`, `verdad`, `error_pp`).
 3. **5, 10 y 20 kV (exploratorio):** hay un paquete pequeño ya preparado en `data/kv_examples/` (por espécimen: BSE a 5, 10 y 20 kV del mismo tipo de imagen, y la máscara experta; procedencia en `INDEX.csv`). Compara visualmente contraste, ruido y bordes del carburo. **Solo describe lo que se ve**; no digas todavía por qué ocurre.
 4. **SE vs BSE:** documenta las diferencias visibles (qué se ve mejor en cada detector, dónde el carburo se parece al fondo).
 5. **Figuras científicas limpias** en alta resolución (PNG ≥ 300 dpi y, si puedes, SVG/PDF): sin adornos, escala (barra de escala si la tienes), etiquetas legibles al tamaño del PDF (2 columnas, A4), colores sobrios y distinguibles en escala de grises, cada figura con título corto y leyenda que diga qué se ve.

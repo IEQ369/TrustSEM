@@ -59,9 +59,9 @@ IN_COLAB = "google.colab" in sys.modules
 REPO_URL = "https://github.com/IEQ369/TrustSEM.git"
 
 def find_repo_root(start=Path.cwd()):
-    '''The repository root: the nearest folder that contains benchmark/resultados.'''
+    '''The repository root: the nearest folder that contains benchmark/results.'''
     for p in [start.resolve(), *start.resolve().parents]:
-        if (p / "benchmark" / "resultados").is_dir():
+        if (p / "benchmark" / "results").is_dir():
             return p
     return None
 
@@ -89,7 +89,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 
 # --- THE single variable every result in this notebook is read from -----------
-RESULTS_DIR = Path(os.environ.get("RESULTS_DIR", REPO_ROOT / "benchmark" / "resultados"))
+RESULTS_DIR = Path(os.environ.get("RESULTS_DIR", REPO_ROOT / "benchmark" / "results"))
 FIG_DIR = REPO_ROOT / "submission" / "notebook_figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -804,7 +804,7 @@ md(r"""
 md(r"""
 ## 7. Reproduction, AI use and credits
 
-Everything in this notebook is recomputed from `RESULTS_DIR` (default `benchmark/resultados/`): replacing that folder is
+Everything in this notebook is recomputed from `RESULTS_DIR` (default `benchmark/results/`): replacing that folder is
 enough to regenerate every table and figure. The frozen method and the test bench live in `benchmark/`; the held-out run was
 executed **once** during the project and is not repeated here. The 2-page summary is `submission/TrustSEM-summary.pdf` and
 the full research trail, negative results included, is `RESEARCH.md`.

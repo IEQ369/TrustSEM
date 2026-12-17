@@ -4,7 +4,7 @@ import csv, os, sys
 from pathlib import Path
 import numpy as np
 AQUI = Path(__file__).resolve().parent
-R = AQUI / "resultados"
+R = AQUI / "results"
 rng = np.random.default_rng(20261217)
 L = lambda p: list(csv.DictReader(open(p)))
 

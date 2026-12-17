@@ -81,7 +81,7 @@ picture in section 2.
   Bachmann, Stiefel, Müller, Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379),
   **CC BY 4.0** — cropped and prepared with the official starter (see `data/README.md`).
   The notebook reads the zip directly; it does not need to be unpacked (in Google Colab the first cell unpacks it anyway).
-* **Results** (everything else): `benchmark/resultados/` in this repository, produced by the frozen method running once on
+* **Results** (everything else): `benchmark/results/` in this repository, produced by the frozen method running once on
   the held-out specimen. The notebook reads:
   * `externo_B_baja/filas.csv` — cheap view, one row per region (`specimen, roi, fraction, verdad, error_pp, accept, risk, cost, vistas`)
   * `externo_B_alta/filas.csv` — expensive view, same columns
@@ -96,7 +96,7 @@ Every file is read through one function that **validates the columns** and fails
 ## 5. Pointing the notebook at another results folder
 
 All results are read through the single variable `RESULTS_DIR` in the first code cell (default
-`benchmark/resultados/`, or the value of the environment variable `RESULTS_DIR`). To use new results, either replace the
+`benchmark/results/`, or the value of the environment variable `RESULTS_DIR`). To use new results, either replace the
 contents of that folder or set the variable:
 
 ```bash

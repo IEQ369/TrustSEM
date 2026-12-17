@@ -2,9 +2,9 @@
 Entrega: jue 17 dic 23:59 EST. Meta interna: jue 20:00 Bolivia. Resumen actual: `submission/SUMMARY_EN.md`.
 
 ## @SaulCr0c0 — la tarea 2 está hecha y bien
-1. Comprueba cifra por cifra `SUMMARY_EN.md` contra `benchmark/resultados/` y anota lo que no cuadre.
+1. Comprueba cifra por cifra `SUMMARY_EN.md` contra `benchmark/results/` y anota lo que no cuadre.
 2. Gráfico **error vs cobertura** (aceptar de 25 % a 100 % ordenando por `risk`), con vista barata y cara, desde
-   `resultados/claude_code_r2_R2-1/filas.csv` y `claude_code_r2_alta/filas.csv`, comparado con aceptar al azar.
+   `results/claude_code_r2_R2-1/filas.csv` y `claude_code_r2_alta/filas.csv`, comparado con aceptar al azar.
 3. Galería de dos casos: una vista extra útil y un error con confianza (están listados en el resumen).
 
 ## @ErikaCA99 — tarea 1 entregada, gracias

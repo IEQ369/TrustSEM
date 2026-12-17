@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-RES = RAIZ / "benchmark/resultados"
+RES = RAIZ / "benchmark/results"
 AZUL, VERDE, AMBAR, GRIS, ROJO = "#171717", "#A33D2D", "#4d4d4d", "#4d4d4d", "#555555"   # sober: black, rust red, greys (darkened on 17 Dec so they read well in print)
 plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold",
                      "axes.titlesize": 10.5})

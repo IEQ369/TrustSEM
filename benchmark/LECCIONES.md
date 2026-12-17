@@ -53,13 +53,13 @@ Banco interno (entrena con 1 espécimen, valida en otro). Controles: training_me
 - Copiar el sesgo del enunciado: 3 de 4 candidatos giraron en torno a Otsu porque el prompt lo puso en primer plano. **En la ronda 2 se piden enfoques distintos.**
 
 ## Ronda 2: encargos (cada uno puede LEER las notas y candidatos de la ronda 1; sigue prohibido el modo externo)
-Carpeta de entrega: `borradores/<nombre>_r2/` con `candidato_<nombre>_r2.py` y `NOTAS.md`. **El banco cuenta tus ejecuciones en `benchmark/resultados/intentos.log` (tú no puedes editarlo): máximo 5 por candidato; si pasas de 5, tu resultado no se considera.**
+Carpeta de entrega: `borradores/<nombre>_r2/` con `candidato_<nombre>_r2.py` y `NOTAS.md`. **El banco cuenta tus ejecuciones en `benchmark/results/intentos.log` (tú no puedes editarlo): máximo 5 por candidato; si pasas de 5, tu resultado no se considera.**
 | Nombre | Modelo | Encargo | No hagas |
 | --- | --- | --- | --- |
 | `gpt` | GPT Astra 6.3 | **F**: tomar el estimador de B (`borradores/mimo/candidato_mimo.py`) y combinarlo con contracción hacia la media (peso por cross-fit entre especímenes de entrenamiento); probarlo también sobre `bse_high`. | Riesgos basados en estabilidad del umbral. |
 | `mimo` | MiMo Pro | **B2**: reducir la deriva entre especímenes (otras normalizaciones, rasgos de textura o morfología, sin anclarse al prior del espécimen); **un** cambio por intento para poder atribuir la mejora. | Repetir lo de LECCIONES 1 y 4. |
 | `gemini` | Gemini 4 Hydrogen | **G**: un enfoque distinto al bosque y a Otsu: mezcla gaussiana de 2–3 clases por imagen con un prior aprendido en entrenamiento, o granulometría/morfología del contraste. | Copiar candidatos previos. |
 | `deepseek` | DeepSeek V4 Pro | **H**: **regresión directa de la fracción** desde el histograma de intensidades normalizado por rango (sin segmentar), con regularización fuerte (ridge/PLS) y cross-fit entre especímenes. Familia distinta a G. | Segmentar con umbrales; modelos de riesgo ridge. |
-| `nvidia` | Nemotron 3 Ultra | **Diagnóstico, no candidato**: ¿en qué regiones y vistas falla cada método? ¿existe alguna regla que prediga cuándo `bse_high` ayuda? Solo con los `filas.csv` de `benchmark/resultados/*_interno/` y `borradores/*/filas.csv`. Entrega `DIAGNOSTICO.md`. | Más modelos de riesgo ridge. |
+| `nvidia` | Nemotron 3 Ultra | **Diagnóstico, no candidato**: ¿en qué regiones y vistas falla cada método? ¿existe alguna regla que prediga cuándo `bse_high` ayuda? Solo con los `filas.csv` de `benchmark/results/*_interno/` y `borradores/*/filas.csv`. Entrega `DIAGNOSTICO.md`. | Más modelos de riesgo ridge. |
 | `fable` | Fable 5.2 (con OK de gasto, **después** de que existan los candidatos) | Revisión científica de B, E, F, G, H y de la regla de decisión: sesgo de selección, fugas, qué conclusión es defendible. Entrega `REVISION.md`. | Escribir un candidato nuevo. |
 Regla del ganador (fijada antes de mirar): menor MAE medio que **no empeore frente a la media de entrenamiento en ningún espécimen**; empate → el más barato y simple.

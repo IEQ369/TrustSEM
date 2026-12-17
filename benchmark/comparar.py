@@ -42,7 +42,7 @@ def main():
         lineas += ["", "Controles (MAE pp, interno): " + " · ".join(f"{k}={v:.2f}" for k, v in ctrl_ref.items())]
     texto = "\n".join(lineas)
     print(texto)
-    salida = RAIZ / "benchmark/resultados/comparacion_interna.md"
+    salida = RAIZ / "benchmark/results/comparacion_interna.md"
     salida.write_text("# Comparación interna de candidates\n\n" + texto + "\n", encoding="utf-8")
     print("\nguardado en", salida.relative_to(RAIZ))
 

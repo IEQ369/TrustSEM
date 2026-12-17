@@ -5,7 +5,7 @@ import statistics as st
 import sys
 from pathlib import Path
 
-RES = Path(__file__).parent / "resultados"
+RES = Path(__file__).parent / "results"
 
 for nombre in sys.argv[1:]:
     filas = list(csv.DictReader(open(RES / nombre / "filas.csv")))

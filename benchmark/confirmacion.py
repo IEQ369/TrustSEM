@@ -15,7 +15,7 @@ import claude_code_u1 as u1  # noqa: E402
 import datos_extra  # noqa: E402
 from harness import Dataset, VistaEntrenamiento  # noqa: E402
 
-SALIDA = AQUI / "resultados" / "confirmacion"
+SALIDA = AQUI / "results" / "confirmacion"
 SEMILLAS = (12345, 1, 2, 3)
 SORTEOS = 20000
 

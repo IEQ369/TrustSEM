@@ -25,7 +25,7 @@ Every published number is traced to a file in [`submission/FROZEN_NUMBERS.md`](s
 
 ## Reproduce
 
-The notebook (`submission/TrustSEM_notebook.ipynb`, saved with its outputs) rebuilds every table and figure from the saved results in `benchmark/resultados/`, including the exploratory checks of N1; nothing is trained. It runs in well under a minute.
+The notebook (`submission/TrustSEM_notebook.ipynb`, saved with its outputs) rebuilds every table and figure from the saved results in `benchmark/results/`, including the exploratory checks of N1; nothing is trained. It runs in well under a minute.
 
 ```bash
 git clone https://github.com/IEQ369/TrustSEM && cd TrustSEM

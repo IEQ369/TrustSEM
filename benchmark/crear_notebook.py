@@ -87,7 +87,7 @@ equal-budget random upgrades, learned quality gate) come from the official start
 """)
 code("""
 import csv, mimo_nosup_v2 as nosup
-SAVED = ROOT / "benchmark/resultados"
+SAVED = ROOT / "benchmark/results"
 def run(cls, view="bse_low"):
     b.VISTA = view
     rows, ctrl = harness.evaluar(cls, ds, interno=False)

@@ -1,6 +1,6 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """DESCRIPTIVE: N1 (Fable, frozen constants) against ALL the BSE images of the held-out specimen. Tunes nothing.
-Same 12 fields under other conditions: it is not an independent test. Usage: python benchmark/robustez_n1.py -> resultados/robustez_n1/filas.csv"""
+Same 12 fields under other conditions: it is not an independent test. Usage: python benchmark/robustez_n1.py -> results/robustez_n1/filas.csv"""
 import csv, os, sys
 from pathlib import Path
 import numpy as np
@@ -10,7 +10,7 @@ os.environ["EXTRA"] = "0"
 import raiz_n1_fable as n1
 import datos_extra, harness
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
-salida = AQUI / "resultados/robustez_n1"; salida.mkdir(parents=True, exist_ok=True)
+salida = AQUI / "results/robustez_n1"; salida.mkdir(parents=True, exist_ok=True)
 campos = ["specimen","id","sem","voltage","mag","dwell","etching","kind","truth","pred","fallback","error_pp","signed_pp"]
 with (salida / "filas.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=campos); w.writeheader()
