@@ -8,10 +8,12 @@ git -C repos/michack3-reliable-sem checkout 9521d94c5ecef9b7bf823643dae11a317b57
 python -m venv venv && source venv/bin/activate
 pip install -e repos/michack3-reliable-sem scikit-learn scipy
 unzip data/datos_procesados.zip -d repos/michack3-reliable-sem/data/
-EXTRA=0 python benchmark/harness.py benchmark/candidatos/claude_code_r2.py --interno   # B, ≈13.96
+EXTRA=0 python benchmark/harness.py benchmark/candidatos/claude_code_r2.py --interno   # delivered forest (B), internal bench: 13.96 pp
+EXTRA=0 python benchmark/harness.py benchmark/candidatos/raiz_n1_fable.py --interno   # exploratory rule N1, internal bench: 4.85 pp
 ```
-- All final results in one go: `python benchmark/reproducir.py` (per-region table, official comparators and plot).
-- **Always run the code with `--interno`. WITHOUT that option it runs the held-out evaluation, which was used once and must not be repeated.**
+Both numbers were reproduced from a clean clone on 17 Dec 2026 (a few minutes each on a laptop CPU).
+- **Always run the harness with `--interno`. WITHOUT that option it runs the held-out evaluation, which was used once and must not be repeated** when developing or choosing a method.
+- `python benchmark/reproducir.py` is the one exception, for auditors only: it re-runs the frozen held-out configuration, tuning nothing, to regenerate the published per-region table, the official comparators and the plot. It is a reproduction of the published run, not a new evaluation. To check the published numbers without running anything, use the notebook in `submission/`, which reads the saved results.
 - `claude_code_r2.py` reuses the features of candidate B proposed with MiMo (`archive/agent-reports/mimo/`).
 - `EXTRA=1` additionally needs the full dataset (see `datos_extra.py`).
 - `CONTEXTO.md` is the compact summary for giving context to an AI assistant.
