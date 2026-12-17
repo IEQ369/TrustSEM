@@ -1,1 +1,1 @@
-La versión vigente está en [entrega/SUMMARY_EN.md](../../../entrega/SUMMARY_EN.md).
+La versión vigente está en [submission/SUMMARY_EN.md](../../../submission/SUMMARY_EN.md).

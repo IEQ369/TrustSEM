@@ -48,7 +48,7 @@ One BSE image per specimen and voltage (Helios G4 PFIB CXe, Detail, Vilella, 500
 | Q980_0h_WC | 5 / 10 / 20 | 165 / 205 / 137 | 4.24 / 5.66 / 2.83 | 0.78 / 0.86 / 0.93 |
 | Q980_9h_AC | 5 / 10 / 20 | 184 / 186 / 143 | 6.36 / 4.95 / 4.24 | 0.74 / 0.85 / 0.97 |
 
-Contrast has no common trend. P grows with voltage in all three. This agrees in direction with the dark-pixel-threshold result in `entrega/SUMMARY_EN.md` (error 18.9, 12.4, 5.0 pp at 5, 10, 20 kV) but it is one image per cell, so it is a coincidence of direction, not a test. We do not say why.
+Contrast has no common trend. P grows with voltage in all three. This agrees in direction with the dark-pixel-threshold result in `submission/SUMMARY_EN.md` (error 18.9, 12.4, 5.0 pp at 5, 10, 20 kV) but it is one image per cell, so it is a coincidence of direction, not a test. We do not say why.
 
 ## 4. SE against BSE
 

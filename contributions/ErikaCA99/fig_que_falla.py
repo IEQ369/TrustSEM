@@ -1,5 +1,5 @@
 """Figura 'que falla': B (bse_low) prediccion vs verdad por region, evaluacion EXTERNA.
-Datos: trabajo-3.19/resultados/reproduccion/tabla_regiones.csv (columnas verdad_pct, B_baja_pct, B_baja_err_pp).
+Datos: benchmark/resultados/reproduccion/tabla_regiones.csv (columnas verdad_pct, B_baja_pct, B_baja_err_pp).
 Uso: python fig_que_falla.py --tabla RUTA/tabla_regiones.csv --processed RUTA/processed --salida fig_que_falla.png
 Solo descriptiva: no se ajusta ningun metodo con esto."""
 import argparse, csv

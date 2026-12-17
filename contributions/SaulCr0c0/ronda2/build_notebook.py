@@ -54,9 +54,9 @@ IN_COLAB = "google.colab" in sys.modules
 REPO_URL = "https://github.com/IEQ369/TrustSEM.git"
 
 def find_repo_root(start=Path.cwd()):
-    '''The repository root: the nearest folder that contains trabajo-3.19/resultados.'''
+    '''The repository root: the nearest folder that contains benchmark/resultados.'''
     for p in [start.resolve(), *start.resolve().parents]:
-        if (p / "trabajo-3.19" / "resultados").is_dir():
+        if (p / "benchmark" / "resultados").is_dir():
             return p
     return None
 
@@ -84,7 +84,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 
 # --- THE single variable every result in this notebook is read from -----------
-RESULTS_DIR = Path(os.environ.get("RESULTS_DIR", REPO_ROOT / "trabajo-3.19" / "resultados"))
+RESULTS_DIR = Path(os.environ.get("RESULTS_DIR", REPO_ROOT / "benchmark" / "resultados"))
 FIG_DIR = REPO_ROOT / "contributions" / "SaulCr0c0" / "ronda2" / "figuras"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -256,7 +256,7 @@ md(r"""
 ## 4. Results
 
 Fraction error in **pp** (lower is better); cost is a proxy, **dwell x pixels**, in millions (M). The numbers quoted in this
-section are the frozen ones of `entrega/SUMMARY_EN.md` (17 Dec 2026); the tables and figures are recomputed at run time from
+section are the frozen ones of `submission/SUMMARY_EN.md` (17 Dec 2026); the tables and figures are recomputed at run time from
 whatever folder `RESULTS_DIR` points to. **If you replace the results folder, expect these numbers to change and update the
 text with them.**
 
@@ -450,7 +450,7 @@ ranking. **Expensive view (orange):** below the band up to about 66 % coverage (
 abstention at 50 %), which looks promising, but the same signal failed its preregistered test on the internal bench
 (p about 0.25) and mostly recognises the **easy specimen** instead of bad measurements: with 12 regions we cannot tell luck
 from signal. (The abstention numbers quoted in `SUMMARY_EN.md`, 12.4 vs 14.0 pp and 8.2 vs 13.2 pp at 50 % coverage, come from
-the internal bench of `trabajo-3.19/`, not from these 12 regions.)
+the internal bench of `benchmark/`, not from these 12 regions.)
 """)
 
 code(r"""
@@ -628,7 +628,7 @@ md(r"""
 - **We did not find a validated signal for when to stop.** More than 45 signals were tried (forest ambiguity, view and model
   disagreement, perturbations, shapes, edges, histograms, calibration, out-of-distribution distance...); those that looked good
   recognised the **specimen**, not the measurement, or failed on new images (both preregistered signals failed: p = 0.22 and
-  p = 0.53). See `docs/experimentos.md` and `trabajo-3.19/` for the full list.
+  p = 0.53). See `docs/experimentos.md` and `benchmark/` for the full list.
 - Even a perfect stop rule would leave most accepted answers outside 5 pp, because the **measurement itself is the bottleneck**.
 - The reference masks are approximate, the cost is a proxy (dwell x pixels), and the 5/10/20 kV comparison in the paper is
   exploratory: the same 12 fields imaged many times, not new material.
@@ -637,8 +637,8 @@ md(r"""
 md(r"""
 ## 6. Reproduction, AI use and credits
 
-Everything in this notebook is recomputed from `RESULTS_DIR` (default `trabajo-3.19/resultados/`): replacing that folder is
-enough to regenerate every table and figure. The frozen method and the test bench live in `trabajo-3.19/`; the held-out run was
+Everything in this notebook is recomputed from `RESULTS_DIR` (default `benchmark/resultados/`): replacing that folder is
+enough to regenerate every table and figure. The frozen method and the test bench live in `benchmark/`; the held-out run was
 executed **once** during the project and is not repeated here.
 
 **Team:** IEQ369 (coordination, method, evaluation), SaulCr0c0 (check of evaluation and plots), ErikaCA99 (data and image

@@ -43,14 +43,14 @@ Written in English as the round asked. Date: 17 Dec 2026. Status: **first versio
 
 ## Things that do not match (not corrected, please check)
 
-- `entrega/VIDEO-guion.md`, named in the task, does not exist. The base script I found is `contributions/coordinacion/borradores/GUION.md`.
-- That script is older than `entrega/SUMMARY_EN.md`: it says the external results are not run yet and quotes the internal figures 14.00 and 13.20; the summary reports the held-out run (cheap 11.82, expensive 11.13, mean 14.26). The storyboard follows the summary.
+- `submission/VIDEO-guion.md`, named in the task, does not exist. The base script I found is `contributions/coordinacion/borradores/GUION.md`.
+- That script is older than `submission/SUMMARY_EN.md`: it says the external results are not run yet and quotes the internal figures 14.00 and 13.20; the summary reports the held-out run (cheap 11.82, expensive 11.13, mean 14.26). The storyboard follows the summary.
 - "25x" in the summary is the ratio of mean costs. Per region it is 33x (Nital, 0.3 µs low dwell) or 20x (Vilella, 0.5 µs). The storyboard says "about 25 times".
 - The held-out result is not independent of development, as the summary itself states; the storyboard says so on screen in shot 3 (train on 2 specimens, test on the 3rd).
 
 ## AI used and for what
 
-Claude (Anthropic) wrote `figuras_ronda2.py` and `confusion_ronda2.py`, generated the figures and tables, drafted `INDEX.md`, `OBSERVATIONS.md`, `storyboard.md` and these notes, and checked every figure rendered. Numbers come from `externo_B_baja|alta/filas.csv`, `processed/` and `data/kv_ejemplos/`; I compared the held-out numbers with `entrega/SUMMARY_EN.md` and `entrega/figC_paired_prediction.png` (6 regions improved, 6 worsened; all matched). The human check of the visual observations is still pending.
+Claude (Anthropic) wrote `figuras_ronda2.py` and `confusion_ronda2.py`, generated the figures and tables, drafted `INDEX.md`, `OBSERVATIONS.md`, `storyboard.md` and these notes, and checked every figure rendered. Numbers come from `externo_B_baja|alta/filas.csv`, `processed/` and `data/kv_ejemplos/`; I compared the held-out numbers with `submission/SUMMARY_EN.md` and `submission/figC_paired_prediction.png` (6 regions improved, 6 worsened; all matched). The human check of the visual observations is still pending.
 
 ## Rebuild
 

@@ -1,5 +1,5 @@
 # RESEARCH — the full research trail of TrustSEM (challenge 3.19, "Know when to stop")
-> Short version: **README.md** and the 2-page summary. This file keeps the whole trail — positive, negative and discarded results — so anything we claim can be traced to a script, a CSV and a written rule. Working notes inside the repo are in Spanish (original language of the work); summaries here are in English. All figures below come from [`entrega/CIFRAS_CONGELADAS.md`](entrega/CIFRAS_CONGELADAS.md). **The final held-out run was used once, on the 16th, and was not run again** (every later check used the internal bench or other conditions of the same fields, and is labelled exploratory).
+> Short version: **README.md** and the 2-page summary. This file keeps the whole trail — positive, negative and discarded results — so anything we claim can be traced to a script, a CSV and a written rule. Working notes inside the repo are in Spanish (original language of the work); summaries here are in English. All figures below come from [`submission/CIFRAS_CONGELADAS.md`](submission/CIFRAS_CONGELADAS.md). **The final held-out run was used once, on the 16th, and was not run again** (every later check used the internal bench or other conditions of the same fields, and is labelled exploratory).
 
 ## 1. Question and evidence levels
 We estimate the eutectic-carbide area fraction in high-Cr cast-iron SEM images and ask when a ≈25× costlier view (20–33× by region), or abstention, is worth it. Only 3 specimens and 12 fields exist, so: **[C] confirmatory** = held-out run (3-fold by specimen, once, not independent because development had rotated all three specimens); **[E] exploratory** = internal bench (train on one specimen, test on two; 24 rows = 12 images twice), 277 BSE images of the same 12 fields (136 low/high-dwell pairs), or 114 tiles outside the central crop; **[R] refuted** by its own written rule.
@@ -41,15 +41,15 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 ## 3. Chronology
 | When (Bolivia) | What happened | Where |
 |---|---|---|
-| 14–15 Dec | Challenge released; team of three; starter, data and official rules read; 5 controls reproduced (Otsu, constant…) | `docs/reto.md`, `trabajo-3.19/RETO-3.19.md` |
-| 15–16 Dec | Forest **B** and the internal bench; one written rule per idea ("preregistration"); more than 45 stop signals tried by then (over 50 by the end) | `trabajo-3.19/ARBOL.md`, `PREREGISTRO-*.md` |
+| 14–15 Dec | Challenge released; team of three; starter, data and official rules read; 5 controls reproduced (Otsu, constant…) | `docs/reto.md`, `benchmark/RETO-3.19.md` |
+| 15–16 Dec | Forest **B** and the internal bench; one written rule per idea ("preregistration"); more than 45 stop signals tried by then (over 50 by the end) | `benchmark/ARBOL.md`, `PREREGISTRO-*.md` |
 | 16 Dec evening | **Held-out run, once**: B 11.82 vs constant 14.26; expensive view 11.13 (≈25× the cost) | `RESULTADOS-EXTERNOS.md`, `resultados/externo_*` |
 | 16 Dec | Exploratory physics (voltage, detector); MicroNet; object filter O1; small U-Net | `PREREGISTRO-MICRONET.md`, `-OBJETOS.md`, `-UNET.md` |
 | 17 Dec, early | Four independent AI agents in isolated copies (Fable, MiMo, DeepSeek, Sonnet+Fable): **N1**, **N6c**, **D1**, fine-tuned U-Net | `agent-reports/agentes-17dic/` |
-| 17 Dec, morning | Our audit: reproduced N1, N6c, the U-Net and D1; I1, I2 refuted; ceiling of the second view; flag | `trabajo-3.19/PREREGISTRO-AUTONOMIA.md` |
+| 17 Dec, morning | Our audit: reproduced N1, N6c, the U-Net and D1; I1, I2 refuted; ceiling of the second view; flag | `benchmark/PREREGISTRO-AUTONOMIA.md` |
 | 17 Dec, midday | Three further reviewers (GPT 6.3 astra, Fable, DeepSeek); two last preregistered checks (E1 refuted, E2 partial); research frozen | `agent-reports/agentes-17dic-revision/` |
-| 17 Dec, afternoon | An outside reviewer's issue (#1) verified and its corrections applied | `entrega/CIFRAS_CONGELADAS.md` |
-| 17 Dec, 15:50 | Last check, protocol written first, run once: delivered forest against N1 on the 114 unseen tiles (15.31 vs 7.79 pp; training mean 17.84). Exploratory; the delivered method does not change. Research frozen | `trabajo-3.19/PREREGISTRO-AUTONOMIA.md` (section "RESULTADO B"), `resultados/campana_final/e2_b_vs_n1.csv` |
+| 17 Dec, afternoon | An outside reviewer's issue (#1) verified and its corrections applied | `submission/CIFRAS_CONGELADAS.md` |
+| 17 Dec, 15:50 | Last check, protocol written first, run once: delivered forest against N1 on the 114 unseen tiles (15.31 vs 7.79 pp; training mean 17.84). Exploratory; the delivered method does not change. Research frozen | `benchmark/PREREGISTRO-AUTONOMIA.md` (section "RESULTADO B"), `resultados/campana_final/e2_b_vs_n1.csv` |
 
 ## 4. Hypotheses, results and decisions (the ones that changed the story)
 | Idea | Result | Verdict | Source |
@@ -89,5 +89,5 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 The team was new to both machine learning and microscopy, and the repository keeps the material written to learn along the way (in Spanish): `docs/como-funciona.md` (how the system works, without assuming ML), `docs/reto.md` (the challenge rules), `docs/experimentos.md` (what was tried), `team/` (step-by-step task sheets for each member), `contributions/` (each member's work and notes) and `ai-council/` (the councils of AI advisers and their verdicts).
 
 ## 9. Where to look
-Per-idea rules and outcomes: `trabajo-3.19/PREREGISTRO-*.md` · tree of the internal bench: `trabajo-3.19/ARBOL.md` · findings: `trabajo-3.19/HALLAZGOS.md` · independent agents and the audit: `agent-reports/agentes-17dic/` (reports, `MATRIZ_I3.md`) and `…/agentes-17dic-revision/` (three reviewers + our audit) · scripts: `trabajo-3.19/*.py` · results: `trabajo-3.19/resultados/` · frozen numbers: `entrega/CIFRAS_CONGELADAS.md`.
+Per-idea rules and outcomes: `benchmark/PREREGISTRO-*.md` · tree of the internal bench: `benchmark/ARBOL.md` · findings: `benchmark/HALLAZGOS.md` · independent agents and the audit: `agent-reports/agentes-17dic/` (reports, `MATRIZ_I3.md`) and `…/agentes-17dic-revision/` (three reviewers + our audit) · scripts: `benchmark/*.py` · results: `benchmark/resultados/` · frozen numbers: `submission/CIFRAS_CONGELADAS.md`.
 Data: HCCI SEM dataset (Zenodo 10.5281/zenodo.21931379, CC BY 4.0). Starter code: MIT. Pre-trained MicroNet weights (NASA; MIT-licensed, downloaded separately, not redistributed here). AI assistants are declared in the README.

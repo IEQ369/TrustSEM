@@ -40,7 +40,7 @@ Los datos están en `../data/datos_procesados.zip` (44 MB). Descomprímelo: te q
 ## 4c. Ronda 3 (jueves 17 dic, últimas tareas) — léela primero
 - **@SaulCr0c0 — notebook final, Colab limpio y cifras corregidas:** [ronda3-saul/TAREA.md](ronda3-saul/TAREA.md) → `contributions/SaulCr0c0/ronda3/` (entrega 17:30)
 - **@ErikaCA99 — revisión humana de imágenes y video:** [ronda3-erika/TAREA.md](ronda3-erika/TAREA.md) → `contributions/ErikaCA99/ronda3/` (storyboard 15:30, video 19:30)
-- Fuente de verdad de las cifras: `../entrega/CIFRAS_CONGELADAS.md`.
+- Fuente de verdad de las cifras: `../submission/CIFRAS_CONGELADAS.md`.
 
 ## 5. Reglas
 - Trabaja con los scripts tal cual; puedes **mejorarlos** si entiendes qué haces, pero anota qué cambiaste.

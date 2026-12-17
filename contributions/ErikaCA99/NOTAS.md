@@ -19,8 +19,8 @@
 
 ## Figura "qué falla" (evaluación externa, solo descriptiva)
 - `fig_que_falla.png` / `fig_que_falla.py`: B (RF de píxeles, BSE barata) predice entre 26 y 42 % mientras la verdad va de 19 a 62 % (r = -0,32, n = 12). Subestima las 4 regiones de AsCast (de -6,4 a -34,4 pp) y sobreestima las 4 de Q980_9h_AC (de +11,6 a +21,9 pp): el error es un sesgo por espécimen.
-- Se hizo con `trabajo-3.19/resultados/reproduccion/tabla_regiones.csv` (cifras a 0,1) sin volver a ejecutar la evaluación externa ni ajustar nada. n efectivo = 3 especímenes: describe el fallo, no lo explica.
-- Reproducir: `python fig_que_falla.py --tabla trabajo-3.19/resultados/reproduccion/tabla_regiones.csv --processed RUTA/processed --salida fig_que_falla.png`
+- Se hizo con `benchmark/resultados/reproduccion/tabla_regiones.csv` (cifras a 0,1) sin volver a ejecutar la evaluación externa ni ajustar nada. n efectivo = 3 especímenes: describe el fallo, no lo explica.
+- Reproducir: `python fig_que_falla.py --tabla benchmark/resultados/reproduccion/tabla_regiones.csv --processed RUTA/processed --salida fig_que_falla.png`
 - IA: Claude (Anthropic) escribió el script y la figura.
 
 ## Herramientas de IA usadas

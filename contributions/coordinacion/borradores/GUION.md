@@ -2,7 +2,7 @@
 Idioma del vídeo: inglés sencillo. Traducción al español bajo cada línea (subtítulo).
 Narradores: **P1** (abre y cierra · visión general) · **P2** (problema y señales de parada) · **P3** (cifras y límites).
 Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fuerte; sin gráficos animados que oculten cifras.
-**Actualizado el 17 dic** con los resultados externos de `entrega/SUMMARY_EN.md` (la versión del 16 dic decía que el externo no se había corrido y citaba 14,00 / 13,20 / 15,36, que eran cifras internas). Los huecos `[FILL]` se rellenan al congelar los resultados. Mismo texto que `contributions/ErikaCA99/ronda2/storyboard.md` (ahí está la tabla tiempo · imagen · voz y la lista de archivos de imagen).
+**Actualizado el 17 dic** con los resultados externos de `submission/SUMMARY_EN.md` (la versión del 16 dic decía que el externo no se había corrido y citaba 14,00 / 13,20 / 15,36, que eran cifras internas). Los huecos `[FILL]` se rellenan al congelar los resultados. Mismo texto que `contributions/ErikaCA99/ronda2/storyboard.md` (ahí está la tabla tiempo · imagen · voz y la lista de archivos de imagen).
 
 ---
 
@@ -17,7 +17,7 @@ Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fu
 - ES: Tenemos doce regiones de tres especímenes. Cada una tiene una vista barata y una vista cara que cuesta unas veinticinco veces más. Para cada región, el sistema debe aceptar su medición, pedir otra vista o marcar el resultado.
 
 ## Escena 3 — 0:29–0:48 (19 s) · P3 · Figura 3
-**Figura 3:** `entrega/fig1_error_cost_coverage.png`, panel A (error contra coste, evaluación externa), resaltando tres puntos: media de entrenamiento, vista barata, vista cara. Leyenda: "Train on 2 specimens, test on the 3rd; not independent of development."
+**Figura 3:** `submission/fig1_error_cost_coverage.png`, panel A (error contra coste, evaluación externa), resaltando tres puntos: media de entrenamiento, vista barata, vista cara. Leyenda: "Train on 2 specimens, test on the 3rd; not independent of development."
 - EN: Training on two specimens and testing on the third, the cheap view has an average error of [FILL: 11.8] percentage points. Guessing the training mean gives 14.3. The expensive view reaches [FILL: 11.1], at twenty-five times the cost. The gain is small and the error is still large.
 - ES: Entrenando con dos especímenes y probando con el tercero, la vista barata tiene un error medio de [FILL: 11,8] puntos porcentuales. Adivinar la media de entrenamiento da 14,3. La vista cara llega a [FILL: 11,1], a veinticinco veces el coste. La ganancia es pequeña y el error sigue siendo grande.
 
@@ -44,14 +44,14 @@ Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fu
 ---
 
 ## Huecos [FILL] (rellenar al congelar los resultados, hoy ~16:00)
-1. Escena 3: error medio externo con la vista barata (hoy 11,82) y con la vista cara (hoy 11,13), según `entrega/SUMMARY_EN.md`.
+1. Escena 3: error medio externo con la vista barata (hoy 11,82) y con la vista cara (hoy 11,13), según `submission/SUMMARY_EN.md`.
 2. Escena 6: estado final de la regla de decisión (hoy: experimental, no validada).
 3. Escena 7: conclusión final en una frase.
 4. Si cambia alguna cifra de `SUMMARY_EN.md`, revisar también las escenas 3, 4 y 5.
 
 ## Estado epistémico de las cifras del guion
-- **Verificado** (de `entrega/SUMMARY_EN.md` del 17 dic, y recalculado desde `trabajo-3.19/resultados/externo_B_baja|alta/filas.csv` en las cifras por región; Saúl lo comprobó aparte en `contributions/SaulCr0c0/ronda2/NOTAS.md`): error externo 11,82 (barata) y 11,13 (cara); media de entrenamiento 14,26; coste de la vista cara ≈ 25× (cociente de costes medios; por región 20× en Vilella y 33× en Nital); AsCast Detail Nital: predicho 27,6 %, real 62,0 %, riesgo no mayor que la mediana; Q980 9h Overview Vilella 14,3 → 9,2 pp; AsCast Overview Nital 10,0 → 14,5 pp; la vista cara mejora 6 regiones y empeora 6; 9 de 12 respuestas externas con error > 5 pp; más de 45 señales probadas, dos preregistradas no confirmadas en 24 imágenes apartadas (p = 0,22 y p = 0,53).
+- **Verificado** (de `submission/SUMMARY_EN.md` del 17 dic, y recalculado desde `benchmark/resultados/externo_B_baja|alta/filas.csv` en las cifras por región; Saúl lo comprobó aparte en `contributions/SaulCr0c0/ronda2/NOTAS.md`): error externo 11,82 (barata) y 11,13 (cara); media de entrenamiento 14,26; coste de la vista cara ≈ 25× (cociente de costes medios; por región 20× en Vilella y 33× en Nital); AsCast Detail Nital: predicho 27,6 %, real 62,0 %, riesgo no mayor que la mediana; Q980 9h Overview Vilella 14,3 → 9,2 pp; AsCast Overview Nital 10,0 → 14,5 pp; la vista cara mejora 6 regiones y empeora 6; 9 de 12 respuestas externas con error > 5 pp; más de 45 señales probadas, dos preregistradas no confirmadas en 24 imágenes apartadas (p = 0,22 y p = 0,53).
 - **Inferido:** el reparto de tiempos y la selección de figuras (decisiones de guion). El «≈ 25×» es una redondez del cociente de costes medios.
 - **Desconocido:** todo lo marcado [FILL] (pueden cambiar hoy).
 - **Cambios respecto a la versión del 16 dic:** se quitaron las cifras internas (14,00 / 13,20, controles 15,36 y puertas R3 13,44 vs 13,51) y la escena de IoU, porque `SUMMARY_EN.md` ya trae el resultado externo; la escena 7 pasó de «externo sin correr» a la conclusión final con hueco. El IoU 0,69 / 0,59 sigue en `SUMMARY_EN.md` por si el equipo quiere recuperar esa escena.
-- Ejecuciones del banco en esta tarea: **0**. Fuentes: `entrega/SUMMARY_EN.md`, `externo_B_baja|alta/filas.csv`, `contributions/ErikaCA99/ronda2/` (figuras y storyboard).
+- Ejecuciones del banco en esta tarea: **0**. Fuentes: `submission/SUMMARY_EN.md`, `externo_B_baja|alta/filas.csv`, `contributions/ErikaCA99/ronda2/` (figuras y storyboard).

@@ -15,15 +15,15 @@ equipo y las dejo en español. Si preferís el `NOTAS.md` en inglés, se cambia 
 | `build_notebook.py` | Genera el notebook a partir de las celdas en texto y permite ejecutarlo sin Jupyter (`--run`). Sirve para revisar el notebook en diff y para comprobar que todo corre |
 | `NOTAS.md` | Este archivo |
 
-Todo el notebook lee los resultados **solo** desde `trabajo-3.19/resultados/` (`externo_B_baja/filas.csv`,
+Todo el notebook lee los resultados **solo** desde `benchmark/resultados/` (`externo_B_baja/filas.csv`,
 `externo_B_alta/filas.csv`, `externo_resumen.txt`, `decision_interno.csv`; opcionales `externo_mimo_nosup/filas.csv` y
 `reproduccion/comparadores.md`). Una sola variable (`RESULTS_DIR`) y una función que valida columnas: si falta alguna, dice
-cuál falta. **No ejecuté `harness.py`, ni evaluaciones externas, ni toqué `trabajo-3.19/`**: el notebook solo lee los CSV
+cuál falta. **No ejecuté `harness.py`, ni evaluaciones externas, ni toqué `benchmark/`**: el notebook solo lee los CSV
 guardados.
 
-## 2. Comprobación cifra por cifra contra `entrega/SUMMARY_EN.md`
+## 2. Comprobación cifra por cifra contra `submission/SUMMARY_EN.md`
 
-Todo coincide con los CSV de `trabajo-3.19/resultados/`. Verificado con cálculo directo (no copiado del resumen):
+Todo coincide con los CSV de `benchmark/resultados/`. Verificado con cálculo directo (no copiado del resumen):
 
 | Cifra de SUMMARY_EN.md | Obtenido desde los CSV | ¿Cuadra? |
 |---|---|---|
@@ -87,7 +87,7 @@ bueno que alguien del equipo lo abra una vez sin mirar nada más.
 
 ## 6. Reglas cumplidas
 
-- Solo escribí en `contributions/SaulCr0c0/ronda2/`. No toqué `trabajo-3.19/`, `team/`, `data/`, ni carpetas de otras personas.
+- Solo escribí en `contributions/SaulCr0c0/ronda2/`. No toqué `benchmark/`, `team/`, `data/`, ni carpetas de otras personas.
 - **Cero ejecuciones del banco**: no hay evaluaciones externas nuevas ni `harness.py` (ni con `--interno`); todo sale de los
   CSV ya guardados.
 - Nada sensible en el repo: sin claves, sin datos personales, sin chats.

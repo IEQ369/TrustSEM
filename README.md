@@ -4,7 +4,7 @@
 
 A scanning electron microscope can take a fast, noisy image or a slow, clean one. We measure the eutectic-carbide area fraction in high-chromium cast-iron SEM images and ask two things: does the slow image (≈25× the cost, 20–33× by field) improve the measurement enough to pay for it, and can a program tell when it does?
 
-[2-page summary (PDF)](entrega/typst/TrustSEM-summary.pdf) · [notebook](contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](entrega/CIFRAS_CONGELADAS.md)
+[2-page summary (PDF)](submission/typst/TrustSEM-summary.pdf) · [notebook](contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](submission/CIFRAS_CONGELADAS.md)
 
 ## The answer in four lines
 
@@ -21,11 +21,11 @@ A scanning electron microscope can take a fast, noisy image or a slow, clean one
 | N1 vs forest on 277 images of the same fields | 9.80 vs 12.13 pp (N1 fails at 5 kV: 17.8) | exploratory |
 | Training mean / forest / N1 on 114 unseen tiles | 17.84 / 15.31 / 7.79 pp (N1 on AsCast: 12.37) | exploratory, same fields, run once |
 
-Every published number is traced to a file in [`entrega/CIFRAS_CONGELADAS.md`](entrega/CIFRAS_CONGELADAS.md) (in Spanish).
+Every published number is traced to a file in [`submission/CIFRAS_CONGELADAS.md`](submission/CIFRAS_CONGELADAS.md) (in Spanish).
 
 ## Reproduce
 
-The notebook rebuilds the tables and figures from the saved results in `trabajo-3.19/resultados/`; nothing is trained.
+The notebook rebuilds the tables and figures from the saved results in `benchmark/resultados/`; nothing is trained.
 
 ```bash
 git clone https://github.com/IEQ369/TrustSEM && cd TrustSEM
@@ -36,15 +36,15 @@ jupyter lab contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 ```
 
 - **Data:** `data/datos_procesados.zip` (48 images, 12 masks, CC BY 4.0).
-- **Full pipeline and internal bench:** [`trabajo-3.19/README.md`](trabajo-3.19/README.md). It needs the challenge starter, <https://github.com/DL4EM/michack3-reliable-sem>.
-- **PDF:** `entrega/typst/trustsem.typ` (Typst source) and `entrega/typst/fig_n1.py` (Figure 3, from saved CSVs).
+- **Full pipeline and internal bench:** [`benchmark/README.md`](benchmark/README.md). It needs the challenge starter, <https://github.com/DL4EM/michack3-reliable-sem>.
+- **PDF:** `submission/typst/trustsem.typ` (Typst source) and `submission/typst/fig_n1.py` (Figure 3, from saved CSVs).
 
 ## What is where
 
 | Folder | Content |
 |---|---|
-| `entrega/` | 2-page summary (PDF and Typst source), Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
-| `trabajo-3.19/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
+| `submission/` | 2-page summary (PDF and Typst source), Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
+| `benchmark/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
 | `agent-reports/` | reports of the independent AI agents and our audits of them |
 | `contributions/` | each team member's contributions (notebook, figures, image inspection) |
 | `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |

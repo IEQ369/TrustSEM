@@ -81,7 +81,7 @@ picture in section 2.
   Bachmann, Stiefel, Müller, Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379),
   **CC BY 4.0** — cropped and prepared with the official starter (see `data/README.md`).
   The notebook reads the zip directly; it does not need to be unpacked (in Google Colab the first cell unpacks it anyway).
-* **Results** (everything else): `trabajo-3.19/resultados/` in this repository, produced by the frozen method running once on
+* **Results** (everything else): `benchmark/resultados/` in this repository, produced by the frozen method running once on
   the held-out specimen. The notebook reads:
   * `externo_B_baja/filas.csv` — cheap view, one row per region (`specimen, roi, fraction, verdad, error_pp, accept, risk, cost, vistas`)
   * `externo_B_alta/filas.csv` — expensive view, same columns
@@ -96,7 +96,7 @@ Every file is read through one function that **validates the columns** and fails
 ## 5. Pointing the notebook at another results folder
 
 All results are read through the single variable `RESULTS_DIR` in the first code cell (default
-`trabajo-3.19/resultados/`, or the value of the environment variable `RESULTS_DIR`). To use new results, either replace the
+`benchmark/resultados/`, or the value of the environment variable `RESULTS_DIR`). To use new results, either replace the
 contents of that folder or set the variable:
 
 ```bash
@@ -104,7 +104,7 @@ RESULTS_DIR=/path/to/new/results jupyter lab contributions/SaulCr0c0/ronda2/Trus
 ```
 
 Re-running all cells then regenerates every table and figure; no code changes are needed. **The prose of section 4 quotes the
-frozen numbers of `entrega/SUMMARY_EN.md`** — if the results change, update that text as well (the notebook warns about this).
+frozen numbers of `submission/SUMMARY_EN.md`** — if the results change, update that text as well (the notebook warns about this).
 
 ## 6. Google Colab
 
@@ -123,7 +123,7 @@ the deadline.
 | Relative paths | **Verified**: no absolute paths in the notebook (it locates the repository root by itself); figures written next to the notebook in `figuras/` |
 | Fixed seeds | **Verified**: `SEEDS = range(20)` for the random-upgrade curve and `RNG_SEED = 2026` for the random-abstention bands |
 | Figure reproducibility | **Verified**: the six PNG files are **bit-identical** between runs; the SVG files have the same drawing but random internal ids and a creation date in their metadata, so they are not byte-identical |
-| Numbers match `entrega/SUMMARY_EN.md` | **Verified** one by one (see `NOTAS.md`); no mismatch found |
+| Numbers match `submission/SUMMARY_EN.md` | **Verified** one by one (see `NOTAS.md`); no mismatch found |
 | Linux commands | **Verified** |
 | Windows / macOS commands | **Not verified** (no machine available). The commands are the standard ones and the notebook uses only `pathlib`, but please test before relying on them |
 | Google Colab cell | **Not verified** (no access to Colab) |
