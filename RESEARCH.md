@@ -49,7 +49,7 @@ flowchart TD
 | Idea | Result | Verdict | Source |
 |---|---|---|---|
 | Forest B on 14 rank-normalised features | held-out 11.82 vs 14.26; follows the training specimen's level (spread 0.2 internal, 0.51 held-out); a constant between 23.5 and 40 % ties it | [C] delivered, weak transfer | `PREREGISTRO-CONFIRMACION.md` |
-| Shape-aware fixes (O1 object filter, U-Net) | helped quenched specimens, hurt AsCast | [E] artefact of the sign of B's bias | `PREREGISTRO-OBJETOS.md`, `-UNET.md` |
+| Shape-aware fixes (O1 object filter, U-Net) | helped quenched specimens, hurt AsCast | [E] mixed; one reading (not tested) is that it follows the sign of B's bias in each specimen | `PREREGISTRO-OBJETOS.md`, `-UNET.md` |
 | N1: threshold at the midpoint of the two grey modes | 4.85 internal (4.20 without 2 fallback rows); 9.80 vs B 12.13 on 277; 7.79 vs 17.84 (constant) on tiles; 17.8 at 5 kV | [E] promising | `PREREGISTRO-N1-CONFIRMACION.md` |
 | N6c, phase-anchored forest | 10.59 internal, 12.92 on 277 | [R] copies training level again | `agentes-17dic/RESULTADO_mimo.md` |
 | Fine-tuned MicroNet U-Net | 8.12 (3 seeds), AsCast Nital −45 pp every seed | [E] promising, internal only | `agentes-17dic/RESULTADO_sonnet_fable.md` |
@@ -67,7 +67,7 @@ flowchart TD
 4. Report negative results with their p-values; call anything seen before it was tested exploratory, even when a rule was written first.
 
 ## 6. Limitations
-3 specimens and 12 fields; the 277 images and 114 tiles are not independent samples. N1 was designed while looking at the 12 images and fails at 5 kV; its fallback is a training mean, not a calibrated warning. The official crop over-represents carbide in AsCast (45.4 % vs 32.4 % full field); pixel size differs 5× between Overview (≈74 nm) and Detail (≈13.5 nm), so pixel filters are not physically equal; the fraction itself drifts with voltage. Most written rules entered git together with their results, so only the held-out rule is verifiably prior. Costs: the starter charges the cheap view too (10.91 M vs 10.49 M for the expensive view alone; ≈25×, 20–33× by region).
+3 specimens and 12 fields; the 277 images and 114 tiles are not independent samples. N1 was designed while looking at the 12 images and fails at 5 kV; its fallback is a training mean, not a calibrated warning. The official crop over-represents carbide in AsCast (45.4 % vs 32.4 % full field); pixel size differs 5× between Overview (≈74 nm) and Detail (≈13.5 nm), so pixel filters are not physically equal; N1's estimate itself depends on voltage. Most written rules entered git together with their results, so only the held-out rule is verifiably prior. Costs: the starter charges the cheap view too (10.91 M vs 10.49 M for the expensive view alone; ≈25×, 20–33× by region).
 
 ## 7. Audits and reviews (who checked what)
 | Check | What it covered | Outcome |
