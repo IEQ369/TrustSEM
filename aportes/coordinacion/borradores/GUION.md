@@ -2,54 +2,56 @@
 Idioma del vídeo: inglés sencillo. Traducción al español bajo cada línea (subtítulo).
 Narradores: **P1** (abre y cierra · visión general) · **P2** (problema y señales de parada) · **P3** (cifras y límites).
 Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fuerte; sin gráficos animados que oculten cifras.
+**Actualizado el 17 dic** con los resultados externos de `entrega/SUMMARY_EN.md` (la versión del 16 dic decía que el externo no se había corrido y citaba 14,00 / 13,20 / 15,36, que eran cifras internas). Los huecos `[FILL]` se rellenan al congelar los resultados. Mismo texto que `aportes/ErikaCA99/ronda2/storyboard.md` (ahí está la tabla tiempo · imagen · voz y la lista de archivos de imagen).
 
 ---
 
-## Escena 1 — 0:00–0:12 (12 s) · P1 · Figura 1
-**Figura 1:** recorte SEM real (bse_low, 1024×1024) de una región de entrenamiento; a la derecha, la máscara de carburos superpuesta en color. Título: "Know when to stop — carbide fraction from SEM crops".
-- EN: This is high-chromium cast iron under an electron microscope. It contains hard regions called carbides. We must estimate the area fraction of carbides from one small image. And we must know when our answer is good enough.
-- ES: Esta es una fundición de hierro con alto cromo bajo un microscopio electrónico. Contiene zonas duras llamadas carburos. Debemos estimar la fracción de área de carburos a partir de una imagen pequeña. Y debemos saber cuándo nuestra respuesta es suficientemente buena.
+## Escena 1 — 0:00–0:14 (14 s) · P1 · Figura 1
+**Figura 1:** recorte SEM real BSE de AsCast Detail Nital (`fig_video_AsCast_Detail_Nital_bse_high.png`); después el mismo recorte con el contorno de la máscara experta (`..._bse_high_outline.png`) que aparece poco a poco. Leyenda: "Cast iron, BSE image. Outline = expert carbide mask."
+- EN: This is high-chromium cast iron under an electron microscope. The grey regions are hard carbides. We want the fraction of the image that is carbide, and we want to know when that number can be trusted.
+- ES: Esta es una fundición de hierro con alto cromo bajo un microscopio electrónico. Las zonas grises son carburos duros. Queremos la fracción de la imagen que es carburo, y queremos saber cuándo ese número es de fiar.
 
-## Escena 2 — 0:12–0:28 (16 s) · P2 · Figura 2
-**Figura 2:** esquema simple: recorte 1024×1024 → (fraction, risk, accept). Al lado: tabla de coste de vistas (bse_low = 1; bse_high ≈ 25×). 12 regiones · 3 especímenes.
-- EN: The input is a 1024 by 1024 crop. The output is a fraction between 0 and 1, a risk value, and an accept decision. We can ask for a better view, but a high resolution view costs about 25 times more. So we must be careful when we stop.
-- ES: La entrada es un recorte de 1024 por 1024 píxeles. La salida es una fracción entre 0 y 1, un valor de riesgo y una decisión de aceptar. Podemos pedir una vista mejor, pero una vista de alta resolución cuesta unas 25 veces más. Así que debemos ser cuidadosos al parar.
+## Escena 2 — 0:14–0:29 (15 s) · P2 · Figura 2
+**Figura 2:** par BSE low / BSE high de Q980_9h_AC_Overview_Vilella (`fig_video_Q980_9h_AC_Overview_Vilella_bse_low.png` y `_bse_high.png`), con las etiquetas "cheap view" y "expensive view, about 25x cost". Texto pequeño: "12 regions, 3 specimens".
+- EN: We have twelve regions from three specimens. Each has a cheap view and an expensive view that costs about twenty-five times more. For every region the system must accept its measurement, ask for another view, or flag the result.
+- ES: Tenemos doce regiones de tres especímenes. Cada una tiene una vista barata y una vista cara que cuesta unas veinticinco veces más. Para cada región, el sistema debe aceptar su medición, pedir otra vista o marcar el resultado.
 
-## Escena 3 — 0:28–0:48 (20 s) · P3 · Figura 3
-**Figura 3:** barras de MAE (pp) de los controles: media de entrenamiento 15,36 · siempre baja 15,67 · siempre alta 14,41 · aleatorio 14,43. Inset: fracción real media por espécimen ≈ 45 % · 32 % · 22 %.
-- EN: First, the hard truth. The three specimens have very different carbide fractions: about 45, 32 and 22 percent. So a simple guess is already strong. The training mean gives 15.36 points of error. Always guessing high gives 14.41. These baselines are hard to beat.
-- ES: Primero, la verdad difícil. Los tres especímenes tienen fracciones de carburo muy distintas: unos 45, 32 y 22 por ciento. Así que una suposición simple ya es fuerte. La media de entrenamiento da 15,36 puntos de error. Apostar siempre por alto da 14,41. Estas líneas base son difíciles de batir.
+## Escena 3 — 0:29–0:48 (19 s) · P3 · Figura 3
+**Figura 3:** `entrega/fig1_error_cost_coverage.png`, panel A (error contra coste, evaluación externa), resaltando tres puntos: media de entrenamiento, vista barata, vista cara. Leyenda: "Train on 2 specimens, test on the 3rd; not independent of development."
+- EN: Training on two specimens and testing on the third, the cheap view has an average error of [FILL: 11.8] percentage points. Guessing the training mean gives 14.3. The expensive view reaches [FILL: 11.1], at twenty-five times the cost. The gain is small and the error is still large.
+- ES: Entrenando con dos especímenes y probando con el tercero, la vista barata tiene un error medio de [FILL: 11,8] puntos porcentuales. Adivinar la media de entrenamiento da 14,3. La vista cara llega a [FILL: 11,1], a veinticinco veces el coste. La ganancia es pequeña y el error sigue siendo grande.
 
-## Escena 4 — 0:48–1:10 (22 s) · P1 · Figura 4
-**Figura 4:** barras: bosque + rasgos multiescala normalizados por rango → 14,00 ± 0,07 con bse_low; 13,20 con bse_high. Referencia punteada de los controles de la Figura 3. Decir en voz alta: "mejora pequeña, error todavía grande".
-- EN: Our best estimator is a pixel classifier. It is a random forest on multi-scale features. We normalize each feature by its range inside each image. With a standard view, the error is 14.00 points. With a high resolution view, 13.20 points. Better than the baselines, but the error is still large.
-- ES: Nuestro mejor estimador es un clasificador de píxeles. Es un bosque aleatorio sobre rasgos multiescala. Normalizamos cada rasgo por su rango dentro de cada imagen. Con una vista estándar, el error es de 14,00 puntos. Con una vista de alta resolución, 13,20 puntos. Mejor que las líneas base, pero el error sigue siendo grande.
+## Escena 4 — 0:48–1:07 (19 s) · P1 · Figura 4
+**Figura 4:** a la izquierda, `fig_video_AsCast_Detail_Nital_bse_high_outline.png`; a la derecha, texto grande: "true 62.0 %" y "predicted 27.6 %". Después, durante un segundo, `aportes/ErikaCA99/fig_que_falla.png` (panel a).
+- EN: Some answers are far off. In this region the true carbide fraction is sixty-two percent. The system predicts twenty-seven point six, and its risk score is not higher than the median. Nine of the twelve held-out answers miss by more than five points.
+- ES: Algunas respuestas están muy lejos. En esta región la fracción real de carburo es del sesenta y dos por ciento. El sistema predice veintisiete coma seis, y su puntuación de riesgo no es mayor que la mediana. Nueve de las doce respuestas externas fallan por más de cinco puntos.
 
-## Escena 5 — 1:10–1:32 (22 s) · P2 · Figura 5
-**Figura 5:** tabla corta de puertas de parada probadas y refutadas, con su número: estabilidad de umbral (Spearman ≈ 0) · desacuerdo de umbrales (≈ 0) · modelo de riesgo ridge (≈ 0) · ambigüedad del bosque (≈ 0) · puerta R3: 13,44 pp a 16× el coste vs azar al mismo coste 13,51 ± 0,21.
-- EN: Now the core question: when to stop? We tested risk signals: threshold stability, threshold disagreement, ridge risk models, and forest ambiguity. None of them work. Their correlation with the true error is near zero. One gate gave 13.44 points at 16 times the cost. Random spending gave 13.51. We do not have a reliable stop signal.
-- ES: Ahora la pregunta central: ¿cuándo parar? Probamos señales de riesgo: estabilidad de umbral, desacuerdo de umbrales, modelos de riesgo ridge y ambigüedad del bosque. Ninguna funciona. Su correlación con el error real es casi cero. Una puerta dio 13,44 puntos con 16 veces el coste. Gastar al azar dio 13,51. No tenemos una señal de parada fiable.
+## Escena 5 — 1:07–1:27 (20 s) · P2 · Figura 5
+**Figura 5:** dos pares lado a lado, recortados de `aportes/ErikaCA99/ronda2/figuras_listas/fig_examples_hits_misses_dwell.png`: izquierda Q980_9h_AC_Overview_Vilella "14.3 → 9.2 pp"; derecha AsCast_Overview_Nital "10.0 → 14.5 pp". Leyenda: "Expensive view: helps here, hurts there."
+- EN: Does the expensive view help? Sometimes. In this Q980 region it cuts the error from fourteen point three to nine point two points. In this AsCast region it raises it from ten to fourteen point five. Over the twelve regions it helped in six and hurt in six.
+- ES: ¿Ayuda la vista cara? A veces. En esta región de Q980 baja el error de catorce coma tres a nueve coma dos puntos. En esta región de AsCast lo sube de diez a catorce coma cinco. En las doce regiones ayudó en seis y empeoró en seis.
 
-## Escena 6 — 1:32–1:52 (20 s) · P3 · Figura 6
-**Figura 6:** dos barras de IoU con su error asociado: intra-espécimen IoU 0,69 (error 7,2 pp) vs cruzado IoU 0,59 (error 14,0 pp). Nota al pie: "SE como estimador: 23–31 pp · mezclar más datos: 14,53–15,01 (refutado)".
-- EN: We also found the main obstacle. Inside one specimen, our masks match well: IoU 0.69. Across specimens, IoU drops to 0.59 and the error almost doubles, from 7.2 to 14.0 points. The problem is transferring between specimens, not segmenting inside one specimen.
-- ES: También encontramos el obstáculo principal. Dentro de un espécimen, nuestras máscaras coinciden bien: IoU 0,69. Entre especímenes, el IoU cae a 0,59 y el error casi se duplica, de 7,2 a 14,0 puntos. El problema es transferir entre especímenes, no segmentar dentro de un espécimen.
+## Escena 6 — 1:27–1:46 (19 s) · P3 · Figura 6
+**Figura 6:** diapositiva de texto, una línea cada una: "More than 45 stop signals tried" · "None confirmed on 24 held-back images (same specimens, 5 and 20 kV)" · [FILL: estado de la regla de parada, p. ej. «decision rule: experimental, not validated»].
+- EN: Can the system know when to stop? We tried more than forty-five risk signals. The two that looked promising were not confirmed on held-back images of the same specimens. [FILL: final result of the decision rule, if it changes today.]
+- ES: ¿Puede el sistema saber cuándo parar? Probamos más de cuarenta y cinco señales de riesgo. Las dos que parecían prometedoras no se confirmaron en imágenes apartadas de los mismos especímenes. [FILL: resultado final de la regla de decisión, si cambia hoy.]
 
-## Escena 7 — 1:52–2:00 (8 s) · P1 · Figura 7
-**Figura 7:** diapositiva de estado con hueco explícito: criterio preregistrado (MAE interno ≤ 12,5 pp y mejora a B bse_low = 13,96 en al menos 2 de 3 especímenes) · casilla vacía "RESULTADO EXTERNO: [EXTERNO]".
-- EN: External results are not run yet. Our preregistered rule is clear: at most 12.5 points of error, and better than 13.96 in two of three specimens. Until then, the question stays open: [EXTERNO].
-- ES: Los resultados externos aún no se han ejecutado. Nuestra regla preregistrada es clara: como máximo 12,5 puntos de error y mejorar a 13,96 en dos de tres especímenes. Hasta entonces, la pregunta sigue abierta: [EXTERNO].
+## Escena 7 — 1:46–2:00 (14 s) · P1 · Figura 7
+**Figura 7:** montaje de tres recortes con contorno (AsCast, Q980_0h_WC, Q980_9h_AC: `fig_video_*_bse_high_outline.png`). Tarjeta final: "TrustSEM · github.com/IEQ369/TrustSEM · Data: HCCI SEM dataset, Zenodo 10.5281/zenodo.21931379, CC BY 4.0".
+- EN: So when should you trust a measurement? Not because a score says so. [FILL: final conclusion, one sentence.] A real stop rule needs testing on new specimens. Until then, abstain or ask for another image.
+- ES: Entonces, ¿cuándo fiarse de una medición? No porque una puntuación lo diga. [FILL: conclusión final, una frase.] Una regla de parada de verdad necesita probarse en especímenes nuevos. Hasta entonces, hay que abstenerse o pedir otra imagen.
 
 ---
 
-## Huecos [EXTERNO] (rellenar solo tras correr el banco externo)
-1. Escena 7, Figura 7: MAE externo del candidato presente: [EXTERNO].
-2. Escena 7, Figura 7: nº de especímenes mejorados vs B (13,96): [EXTERNO].
-3. Escena 4 (opcional): si el externo confirma o desmiente 13,20 con bse_high: [EXTERNO].
-4. Escena 5 (opcional): si alguna puerta de parada funcionó en externo: [EXTERNO].
+## Huecos [FILL] (rellenar al congelar los resultados, hoy ~16:00)
+1. Escena 3: error medio externo con la vista barata (hoy 11,82) y con la vista cara (hoy 11,13), según `entrega/SUMMARY_EN.md`.
+2. Escena 6: estado final de la regla de decisión (hoy: experimental, no validada).
+3. Escena 7: conclusión final en una frase.
+4. Si cambia alguna cifra de `SUMMARY_EN.md`, revisar también las escenas 3, 4 y 5.
 
 ## Estado epistémico de las cifras del guion
-- **Verificado** (documentado en el repo, no re-ejecutado por mí): controles 15,36 / 15,67 / 14,41 / 14,43 y fracciones ≈45/32/22 % (`trabajo-3.19/CONTEXTO.md`); bosque multiescala 14,00 ± 0,07 y 13,20 (CONTEXTO, lección 3); puertas refutadas y R3 13,44 vs 13,51 ± 0,21 (CONTEXTO, lección 6); IoU 0,69 / 0,59 y errores 7,2 / 14,0 pp (CONTEXTO, actualización 2026-12-16); SE 23–31 pp, más datos 14,53–15,01, SE+BSE 14,81, EM 17,46 (CONTEXTO); B bse_low = 13,96 y criterio ≤ 12,5 pp (`PREREGISTRO-MIMO.md`); 12 regiones y 3 especímenes (CONTEXTO).
-- **Inferido:** que el obstáculo principal es la transferencia entre especímenes (interpretación de la actualización del IoU); el reparto de tiempos y la selección de figuras (decisiones de guion).
-- **Desconocido:** todo lo marcado [EXTERNO]; si 13,20 se sostiene fuera del entrenamiento; cualquier resultado final de aceptación.
-- Ejecuciones del banco en esta tarea: **0**. Fuentes leídas: `CONTEXTO.md`, `PREREGISTRO-MIMO.md`, `resultados/comparacion_interna.md`, `resultados/intentos.log`.
+- **Verificado** (de `entrega/SUMMARY_EN.md` del 17 dic, y recalculado desde `trabajo-3.19/resultados/externo_B_baja|alta/filas.csv` en las cifras por región; Saúl lo comprobó aparte en `aportes/SaulCr0c0/ronda2/NOTAS.md`): error externo 11,82 (barata) y 11,13 (cara); media de entrenamiento 14,26; coste de la vista cara ≈ 25× (cociente de costes medios; por región 20× en Vilella y 33× en Nital); AsCast Detail Nital: predicho 27,6 %, real 62,0 %, riesgo no mayor que la mediana; Q980 9h Overview Vilella 14,3 → 9,2 pp; AsCast Overview Nital 10,0 → 14,5 pp; la vista cara mejora 6 regiones y empeora 6; 9 de 12 respuestas externas con error > 5 pp; más de 45 señales probadas, dos preregistradas no confirmadas en 24 imágenes apartadas (p = 0,22 y p = 0,53).
+- **Inferido:** el reparto de tiempos y la selección de figuras (decisiones de guion). El «≈ 25×» es una redondez del cociente de costes medios.
+- **Desconocido:** todo lo marcado [FILL] (pueden cambiar hoy).
+- **Cambios respecto a la versión del 16 dic:** se quitaron las cifras internas (14,00 / 13,20, controles 15,36 y puertas R3 13,44 vs 13,51) y la escena de IoU, porque `SUMMARY_EN.md` ya trae el resultado externo; la escena 7 pasó de «externo sin correr» a la conclusión final con hueco. El IoU 0,69 / 0,59 sigue en `SUMMARY_EN.md` por si el equipo quiere recuperar esa escena.
+- Ejecuciones del banco en esta tarea: **0**. Fuentes: `entrega/SUMMARY_EN.md`, `externo_B_baja|alta/filas.csv`, `aportes/ErikaCA99/ronda2/` (figuras y storyboard).
