@@ -2,7 +2,7 @@
 Proyecto TrustSEM, reto 3.19 "Know when to stop" (Microscopy Hackathon 3). Responde en español y explica los términos técnicos: el equipo es nuevo en ML y microscopía.
 
 ## Antes de actuar
-1. Lee `ESTADO.md`, `ARQUITECTURA.md` y `benchmark/CONTEXTO.md`.
+1. Lee `ESTADO.md`, `ARQUITECTURA.md` y `benchmark/CONTEXT.md`.
 2. Revisa `archive/docs/experimentos.md`: **no repitas lo ya refutado** (puertas de decisión, datos extra, SE+BSE como rasgos, corrección de prevalencia EM).
 3. Pregunta a la persona en qué carpeta de `archive/contributions/` trabaja.
 

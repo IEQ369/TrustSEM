@@ -18,7 +18,7 @@ raíz: medir la fracción de carburo y saber cuándo no fiarse
 │   │   ├── A2.10 mediana 3x3 antes de los rasgos ...... 13,71 (correlación por región baja a +0,09)
 │   │   ├── A2.11 rango + 8 rasgos globales del histograma ... VIVA: 13,34-13,99 (4 semillas); dispersión 0,40; corr +0,60; AsCast 20
 │   │   └── A2.12 rango + rasgos locales sin rango ..... VIVA: 12,54-13,19 (4 semillas); dispersión 0,39; corr +0,55; AsCast 19-21
-│   │   └── A2.13 A2.11 + A2.12 juntas ................ 12,74 (4 semillas); AsCast 19,8: no se adopta. Ver PREREGISTRO-UNION.md
+│   │   └── A2.13 A2.11 + A2.12 juntas ................ 12,74 (4 semillas); AsCast 19,8: no se adopta. Ver PROTOCOL-UNION.md
 │   ├── A3 agrupar píxeles sin etiquetas (GMM) ......... 12,01, frágil: casi no sigue las regiones dentro de cada muestra
 │   └── A4 regresión desde el histograma ............... 15,29 en su mejor variante
 ├── B. saber cuándo dudar

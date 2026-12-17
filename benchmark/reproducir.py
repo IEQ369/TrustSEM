@@ -3,7 +3,7 @@
 """Regenerates from scratch the per-region table, the official comparators and the final figure.
 
 Usage (from the root):  python benchmark/reproducir.py
-This is not a new evaluation: it repeats the frozen held-out runs (CONGELADO.md) to reproduce them,
+This is not a new evaluation: it repeats the frozen held-out runs (FROZEN-PLAN.md) to reproduce them,
 without tuning anything and without writing to intentos.log. Outputs in benchmark/results/reproduccion/.
 """
 import csv

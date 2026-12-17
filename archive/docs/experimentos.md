@@ -20,11 +20,11 @@
 | Abstenerse por riesgo, BSE cara (50 % de cobertura, 4 semillas) | 8,1–8,3 vs azar 13,1–13,5 | pasa, pero reconoce sobre todo la muestra fácil |
 | Lo mismo, permutando el riesgo dentro de cada muestra | 8,16 vs 9,20 | no pasa (p 0,16–0,27): no detecta mediciones malas |
 
-Detalle: [preregistro del riesgo](../../benchmark/PREREGISTRO-RIESGO.md) (`python benchmark/diagnostico_riesgo.py`).
+Detalle: [preregistro del riesgo](../../benchmark/PROTOCOL-RISK.md) (`python benchmark/diagnostico_riesgo.py`).
 
 **Diagnóstico con máscaras (no alcanzable):** con el mejor corte por imagen, 4,1 pp (brillo) / 6,0 (B cruzado) / 2,5 (B mismo espécimen).
 
 **IoU de B** — dentro del espécimen 0,69 (error 7,2 pp) vs cruzado 0,59 (14,0 pp); con BSE cara 0,73 (5,5) vs 0,62 (13,2).
 
 **Advertencia:** el banco interno usa los 3 especímenes por turnos, así que la evaluación externa no será totalmente independiente. Se declarará.
-Detalle: [`benchmark/`](../../benchmark/) y [preregistro](../../benchmark/PREREGISTRO-SE-BSE.md).
+Detalle: [`benchmark/`](../../benchmark/) y [preregistro](../../benchmark/PROTOCOL-SE-BSE.md).

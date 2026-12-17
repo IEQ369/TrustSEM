@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""PREREGISTRO-CONFIRMACION.md: trains U1 and the baseline on one specimen (10 kV) and evaluates on 5 and 20 kV images of the others."""
+"""PROTOCOL-CONFIRMATION.md: trains U1 and the baseline on one specimen (10 kV) and evaluates on 5 and 20 kV images of the others."""
 import csv
 import os
 import sys

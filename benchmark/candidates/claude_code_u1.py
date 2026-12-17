@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""U1 (PREREGISTRO-UNION.md): base + local features without rank normalization (NVIDIA, round 3) + 8 global histogram features (Fable, round 3)."""
+"""U1 (PROTOCOL-UNION.md): base + local features without rank normalization (NVIDIA, round 3) + 8 global histogram features (Fable, round 3)."""
 import os
 import sys
 from pathlib import Path

@@ -14,7 +14,7 @@
 
 ## Añadido 2026-12-16 (antes de correr el externo): secundario de MiMo
 - `candidates/mimo_nosup_v2.py` (GMM por imagen; el bosque de B solo elige el grupo), semilla 12345, coste 1x.
-- Entra por el criterio de PREREGISTRO-MIMO.md, JUSTO: interno 12,01 (semillas 1-4: 12,02 a 12,22). Gana a B en Q980_9h (6,2 vs 15,4)
+- Entra por el criterio de PROTOCOL-MIMO.md, JUSTO: interno 12,01 (semillas 1-4: 12,02 a 12,22). Gana a B en Q980_9h (6,2 vs 15,4)
   y en Q980_0h solo por 0,11 con la semilla 12345 (con las otras 4 semillas pierde). En AsCast es peor (19,4 vs 16,0).
 - Advertencias: correlación dentro de AsCast y 9h negativa (-0,4): parece cambio de nivel, no mejor lectura de la región; y se eligió entre varias variantes.
 - B bse_low sigue siendo el PRIMARIO.
@@ -29,4 +29,4 @@
 - Se sostiene solo si MiMo-promedio es < 14,26 (constante externa), < MiMo por región y mejora >= 2 pp a B-promedio.
 - Criterio de fallo de MiMo por región: MAE > 14,26 = no transfiere. n efectivo = 3.
 
-## Ejecutado el 2026-12-16 ~00:55, una vez cada corrida. Resultados: RESULTADOS-EXTERNOS.md
+## Ejecutado el 2026-12-16 ~00:55, una vez cada corrida. Resultados: HELD-OUT-RESULTS.md

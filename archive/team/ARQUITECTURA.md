@@ -47,7 +47,7 @@ class Metodo:
 - `decidir` recibe una región anónima y sin máscara; la máscara solo la usa el evaluador, después.
 - Es una barrera de interfaz para no equivocarse, **no** una caja de seguridad.
 - **Modo `--interno`:** entrena con 1 espécimen y prueba en otro, rotando. Sirve para elegir.
-- **Sin `--interno` (externo):** entrena con 2 y prueba en el tercero. Una sola vez, al final ([plan congelado](../../benchmark/CONGELADO.md)).
+- **Sin `--interno` (externo):** entrena con 2 y prueba en el tercero. Una sola vez, al final ([plan congelado](../../benchmark/FROZEN-PLAN.md)).
 
 ## Límites
 3 especímenes, 12 regiones y etiquetas aproximadas. Como el modo interno rota los 3, la evaluación externa no es totalmente independiente.

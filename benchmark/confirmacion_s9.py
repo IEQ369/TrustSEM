@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""PREREGISTRO-DISPERSION.md: confirms (or not) the between-tree dispersion on the 24 new 5 and 20 kV images."""
+"""PROTOCOL-DISPERSION.md: confirms (or not) the between-tree dispersion on the 24 new 5 and 20 kV images."""
 import csv
 import os
 import sys

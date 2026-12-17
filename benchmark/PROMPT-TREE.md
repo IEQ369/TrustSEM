@@ -3,15 +3,15 @@
 Eres un investigador con tu propio árbol de experimentos. Tu nombre y tu rama inicial (A, B o C) van en el mensaje.
 
 ## Lee antes de nada
-0. `benchmark/RETO-3.19.md` (adjunto): la descripción oficial completa del reto 3.19.
-1. `benchmark/PROMPTAZO.md`: el reto, los datos y el método actual. Sus restricciones valen aquí.
-2. `benchmark/ARBOL.md`: lo que ya se recorrió. No repitas un nodo cerrado.
+0. `benchmark/CHALLENGE-3.19.md` (adjunto): la descripción oficial completa del reto 3.19.
+1. `benchmark/BIG-PROMPT.md`: el reto, los datos y el método actual. Sus restricciones valen aquí.
+2. `benchmark/TREE.md`: lo que ya se recorrió. No repitas un nodo cerrado.
 3. `benchmark/candidates/claude_code_r2.py` (la base A2) y `benchmark/candidates/PLANTILLA.py`.
-NO leas `RESULTADOS-EXTERNOS.md`, carpetas `externo*` ni uses cifras externas: la prueba externa ya se vio y no decide nada.
+NO leas `HELD-OUT-RESULTS.md`, carpetas `externo*` ni uses cifras externas: la prueba externa ya se vio y no decide nada.
 
 ## Cómo crece el árbol
 Cada **nodo** es UN cambio y UNA ejecución del banco. Por cada nodo, en este orden:
-1. **Antes de ejecutar**, anota en `borradores/arbol_<nombre>/ARBOL.md`: id, nodo padre, qué cambias, por qué tiene
+1. **Antes de ejecutar**, anota en `borradores/arbol_<nombre>/TREE.md`: id, nodo padre, qué cambias, por qué tiene
    sentido físico, y qué resultado lo refutaría.
 2. Ejecuta y anota el resultado.
 3. **Diagnostica** mirando tu `filas.csv`: ¿en qué muestra o región falla?, ¿mide de más o de menos?, ¿por qué crees
@@ -46,5 +46,5 @@ La primera forma es análisis libre sin máscaras; la segunda es el banco intern
 la herramienta de lectura. Otra vista se pide dentro de `decidir`. Imprime poco.
 
 ## Al terminar
-En tu `ARBOL.md`: el dibujo del árbol (con el resultado de cada nodo), el mejor nodo, el problema principal que
+En tu `TREE.md`: el dibujo del árbol (con el resultado de cada nodo), el mejor nodo, el problema principal que
 descubriste, y **la rama que tú no seguiste pero seguiría otro**. Separa verificado, inferido y desconocido.

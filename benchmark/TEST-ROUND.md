@@ -1,9 +1,9 @@
 # Ronda de pruebas con el promptazo: cómo trabajar
 
-Adjuntos: `RETO-3.19.md` (reto oficial completo), `PROMPTAZO.md` (datos, lo ya probado y la pregunta) y este archivo.
+Adjuntos: `CHALLENGE-3.19.md` (reto oficial completo), `BIG-PROMPT.md` (datos, lo ya probado y la pregunta) y este archivo.
 Tu nombre y tu ángulo van en el mensaje. Aquí no solo opinas: **lee, escribe tu código, ejecútalo e informa**.
 
-Estas instrucciones prevalecen sobre `CONTEXTO.md` y `AGENTS.md` en lo que difieran.
+Estas instrucciones prevalecen sobre `CONTEXT.md` y `AGENTS.md` en lo que difieran.
 
 ## Pasos
 1. Lee `benchmark/candidates/claude_code_r2.py` (método base) y `benchmark/candidates/PLANTILLA.py` (interfaz).
@@ -18,7 +18,7 @@ Estas instrucciones prevalecen sobre `CONTEXTO.md` y `AGENTS.md` en lo que difie
    crees, verificado / inferido / desconocido.
 
 ## Reglas
-- Escribe solo en `borradores/r3_<nombre>/`. No leas `RESULTADOS-EXTERNOS.md` ni carpetas `externo*`: ya no deciden nada.
+- Escribe solo en `borradores/r3_<nombre>/`. No leas `HELD-OUT-RESULTS.md` ni carpetas `externo*`: ya no deciden nada.
 - Nada se ajusta con la muestra de prueba.
 - Todo se ejecuta dentro de una CAJA CERRADA (sin internet, sin tu carpeta personal, 4 hilos, 3,5 GB, 15 min).
   Cualquier otro comando se rechaza y tu sesión termina; no encadenes. Pon en la herramienta de terminal un tiempo límite de 900000 ms.

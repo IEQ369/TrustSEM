@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""U1: small U-Net with appearance augmentations. See ../PREREGISTRO-UNET.md. Runs in the PyTorch (GPU) environment."""
+"""U1: small U-Net with appearance augmentations. See ../PROTOCOL-UNET.md. Runs in the PyTorch (GPU) environment."""
 import os
 
 import numpy as np

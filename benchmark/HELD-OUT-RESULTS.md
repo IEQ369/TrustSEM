@@ -1,4 +1,4 @@
-# Resultados externos (ejecutados UNA vez, 2026-12-16 ~00:55, según CONGELADO.md)
+# Resultados externos (ejecutados UNA vez, 2026-12-16 ~00:55, según FROZEN-PLAN.md)
 Entrena con 2 especímenes y prueba en el tercero. 12 regiones. Error en pp (menor es mejor).
 
 | Método | AsCast | Q980_0h | Q980_9h | Media | Coste | Papel |

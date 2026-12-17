@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Is a candidate's `risk` any use for abstaining? Same tests P2 and P5 as in PREREGISTRO-RIESGO.md, on internal rows.
+"""Is a candidate's `risk` any use for abstaining? Same tests P2 and P5 as in PROTOCOL-RISK.md, on internal rows.
 
 P2: accepting the lower-risk half versus a random half.
 P5: the same, but the random draw only shuffles the risk among regions of the same specimen (does it detect measurements or specimens?).

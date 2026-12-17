@@ -13,4 +13,4 @@ Después: en cada imagen, comparar el brillo de los carburos con el del fondo y 
 (sirve para explicar la física en el resumen).
 
 ## Coordinación
-Buscar una señal de duda dentro de cada muestra (`benchmark/FLUJO.md`), video, notebook, licencia y entrega.
+Buscar una señal de duda dentro de cada muestra (`benchmark/WORKFLOW.md`), video, notebook, licencia y entrega.

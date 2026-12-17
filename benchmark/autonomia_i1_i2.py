@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""I1 (B vs N1 disagreement) and I2 (boundary-based interval). See PREREGISTRO-AUTONOMIA.md. Already existing outputs only (I1) and N1 on the 277 BSE images (I2)."""
+"""I1 (B vs N1 disagreement) and I2 (boundary-based interval). See PROTOCOL-AUTONOMY.md. Already existing outputs only (I1) and N1 on the 277 BSE images (I2)."""
 import csv, os, sys
 from pathlib import Path
 import numpy as np

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Ideal cut per image and 1-parameter rule (see PREREGISTRO-CORTE.md). Uses masks: exploratory."""
+"""Ideal cut per image and 1-parameter rule (see PROTOCOL-CUT.md). Uses masks: exploratory."""
 import csv
 from pathlib import Path
 

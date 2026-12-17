@@ -1,4 +1,4 @@
-> **RONDA 2: lee primero `benchmark/LECCIONES.md` (qué se probó, qué falló y tu encargo). No repitas lo que ya falló. Máximo 5 intentos: declara el número exacto.**
+> **RONDA 2: lee primero `benchmark/LESSONS.md` (qué se probó, qué falló y tu encargo). No repitas lo que ya falló. Máximo 5 intentos: declara el número exacto.**
 
 # PROMPTAZO — Reto 3.19 "Know when to stop" (arranque con todos los modelos)
 

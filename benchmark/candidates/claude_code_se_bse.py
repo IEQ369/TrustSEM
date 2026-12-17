@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""B with SE+BSE (fixed in advance in the written protocol PREREGISTRO-SE-BSE.md): features from `bse_low` and `se_low` concatenated.
+"""B with SE+BSE (fixed in advance in the written protocol PROTOCOL-SE-BSE.md): features from `bse_low` and `se_low` concatenated.
 Same random forest, seed and decision boundary as B; no extra data. Cost: the two cheap views.
 """
 import sys

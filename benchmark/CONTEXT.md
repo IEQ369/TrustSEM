@@ -25,14 +25,14 @@ Compara tu `MAE(todas)` con los controles que imprime. Sesión corta: máximo ~8
 - IoU B: intra-espécimen 0,69 (error 7,2 pp) vs cruzado 0,59 (14,0 pp) -> el problema es transferir entre especímenes.
 - SE+BSE como rasgos: 14,81 pp (refutado). Corrección de prevalencia EM: 17,46 pp (refutado).
 - No supervisado de MiMo (GMM por imagen, B elige grupo): 12,01 pp (semillas 12,02-12,22); AsCast 19,4, sigue mal las regiones. Secundario en el externo.
-- EXTERNO ya ejecutado (no repetir ni ajustar nada con él): B 11,82; B alta 11,13; no supervisado 12,01; constante 14,26. Ver RESULTADOS-EXTERNOS.md.
-- Abstención por riesgo del bosque (PREREGISTRO-RIESGO.md): bse_low 12,37 vs azar 13,96 (p 0,23); bse_high 8,16 vs 13,20, pero
-  permutando dentro de cada muestra 9,20 (p 0,25). No repetir esa señal. Flujo actual: FLUJO.md.
+- EXTERNO ya ejecutado (no repetir ni ajustar nada con él): B 11,82; B alta 11,13; no supervisado 12,01; constante 14,26. Ver HELD-OUT-RESULTS.md.
+- Abstención por riesgo del bosque (PROTOCOL-RISK.md): bse_low 12,37 vs azar 13,96 (p 0,23); bse_high 8,16 vs 13,20, pero
+  permutando dentro de cada muestra 9,20 (p 0,25). No repetir esa señal. Flujo actual: WORKFLOW.md.
 - B predice casi un número fijo por muestra (dispersión 0,2). Sin normalización por rango (N1): dispersión 1,14 pero 19,06.
-  Resumen de todo por requisito del reto: HALLAZGOS.md.
-- Ronda 3 (detalle en ARBOL.md): promete añadir rasgos sin rango JUNTO a los de rango (12,5-14,0; la predicción sigue mejor
+  Resumen de todo por requisito del reto: FINDINGS.md.
+- Ronda 3 (detalle en TREE.md): promete añadir rasgos sin rango JUNTO a los de rango (12,5-14,0; la predicción sigue mejor
   a cada imagen, pero AsCast empeora). Ninguna señal de duda nueva funcionó.
-- Unión de ambas (PREREGISTRO-UNION.md): 12,74, AsCast 19,8; no se adopta. Su ambigüedad pasa P5 en 4 semillas (observación
+- Unión de ambas (PROTOCOL-UNION.md): 12,74, AsCast 19,8; no se adopta. Su ambigüedad pasa P5 en 4 semillas (observación
   sin prerregistrar: falta confirmarla con imágenes nuevas).
-- La duda de la unión NO se confirma en imágenes nuevas (p 0,22; PREREGISTRO-CONFIRMACION.md).
+- La duda de la unión NO se confirma en imágenes nuevas (p 0,22; PROTOCOL-CONFIRMATION.md).
 - Aviso: en bse_low los carburos son MÁS OSCUROS que la matriz en las 12 regiones; no hay inversión de polaridad en AsCast.

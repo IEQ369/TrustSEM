@@ -16,4 +16,4 @@ Both numbers were reproduced from a clean clone on 17 Dec 2026 (a few minutes ea
 - `python benchmark/reproducir.py` is the one exception, for auditors only: it re-runs the frozen held-out configuration, tuning nothing, to regenerate the published per-region table, the official comparators and the plot. It is a reproduction of the published run, not a new evaluation. To check the published numbers without running anything, use the notebook in `submission/`, which reads the saved results.
 - `claude_code_r2.py` reuses the features of candidate B proposed with MiMo (`archive/agent-reports/mimo/`).
 - `EXTRA=1` additionally needs the full dataset (see `datos_extra.py`).
-- `CONTEXTO.md` is the compact summary for giving context to an AI assistant.
+- `CONTEXT.md` is the compact summary for giving context to an AI assistant.

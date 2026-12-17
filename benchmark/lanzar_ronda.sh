@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-# Test round with the big prompt (PROMPTAZO.md). Usage: benchmark/lanzar_ronda.sh <nombre>   (gpt|deepseek|mimo|nvidia|gemini|sonnet|fable)
+# Test round with the big prompt (BIG-PROMPT.md). Usage: benchmark/lanzar_ronda.sh <nombre>   (gpt|deepseek|mimo|nvidia|gemini|sonnet|fable)
 cd "$(dirname "$0")/.." || exit 1
 V=()
 case "$1" in
@@ -16,5 +16,5 @@ esac
 mkdir -p "borradores/r3_$1"
 echo "=== $1 · $M · $(date +%H:%M:%S) ==="
 timeout 3600 ~/.local/bin/opencode run -m "$M" "${V[@]}" "Tu nombre es $1 y tu ángulo es: $A. Sigue los archivos adjuntos." \
-  -f benchmark/RETO-3.19.md -f benchmark/PROMPTAZO.md -f benchmark/RONDA-PRUEBAS.md 2>&1 | tee "borradores/r3_$1/salida.log"
+  -f benchmark/CHALLENGE-3.19.md -f benchmark/BIG-PROMPT.md -f benchmark/TEST-ROUND.md 2>&1 | tee "borradores/r3_$1/salida.log"
 echo "=== fin $1 · $(date +%H:%M:%S) ==="

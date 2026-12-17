@@ -1,7 +1,7 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """M1: MicroNet features (pretrained ResNet18, frozen) + the same random forest as method B.
 
-Written protocol: ../PREREGISTRO-MICRONET.md. Weights: huggingface.co/jstuckner/microscopy-resnet18-micronet (MIT),
+Written protocol: ../PROTOCOL-MICRONET.md. Weights: huggingface.co/jstuckner/microscopy-resnet18-micronet (MIT),
 encoder from github.com/nasa/pretrained-microscopy-models. No leakage: fit() only uses `entrenamiento`.
 Separate environment: .venvs/micronet (PyTorch with GPU).
 """

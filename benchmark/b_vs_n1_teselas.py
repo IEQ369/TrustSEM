@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""B (frozen) versus N1 on the 114 tiles of E2. Written protocol: PREREGISTRO-AUTONOMIA.md (section «B»). One single run only."""
+"""B (frozen) versus N1 on the 114 tiles of E2. Written protocol: PROTOCOL-AUTONOMY.md (section «B»). One single run only."""
 import csv, os, sys
 from pathlib import Path
 import numpy as np

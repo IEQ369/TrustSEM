@@ -180,7 +180,7 @@ md("""
 ## 7. A pretrained alternative: MicroNet (preregistered, one configuration)
 A frozen ResNet18 pretrained on MicroNet micrographs (NASA, MIT) replaced the 14 hand-made features (same forest, no per-image rank).
 It **failed the adoption rule** (internal MAE 19.66 against 13.96). Two things changed at once (encoder and normalization), so this says nothing
-general about transfer learning. Weights are not needed to read this notebook; see `benchmark/PREREGISTRO-MICRONET.md` to reproduce.
+general about transfer learning. Weights are not needed to read this notebook; see `benchmark/PROTOCOL-MICRONET.md` to reproduce.
 """)
 code("""
 import json

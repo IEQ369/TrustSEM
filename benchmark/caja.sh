@@ -28,7 +28,7 @@ a=(--unshare-all --die-with-parent --new-session --clearenv
 [[ "$SEED" =~ ^[0-9]+$ ]] && a+=(--setenv SEED "$SEED")
 # Anything that has already seen the held-out evaluation does not enter the sandbox.
 for x in "$T"/results/externo_B_* "$T"/results/externo_mimo_nosup "$T"/results/reproduccion; do [ -d "$x" ] && a+=(--tmpfs "$x"); done
-for x in "$T"/RESULTADOS-EXTERNOS.md "$T"/HALLAZGOS.md "$T"/CONTEXTO.md "$T"/results/externo_resumen.txt; do [ -f "$x" ] && a+=(--ro-bind /dev/null "$x"); done
+for x in "$T"/HELD-OUT-RESULTS.md "$T"/FINDINGS.md "$T"/CONTEXT.md "$T"/results/externo_resumen.txt; do [ -f "$x" ] && a+=(--ro-bind /dev/null "$x"); done
 
 if [ "$MODO" = libre ]; then
   a+=(--tmpfs "$D/data/processed/labels")

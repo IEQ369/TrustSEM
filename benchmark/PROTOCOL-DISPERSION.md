@@ -4,7 +4,7 @@
 Sin máscaras. **Ya visto (no es ciego):** en el banco interno, P5 p = 0,009 (semilla 12345), 0,568 (1), 0,035 (2), 0,037 (3): 3 de 4 semillas bajo 0,05, aceptadas 9,1-9,8 frente a 13,9-14,1 (la 1: 13,5).
 Probada ~45 ideas el mismo día: una p de 0,009 entre tantas puede ser suerte.
 
-**Prueba (idéntica a `PREREGISTRO-CONFIRMACION.md`):** 24 imágenes Helios NanoLab, BSE dwell bajo, 5 y 20 kV (8 por muestra), que no
+**Prueba (idéntica a `PROTOCOL-CONFIRMATION.md`):** 24 imágenes Helios NanoLab, BSE dwell bajo, 5 y 20 kV (8 por muestra), que no
 sirvieron para elegir la señal. Se entrena con las 4 regiones de UNA muestra (10 kV) y se evalúan las 16 imágenes de las otras dos; tres
 entrenamientos. Semillas 12345, 1, 2 y 3: riesgo y error de cada imagen se PROMEDIAN; una sola prueba.
 **Estadístico:** error medio de las 8 (50 %) de menor riesgo; referencia: permutar el riesgo dentro de cada muestra y kV.

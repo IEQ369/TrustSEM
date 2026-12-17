@@ -15,7 +15,7 @@ pp = puntos porcentuales de error en la fracción de carburo. "Interno" = entren
 ## El problema principal
 B predice casi un número fijo dentro de cada muestra de prueba (desv. predicción / desv. verdad = 0,20), y el nivel depende
 de la muestra de entrenamiento (ej.: entrenado con 9h responde 26-27 % a AsCast, cuya verdad es 33-62 %).
-- **N1** (sin normalización por rango): se mueve (1,14) pero en mala dirección; 19,06. Ver `PREREGISTRO-NORMALIZACION.md`.
+- **N1** (sin normalización por rango): se mueve (1,14) pero en mala dirección; 19,06. Ver `PROTOCOL-NORMALIZATION.md`.
 - Medido: la normalización por rango aplana la respuesta. Inferido: el brillo que entra al quitarla no indica cantidad.
 - Sin probar: ajuste afín centrado en la moda (idea de Fable), CDF congelada del entrenamiento (idea de MiMo), limpieza de ruido.
 
@@ -68,7 +68,7 @@ Aceptar solo por ese dato (quitar Nital) da 11,73 pp, mejor que cualquier señal
   El carburo sigue siendo más oscuro que la matriz (160 frente a 198).
 - Q980_0h_WC_Overview_Nital (r 0,17; -25 pp): la matriz tiene zonas moteadas tan oscuras como el carburo; el carburo es liso.
 - Sin probar: quitar los surcos finos antes del umbral; usar lisura además del gris.
-- Árbol completo: ver ARBOL.md. Total 79 ejecuciones registradas (76 internas, 3 externas).
+- Árbol completo: ver TREE.md. Total 79 ejecuciones registradas (76 internas, 3 externas).
 - Fable y MiMo sobre el patrón: exploratorio; no contarlo como hallazgo (n real 12 imágenes; el 9,1 es un oráculo).
   Fable: una sola prueba preregistrada de surcos+lisura. MiMo: no tocar el método; como mucho apéndice.
 

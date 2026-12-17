@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Tests P1-P4 of PREREGISTRO-RIESGO.md, using only the internal bench rows already generated (trains nothing)."""
+"""Tests P1-P4 of PROTOCOL-RISK.md, using only the internal bench rows already generated (trains nothing)."""
 import csv
 import sys
 from pathlib import Path

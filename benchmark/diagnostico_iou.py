@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Pixel-by-pixel diagnostic of classifier B (see PREREGISTRO-SE-BSE.md). Training/internal only.
+"""Pixel-by-pixel diagnostic of classifier B (see PROTOCOL-SE-BSE.md). Training/internal only.
 
 Usage: diagnostico_iou.py bse_low [se_low ...]   (views whose features are concatenated)
 """

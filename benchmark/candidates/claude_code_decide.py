@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""B + the three decisions: accept, request another view, abstain. Rule: ../PREREGISTRO-DECISION.md.
+"""B + the three decisions: accept, request another view, abstain. Rule: ../PROTOCOL-DECISION.md.
 
 The measurement is B's (same features and random forest), with one random forest per view. The decision uses "two tones" (Otsu's eta),
 which needs no masks. STATUS: see the result at the end of the preregistration before trusting the decision.

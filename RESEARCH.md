@@ -41,30 +41,30 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 ## 3. Chronology
 | When (Bolivia) | What happened | Where |
 |---|---|---|
-| 14–15 Dec | Challenge released; team of three; starter, data and official rules read; 5 controls reproduced (Otsu, constant…) | `archive/docs/reto.md`, `benchmark/RETO-3.19.md` |
-| 15–16 Dec | Forest **B** and the internal bench; one written rule per idea ("preregistration"); more than 45 stop signals tried by then (over 50 by the end) | `benchmark/ARBOL.md`, `PREREGISTRO-*.md` |
-| 16 Dec evening | **Held-out run, once**: B 11.82 vs constant 14.26; expensive view 11.13 (≈25× the cost) | `RESULTADOS-EXTERNOS.md`, `results/externo_*` |
-| 16 Dec | Exploratory physics (voltage, detector); MicroNet; object filter O1; small U-Net | `PREREGISTRO-MICRONET.md`, `-OBJETOS.md`, `-UNET.md` |
+| 14–15 Dec | Challenge released; team of three; starter, data and official rules read; 5 controls reproduced (Otsu, constant…) | `archive/docs/reto.md`, `benchmark/CHALLENGE-3.19.md` |
+| 15–16 Dec | Forest **B** and the internal bench; one written rule per idea ("preregistration"); more than 45 stop signals tried by then (over 50 by the end) | `benchmark/TREE.md`, `PROTOCOL-*.md` |
+| 16 Dec evening | **Held-out run, once**: B 11.82 vs constant 14.26; expensive view 11.13 (≈25× the cost) | `HELD-OUT-RESULTS.md`, `results/externo_*` |
+| 16 Dec | Exploratory physics (voltage, detector); MicroNet; object filter O1; small U-Net | `PROTOCOL-MICRONET.md`, `-OBJECTS.md`, `-UNET.md` |
 | 17 Dec, early | Four independent AI agents in isolated copies (Fable, MiMo, DeepSeek, Sonnet+Fable): **N1**, **N6c**, **D1**, fine-tuned U-Net | `archive/agent-reports/agentes-17dic/` |
-| 17 Dec, morning | Our audit: reproduced N1, N6c, the U-Net and D1; I1, I2 refuted; ceiling of the second view; flag | `benchmark/PREREGISTRO-AUTONOMIA.md` |
+| 17 Dec, morning | Our audit: reproduced N1, N6c, the U-Net and D1; I1, I2 refuted; ceiling of the second view; flag | `benchmark/PROTOCOL-AUTONOMY.md` |
 | 17 Dec, midday | Three further reviewers (GPT 6.3 astra, Fable, DeepSeek); two last preregistered checks (E1 refuted, E2 partial); research frozen | `archive/agent-reports/agentes-17dic-revision/` |
 | 17 Dec, afternoon | An outside reviewer's issue (#1) verified and its corrections applied | `submission/FROZEN_NUMBERS.md` |
-| 17 Dec, 15:50 | Last check, protocol written first, run once: delivered forest against N1 on the 114 unseen tiles (15.31 vs 7.79 pp; training mean 17.84). Exploratory; the delivered method does not change. Research frozen | `benchmark/PREREGISTRO-AUTONOMIA.md` (section "RESULTADO B"), `results/campana_final/e2_b_vs_n1.csv` |
+| 17 Dec, 15:50 | Last check, protocol written first, run once: delivered forest against N1 on the 114 unseen tiles (15.31 vs 7.79 pp; training mean 17.84). Exploratory; the delivered method does not change. Research frozen | `benchmark/PROTOCOL-AUTONOMY.md` (section "RESULTADO B"), `results/campana_final/e2_b_vs_n1.csv` |
 
 ## 4. Hypotheses, results and decisions (the ones that changed the story)
 | Idea | Result | Verdict | Source |
 |---|---|---|---|
-| Forest B on 14 rank-normalised features | held-out 11.82 vs 14.26; follows the training specimen's level (spread 0.2 internal, 0.51 held-out); a constant between 23.5 and 40 % ties it | [C] delivered, weak transfer | `PREREGISTRO-CONFIRMACION.md` |
-| Shape-aware fixes (O1 object filter, U-Net) | helped quenched specimens, hurt AsCast | [E] mixed; one reading (not tested) is that it follows the sign of B's bias in each specimen | `PREREGISTRO-OBJETOS.md`, `-UNET.md` |
-| N1: threshold at the midpoint of the two grey modes | 4.85 internal (4.20 without 2 fallback rows); 9.80 vs B 12.13 on 277; 7.79 vs 17.84 (constant) on tiles; 17.8 at 5 kV | [E] promising | `PREREGISTRO-N1-CONFIRMACION.md` |
+| Forest B on 14 rank-normalised features | held-out 11.82 vs 14.26; follows the training specimen's level (spread 0.2 internal, 0.51 held-out); a constant between 23.5 and 40 % ties it | [C] delivered, weak transfer | `PROTOCOL-CONFIRMATION.md` |
+| Shape-aware fixes (O1 object filter, U-Net) | helped quenched specimens, hurt AsCast | [E] mixed; one reading (not tested) is that it follows the sign of B's bias in each specimen | `PROTOCOL-OBJECTS.md`, `-UNET.md` |
+| N1: threshold at the midpoint of the two grey modes | 4.85 internal (4.20 without 2 fallback rows); 9.80 vs B 12.13 on 277; 7.79 vs 17.84 (constant) on tiles; 17.8 at 5 kV | [E] promising | `PROTOCOL-N1-CONFIRMATION.md` |
 | N6c, phase-anchored forest | 10.59 internal, 12.92 on 277 | [R] copies training level again | `agentes-17dic/RESULTADO_mimo.md` |
 | Fine-tuned MicroNet U-Net | 8.12 (3 seeds), AsCast Nital −45 pp every seed | [E] promising, internal only | `agentes-17dic/RESULTADO_sonnet_fable.md` |
-| Stop signals (>50) | none confirmed on new images; the two best failed | [R] | `PREREGISTRO-DISPERSION.md`, `-RIESGO.md` |
-| I1, I2, D1 | p=0.935 / coverage 26 % / p=0.058 | [R] / [R] / inconclusive | `PREREGISTRO-AUTONOMIA.md` |
+| Stop signals (>50) | none confirmed on new images; the two best failed | [R] | `PROTOCOL-DISPERSION.md`, `-RISK.md` |
+| I1, I2, D1 | p=0.935 / coverage 26 % / p=0.058 | [R] / [R] / inconclusive | `PROTOCOL-AUTONOMY.md` |
 | Second view (BSE low→high) | ceiling 1.30 internal, 1.03 (B), 1.33 (N1) pp; high dwell worse on average | [E] bounded benefit | `autonomia_hc_ha.py` |
 | Retrospective oracles, 136 pairs (within 5 pp) | B cheap 29, N1 cheap 59, N1 choosing the view 69, choosing B or N1 on the cheap view 76, everything 90 | [E] headroom, not a policy | `archive/agent-reports/agentes-17dic-revision/` |
-| E1 secondary carbides; E2 unseen tiles | refuted / partial (macro 7.79; AsCast 12.37) | [R] / [E] | `PREREGISTRO-AUTONOMIA.md` |
-| Forest B against N1 on the 114 unseen tiles (protocol written first, run once) | B 15.31, N1 7.79, training mean 17.84 (AsCast 16.17 / 12.37 / 18.31; Q980 0h 17.22 / 7.64 / 19.14; Q980 9h 12.54 / 3.35 / 16.07); N1 lower in 3 of 3 specimens and 11 of 11 fields; no p-values | [E] same 12 fields, tiles not independent; B stays the delivered method | `PREREGISTRO-AUTONOMIA.md`, `b_vs_n1_teselas.py` |
+| E1 secondary carbides; E2 unseen tiles | refuted / partial (macro 7.79; AsCast 12.37) | [R] / [E] | `PROTOCOL-AUTONOMY.md` |
+| Forest B against N1 on the 114 unseen tiles (protocol written first, run once) | B 15.31, N1 7.79, training mean 17.84 (AsCast 16.17 / 12.37 / 18.31; Q980 0h 17.22 / 7.64 / 19.14; Q980 9h 12.54 / 3.35 / 16.07); N1 lower in 3 of 3 specimens and 11 of 11 fields; no p-values | [E] same 12 fields, tiles not independent; B stays the delivered method | `PROTOCOL-AUTONOMY.md`, `b_vs_n1_teselas.py` |
 
 ## 5. What we decided, and why
 1. **Deliver B** as the measurement (`fraction`); `accept` is always true and `risk` is the forest ambiguity, **not validated as confidence**. N1 is reported as an exploratory finding, not as the delivered method.
@@ -89,5 +89,5 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 The team was new to both machine learning and microscopy, and the repository keeps the material written to learn along the way (in Spanish): `archive/docs/como-funciona.md` (how the system works, without assuming ML), `archive/docs/reto.md` (the challenge rules), `archive/docs/experimentos.md` (what was tried), `archive/team/` (step-by-step task sheets for each member), `archive/contributions/` (each member's work and notes) and `archive/ai-council/` (the councils of AI advisers and their verdicts).
 
 ## 9. Where to look
-Per-idea rules and outcomes: `benchmark/PREREGISTRO-*.md` · tree of the internal bench: `benchmark/ARBOL.md` · findings: `benchmark/HALLAZGOS.md` · independent agents and the audit: `archive/agent-reports/agentes-17dic/` (reports, `MATRIZ_I3.md`) and `…/agentes-17dic-revision/` (three reviewers + our audit) · scripts: `benchmark/*.py` · results: `benchmark/results/` · frozen numbers: `submission/FROZEN_NUMBERS.md`.
+Per-idea rules and outcomes: `benchmark/PROTOCOL-*.md` · tree of the internal bench: `benchmark/TREE.md` · findings: `benchmark/FINDINGS.md` · independent agents and the audit: `archive/agent-reports/agentes-17dic/` (reports, `MATRIZ_I3.md`) and `…/agentes-17dic-revision/` (three reviewers + our audit) · scripts: `benchmark/*.py` · results: `benchmark/results/` · frozen numbers: `submission/FROZEN_NUMBERS.md`.
 Data: HCCI SEM dataset (Zenodo 10.5281/zenodo.21931379, CC BY 4.0). Starter code: MIT. Pre-trained MicroNet weights (NASA; MIT-licensed, downloaded separately, not redistributed here). AI assistants are declared in the README.

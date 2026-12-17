@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Ceilings with a "perfect cut" (uses masks; diagnostic only). See PREREGISTRO-TECHOS.md."""
+"""Ceilings with a "perfect cut" (uses masks; diagnostic only). See PROTOCOL-CEILINGS.md."""
 import csv
 import os
 import sys

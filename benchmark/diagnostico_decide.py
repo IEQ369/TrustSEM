@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Test 1, comparison of the policy against chance, and error-coverage curve. Internal only. See PREREGISTRO-DECISION.md."""
+"""Test 1, comparison of the policy against chance, and error-coverage curve. Internal only. See PROTOCOL-DECISION.md."""
 import csv
 import sys
 from pathlib import Path

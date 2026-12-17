@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""E1 (measurand: magenta vs magenta+green) and E2 (N1 on tiles outside the central crop). See PREREGISTRO-AUTONOMIA.md. CPU, no training."""
+"""E1 (measurand: magenta vs magenta+green) and E2 (N1 on tiles outside the central crop). See PROTOCOL-AUTONOMY.md. CPU, no training."""
 import csv, os, sys, io
 from pathlib import Path
 import numpy as np

@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""H-C (ceiling of the benefit of another view) and H-A (no-two-modes flag outside 5 kV). See PREREGISTRO-AUTONOMIA.md. Already existing outputs only."""
+"""H-C (ceiling of the benefit of another view) and H-A (no-two-modes flag outside 5 kV). See PROTOCOL-AUTONOMY.md. Already existing outputs only."""
 import csv, collections
 from pathlib import Path
 import numpy as np

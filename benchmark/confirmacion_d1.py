@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""PREREGISTRO-AUTONOMIA.md (D1): confirms or not the U-Net per-object entropy on the 24 new 5 and 20 kV images."""
+"""PROTOCOL-AUTONOMY.md (D1): confirms or not the U-Net per-object entropy on the 24 new 5 and 20 kV images."""
 import csv, os, sys
 from pathlib import Path
 os.environ["EXTRA"] = "0"
