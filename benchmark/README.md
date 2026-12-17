@@ -1,5 +1,5 @@
 # Code and results
-File names, identifiers and the working notes (`*.md`) in this folder are in Spanish, the language the team worked in; the comments of the main files (`harness.py`, `reproducir.py` and the three candidates `claude_code_r2.py`, `raiz_n1_fable.py`, `claude_code_decide.py`) are in English.
+File names, identifiers (functions, variables, column names), printed messages and the working notes (`*.md`) in this folder are in Spanish, the language the team worked in. Comments and docstrings of every script are in English.
 
 From the repository root (Python 3.10+):
 ```bash

@@ -59,7 +59,7 @@ archive/       how we got there: everything from the working process, kept for t
 | `team/`, `docs/` | task sheets, learning notes and working files (Spanish; start at `archive/team/README_equipo.md`) |
 | `notebook_16dec/` | the first notebook, superseded by `submission/TrustSEM_notebook.ipynb` |
 
-Working notes, file names inside `benchmark/` and code comments are in Spanish, the language the team worked in; everything a reviewer needs is in English in this file, the PDF, the notebook, `submission/SUMMARY_EN.md` and `RESEARCH.md`.
+Working notes, file names inside `benchmark/` and the identifiers of the code are in Spanish, the language the team worked in (code comments are in English); everything a reviewer needs is in English in this file, the PDF, the notebook, `submission/SUMMARY_EN.md` and `RESEARCH.md`.
 
 ## Scope of the evidence
 
