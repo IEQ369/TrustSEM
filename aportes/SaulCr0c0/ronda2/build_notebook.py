@@ -623,7 +623,8 @@ md(r"""
 - The cheap-view forest beats the training-mean constant (11.82 vs 14.26 pp) but follows the **training specimens more than the
   image**: predictions within a specimen vary about 0.5 times as much as the truth (held-out), held-out Pearson is -0.31, and
   only 3 of 12 regions are within 5 pp.
-- The expensive view costs 25x for 0.69 pp; it helps some regions and hurts others (10.0 -> 14.5 pp in one of them).
+- The expensive view costs 25x for 0.69 pp: it improves 6 of the 12 regions and worsens the other 6 (3 of them by more than
+  1 pp; the worst goes 10.0 -> 14.5 pp).
 - **We did not find a validated signal for when to stop.** More than 45 signals were tried (forest ambiguity, view and model
   disagreement, perturbations, shapes, edges, histograms, calibration, out-of-distribution distance...); those that looked good
   recognised the **specimen**, not the measurement, or failed on new images (both preregistered signals failed: p = 0.22 and
