@@ -8,5 +8,7 @@ opencode.json
 salida_t*/
 *.npy
 processed/
+repos/
+!archive/repos/
 *.zip
 !data/datos_procesados.zip

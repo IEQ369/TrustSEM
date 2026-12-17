@@ -7,7 +7,7 @@ Usage:
 
 This script only assembles the notebook: each cell is the text below, verbatim. It makes the notebook easy to review
 in a diff and to check that all code cells run from top to bottom without errors.
-Final version of 17 Dec 2026, based on the team's round-2 notebook (contributions/SaulCr0c0/ronda2/).
+Final version of 17 Dec 2026, based on the team's round-2 notebook (archive/contributions/SaulCr0c0/ronda2/).
 """
 import json
 import os

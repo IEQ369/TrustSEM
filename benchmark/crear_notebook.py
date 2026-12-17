@@ -1,4 +1,4 @@
-"""Genera submission/TrustSEM.ipynb (sin salidas). Ejecutarlo con ejecutar_notebook.py para incrustar las salidas."""
+"""Genera archive/notebook_16dec/TrustSEM.ipynb (sin salidas). Ejecutarlo con ejecutar_notebook.py para incrustar las salidas."""
 import json
 from pathlib import Path
 
@@ -40,7 +40,7 @@ if not STARTER.exists():   # official starter (harness dependency): https://gith
     subprocess.check_call(["git", "clone", "-q", "https://github.com/DL4EM/michack3-reliable-sem", str(STARTER)])
 DATA = STARTER / "data/processed"
 if not (DATA / "index.json").exists():   # 48 images + 12 masks shipped with this repository (CC BY 4.0)
-    z = next(p for p in (ROOT / "data/datos_procesados.zip", ROOT / "team/datos_procesados.zip") if p.exists())
+    z = next(p for p in (ROOT / "data/datos_procesados.zip", ROOT / "archive/team/datos_procesados.zip") if p.exists())
     zipfile.ZipFile(z).extractall(STARTER / "data")
 sys.path[:0] = [str(STARTER / "src"), str(ROOT / "benchmark"), str(ROOT / "benchmark/candidatos")]
 os.environ["EXTRA"] = "0"
@@ -238,6 +238,6 @@ for i, c in enumerate(celdas):
     c["id"] = f"c{i:02d}"
 nb = {"cells": celdas, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                                     "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-salida = RAIZ / "submission" / "TrustSEM.ipynb"
+salida = RAIZ / "archive" / "notebook_16dec" / "TrustSEM.ipynb"
 salida.write_text(json.dumps(nb, ensure_ascii=False, indent=1))
 print("escrito", salida, len(celdas), "celdas")

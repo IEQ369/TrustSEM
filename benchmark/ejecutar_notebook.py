@@ -1,4 +1,4 @@
-"""Ejecuta submission/TrustSEM.ipynb celda a celda con el núcleo de Jupyter y guarda las salidas dentro del archivo."""
+"""Ejecuta archive/notebook_16dec/TrustSEM.ipynb celda a celda con el núcleo de Jupyter y guarda las salidas dentro del archivo."""
 import json
 import queue
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 from jupyter_client.manager import KernelManager
 
 RAIZ = Path(__file__).resolve().parent.parent
-ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "submission/TrustSEM.ipynb"
+ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "archive/notebook_16dec/TrustSEM.ipynb"
 nb = json.loads(ruta.read_text())
 km = KernelManager()
 km.kernel_cmd = [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"]

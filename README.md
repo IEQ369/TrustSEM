@@ -41,16 +41,25 @@ jupyter lab submission/TrustSEM_notebook.ipynb
 
 ## What is where
 
-| Folder | Content |
-|---|---|
-| `submission/` | 2-page summary (PDF and Typst source), the notebook and its builder, Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
-| `benchmark/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
-| `agent-reports/` | reports of the independent AI agents and our audits of them |
-| `contributions/` | each team member's working contributions (earlier notebook versions, figures, image inspection) |
-| `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |
-| `docs/`, `team/` | the team's learning notes, task sheets and working files (Spanish; start at `team/README_equipo.md`) |
+```
+README.md      this file
+RESEARCH.md    the whole trail: hypotheses, negative results, findings and audits
+LICENSE        MIT
+submission/    what we deliver: 2-page PDF (and its Typst source), notebook, summaries, figures, frozen numbers
+benchmark/     the code: evaluation harness, candidates, written protocols, saved results
+data/          the 48 images and 12 reference masks (CC BY 4.0)
+archive/       how we got there: everything from the working process, kept for traceability
+```
 
-Working notes are in Spanish, the language the team worked in; everything a reviewer needs is in English in this file, the PDF, `SUMMARY_EN.md` and `RESEARCH.md`.
+| Inside `archive/` | Content |
+|---|---|
+| `agent-reports/` | reports of the independent AI agents and our audits of them |
+| `ai-council/` | the councils of AI advisers and their verdicts |
+| `contributions/` | each team member's working contributions (earlier notebook versions, figures, image inspection) |
+| `team/`, `docs/` | task sheets, learning notes and working files (Spanish; start at `archive/team/README_equipo.md`) |
+| `notebook_16dec/` | the first notebook, superseded by `submission/TrustSEM_notebook.ipynb` |
+
+Working notes, file names inside `benchmark/` and code comments are in Spanish, the language the team worked in; everything a reviewer needs is in English in this file, the PDF, the notebook, `submission/SUMMARY_EN.md` and `RESEARCH.md`.
 
 ## Scope of the evidence
 

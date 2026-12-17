@@ -28,7 +28,7 @@ No lo ve como problema principal. Propone bilateral o non-local means; riesgo de
 - El externo no es independiente: el desarrollo ya había usado las 3 muestras. n = 3.
 
 ## Consejo sobre el promptazo (opinión, 16 dic ~15:10) y comprobación
-- Veredicto en `ai-council/promptazo/VEREDICTO.md`. Pide: P5 exploratorio y no filtro; predeclarar la ejecución que cuenta y la
+- Veredicto en `archive/ai-council/promptazo/VEREDICTO.md`. Pide: P5 exploratorio y no filtro; predeclarar la ejecución que cuenta y la
   vista; reportar efecto y tabla por región; corregir la línea sobre la ambigüedad del bosque.
 - Comprobado: con una duda perfecta (riesgo = error real, inalcanzable) P5 da p < 0,001, así que la prueba se puede pasar.
 - El presidente recibió el texto cortado (prompt de 58 KB); las revisiones casi no le llegaron. Los 5 asesores sí lo leyeron entero.

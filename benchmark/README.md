@@ -10,6 +10,6 @@ EXTRA=0 python benchmark/harness.py benchmark/candidatos/claude_code_r2.py --int
 ```
 - Todo lo final de una vez: `python benchmark/reproducir.py` (tabla por región, comparadores oficiales y gráfico).
 - Usa siempre `--interno`. **Sin esa opción corre la evaluación externa, que es de una sola vez.**
-- `claude_code_r2.py` reutiliza los rasgos del candidato B propuesto con MiMo (`agent-reports/mimo/`).
+- `claude_code_r2.py` reutiliza los rasgos del candidato B propuesto con MiMo (`archive/agent-reports/mimo/`).
 - `EXTRA=1` necesita además el dataset completo (ver `datos_extra.py`).
 - `CONTEXTO.md` es el resumen compacto para dar contexto a un asistente de IA.

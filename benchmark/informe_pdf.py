@@ -110,7 +110,7 @@ PIE = '<div class="pie"><span>TrustSEM · Challenge 3.19 · github.com/IEQ369/Tr
 CREDITOS = ('<p class="nota"><b>Data</b> HCCI SEM dataset, Bachmann, Stiefel, M&uuml;ller &amp; M&uuml;cklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0; starter code DL4EM/michack3-reliable-sem. '
             '<b>Reference</b> MicroNet pretrained encoders, npj Computational Materials (2022), doi:10.1038/s41524-022-00878-5. '
             '<b>AI use</b> Code and analysis were produced with AI assistants (Claude Code and Claude Fable; candidates and reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and ChatGPT models). '
-            '<b>Reproduce</b> <code>submission/TrustSEM.ipynb</code> at tag <code>v1.0-submission</code>.</p>')
+            '<b>Reproduce</b> <code>archive/notebook_16dec/TrustSEM.ipynb</code> at tag <code>v1.0-submission</code>.</p>')
 
 
 def main():
