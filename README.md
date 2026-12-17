@@ -45,10 +45,10 @@ jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 |---|---|
 | `entrega/` | 2-page summary (PDF and Typst source), Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
 | `trabajo-3.19/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
-| `otros-candidatos/` | reports of the independent AI agents and our audits of them |
+| `agent-reports/` | reports of the independent AI agents and our audits of them |
 | `aportes/` | each team member's contributions (notebook, figures, image inspection) |
 | `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |
-| `docs/`, `equipo/` | the team's learning notes, task sheets and working files (Spanish; start at `equipo/README_equipo.md`) |
+| `docs/`, `team/` | the team's learning notes, task sheets and working files (Spanish; start at `team/README_equipo.md`) |
 
 Working notes are in Spanish, the language the team worked in; everything a reviewer needs is in English in this file, the PDF, `SUMMARY_EN.md` and `RESEARCH.md`.
 

@@ -42,4 +42,4 @@ que distinga imágenes dentro de una misma muestra.
 - [ ] Video de ~2 minutos (borrador de guion)
 - [ ] Notebook ejecutable final
 
-Tareas siguientes: [equipo/siguientes-tareas.md](siguientes-tareas.md).
+Tareas siguientes: [team/siguientes-tareas.md](siguientes-tareas.md).

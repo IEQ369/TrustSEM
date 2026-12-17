@@ -10,6 +10,6 @@ EXTRA=0 python trabajo-3.19/harness.py trabajo-3.19/candidatos/claude_code_r2.py
 ```
 - Todo lo final de una vez: `python trabajo-3.19/reproducir.py` (tabla por región, comparadores oficiales y gráfico).
 - Usa siempre `--interno`. **Sin esa opción corre la evaluación externa, que es de una sola vez.**
-- `claude_code_r2.py` reutiliza los rasgos del candidato B propuesto con MiMo (`otros-candidatos/mimo/`).
+- `claude_code_r2.py` reutiliza los rasgos del candidato B propuesto con MiMo (`agent-reports/mimo/`).
 - `EXTRA=1` necesita además el dataset completo (ver `datos_extra.py`).
 - `CONTEXTO.md` es el resumen compacto para dar contexto a un asistente de IA.

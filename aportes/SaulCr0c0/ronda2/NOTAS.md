@@ -87,7 +87,7 @@ bueno que alguien del equipo lo abra una vez sin mirar nada más.
 
 ## 6. Reglas cumplidas
 
-- Solo escribí en `aportes/SaulCr0c0/ronda2/`. No toqué `trabajo-3.19/`, `equipo/`, `datos/`, ni carpetas de otras personas.
+- Solo escribí en `aportes/SaulCr0c0/ronda2/`. No toqué `trabajo-3.19/`, `team/`, `datos/`, ni carpetas de otras personas.
 - **Cero ejecuciones del banco**: no hay evaluaciones externas nuevas ni `harness.py` (ni con `--interno`); todo sale de los
   CSV ya guardados.
 - Nada sensible en el repo: sin claves, sin datos personales, sin chats.

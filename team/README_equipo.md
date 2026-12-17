@@ -15,19 +15,19 @@ Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.
 | Entender el problema y el sistema (sin saber ML) | [docs/como-funciona.md](../docs/como-funciona.md) |
 | Leer las reglas del reto | [docs/reto.md](../docs/reto.md) |
 | Ver qué se probó y con qué resultado | [docs/experimentos.md](../docs/experimentos.md) |
-| Saber mi tarea | [equipo/README.md](README.md) |
+| Saber mi tarea | [team/README.md](README.md) |
 | Subir lo que avancé | [CONTRIBUIR.md](CONTRIBUIR.md) |
-| Ver el consejo de IAs | [consejo/](../consejo/) |
+| Ver el consejo de IAs | [ai-council/](../ai-council/) |
 | Ejecutar el código | [trabajo-3.19/README.md](../trabajo-3.19/README.md) |
 
 ## Carpetas
 ```
 docs/              explicación, reglas del reto, experimentos
-equipo/            tareas paso a paso, con scripts
+team/            tareas paso a paso, con scripts
 aportes/           una carpeta por persona: aquí va lo que cada quien avanza
 datos/             48 imágenes y 12 máscaras ya preparadas (CC BY 4.0)
 trabajo-3.19/      banco de pruebas, candidatos, resultados
-otros-candidatos/  propuestas de otras IAs (registro de lo probado)
+agent-reports/  propuestas de otras IAs (registro de lo probado)
 repos/             aquí se clona el starter oficial (no se sube)
 ```
 

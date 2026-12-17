@@ -2,7 +2,7 @@
 Un ciclo = una pregunta pequeña. No se empieza otro sin anotar el anterior.
 
 1. **Pregunta** (coordinador, Claude Code): `RETO-3.19.md` (reto oficial completo, siempre) + `PROMPTAZO.md` con mediciones y lo ya probado. Sin interpretaciones (efecto eco).
-2. **Ideas** (consejo, `consejo/consejo.sh`): 5 roles, revisión anónima y presidente. No ejecutan código.
+2. **Ideas** (consejo, `ai-council/consejo.sh`): 5 roles, revisión anónima y presidente. No ejecutan código.
 3. **Elegir** (Claude + el coordinador): máximo 2 ideas.
 4. **Preregistrar** antes de medir: cómo se calcula y qué resultado la refuta.
 5. **Medir** solo en interno. Señales de duda: abstención al 50 % (P2) y permutación dentro de la muestra (P5).

@@ -8,7 +8,7 @@ Proyecto TrustSEM, reto 3.19 "Know when to stop" (Microscopy Hackathon 3). Respo
 
 ## Dónde escribir
 - Solo en la carpeta de la persona, dentro de `aportes/`.
-- No cambies `AGENTS.md`, `ARQUITECTURA.md`, `ESTADO.md`, `trabajo-3.19/`, `equipo/`, `datos/` ni carpetas de otras personas, salvo que la persona coordinadora lo pida.
+- No cambies `AGENTS.md`, `ARQUITECTURA.md`, `ESTADO.md`, `trabajo-3.19/`, `team/`, `datos/` ni carpetas de otras personas, salvo que la persona coordinadora lo pida.
 
 ## Reglas del experimento
 - Ejecuta el banco **siempre con `--interno`**. La evaluación externa (sin esa opción) **ya se ejecutó**: no la repitas ni ajustes nada con sus resultados.

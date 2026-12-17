@@ -1,7 +1,7 @@
 # NOTAS — ErikaCA99 (Tarea 1: datos e imágenes)
 
 ## Qué se hizo
-- Se descomprimió `datos/datos_procesados.zip` y se ejecutó `equipo/tarea1-datos/hoja_contacto.py` **sin cambios**: 12 hojas de contacto + `resumen_regiones.csv` (en `hojas_contacto/`).
+- Se descomprimió `datos/datos_procesados.zip` y se ejecutó `team/tarea1-datos/hoja_contacto.py` **sin cambios**: 12 hojas de contacto + `resumen_regiones.csv` (en `hojas_contacto/`).
 - Se revisaron las 12 imágenes y se escribieron las observaciones en [OBSERVACIONES.md](OBSERVACIONES.md).
 - Se añadió `chequeo_alineacion.py` (nuevo, no es parte de la tarea original): correlación de bordes con rango ±20 px y controles con el mismo detector. Salida: `chequeo_alineacion.csv`.
   Comando: `python chequeo_alineacion.py RUTA/processed > chequeo_alineacion.csv` (necesita numpy y scipy).

@@ -3,7 +3,7 @@
 Fecha: 16 dic 2026. Todo el trabajo está en `aportes/SaulCr0c0/`.
 
 ## Qué hice
-1. Ejecuté el script tal cual lo da la tarea (`equipo/tarea2-evaluacion/grafico.py`) sobre
+1. Ejecuté el script tal cual lo da la tarea (`team/tarea2-evaluacion/grafico.py`) sobre
    `resultados/` y comprobé el paso 3 de la TAREA: **B vista baja = 13,96** y
    **B vista alta = 13,20** en `macro_promedio` de `tabla_por_especimen.csv`. **Coincide.**
 2. Escribí mi versión, `grafico.py`, que genera en `salida_t2/`:
