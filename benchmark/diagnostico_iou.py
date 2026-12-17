@@ -13,7 +13,7 @@ from scipy.ndimage import binary_dilation, binary_erosion
 from sklearn.ensemble import RandomForestClassifier
 
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates")]
 os.environ["EXTRA"] = "0"
 import claude_code_r2 as b          # mismos rasgos e hiperparámetros que B
 import harness

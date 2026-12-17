@@ -6,7 +6,7 @@ from pathlib import Path
 
 os.environ["EXTRA"] = "0"
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 import confirmacion as c  # noqa: E402  (reutiliza la carga de imágenes y la prueba de permutación)
 import datos_extra  # noqa: E402
 import mimo2_s9_sem as s9  # noqa: E402

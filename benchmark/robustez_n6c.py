@@ -3,7 +3,7 @@ import csv, os, sys
 from pathlib import Path
 os.environ["EXTRA"] = "0"; os.environ.setdefault("MODE", "fase_mixpg"); os.environ.setdefault("SEED", "12345")
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 import adapt_mimo as a, confirmacion as c, datos_extra, harness
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
 salida = AQUI / "resultados/robustez_n6c"; salida.mkdir(parents=True, exist_ok=True)

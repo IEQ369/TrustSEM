@@ -61,4 +61,4 @@ Fecha: 16 dic 2026. Todo el trabajo está en `archive/contributions/SaulCr0c0/`.
 
 ## Datos
 Las imágenes y máscaras proceden del dataset de **Bachmann, Stiefel, Müller y Mücklich**
-(CC BY 4.0, Zenodo 21931379), recortadas y preparadas por el equipo en `data/datos_procesados.zip`.
+(CC BY 4.0, Zenodo 21931379), recortadas y preparadas por el equipo en `data/processed_data.zip`.

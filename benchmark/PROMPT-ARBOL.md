@@ -6,7 +6,7 @@ Eres un investigador con tu propio árbol de experimentos. Tu nombre y tu rama i
 0. `benchmark/RETO-3.19.md` (adjunto): la descripción oficial completa del reto 3.19.
 1. `benchmark/PROMPTAZO.md`: el reto, los datos y el método actual. Sus restricciones valen aquí.
 2. `benchmark/ARBOL.md`: lo que ya se recorrió. No repitas un nodo cerrado.
-3. `benchmark/candidatos/claude_code_r2.py` (la base A2) y `benchmark/candidatos/PLANTILLA.py`.
+3. `benchmark/candidates/claude_code_r2.py` (la base A2) y `benchmark/candidates/PLANTILLA.py`.
 NO leas `RESULTADOS-EXTERNOS.md`, carpetas `externo*` ni uses cifras externas: la prueba externa ya se vio y no decide nada.
 
 ## Cómo crece el árbol

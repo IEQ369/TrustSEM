@@ -40,9 +40,9 @@ if not STARTER.exists():   # official starter (harness dependency): https://gith
     subprocess.check_call(["git", "clone", "-q", "https://github.com/DL4EM/michack3-reliable-sem", str(STARTER)])
 DATA = STARTER / "data/processed"
 if not (DATA / "index.json").exists():   # 48 images + 12 masks shipped with this repository (CC BY 4.0)
-    z = next(p for p in (ROOT / "data/datos_procesados.zip", ROOT / "archive/team/datos_procesados.zip") if p.exists())
+    z = next(p for p in (ROOT / "data/processed_data.zip", ROOT / "archive/team/processed_data.zip") if p.exists())
     zipfile.ZipFile(z).extractall(STARTER / "data")
-sys.path[:0] = [str(STARTER / "src"), str(ROOT / "benchmark"), str(ROOT / "benchmark/candidatos")]
+sys.path[:0] = [str(STARTER / "src"), str(ROOT / "benchmark"), str(ROOT / "benchmark/candidates")]
 os.environ["EXTRA"] = "0"
 RERUN = True
 print("root:", ROOT, "| data ok:", (DATA / "index.json").exists())
@@ -170,7 +170,7 @@ mejores7 = sorted(r["error_pp"] for r in low)[:7]
 print("Ceiling check (held-out, uses the answers): even keeping the 7 best of 12 regions,", sum(x > 5 for x in mejores7), "of 7 would still exceed 5 pp, because only 3 of 12 regions are within tolerance.")
 """)
 md("""
-**Result.** The program implements the three decisions (`benchmark/candidatos/claude_code_decide.py`: accept if the image separates into two grey tones,
+**Result.** The program implements the three decisions (`benchmark/candidates/claude_code_decide.py`: accept if the image separates into two grey tones,
 otherwise request the expensive view, otherwise abstain), but the rule is **experimental and not validated**: 54 % coverage, accepted error 14.3 pp against
 14.0 pp accepting everything and 13.8 pp deciding at random (p = 0.67). Our reported measurement therefore **accepts everything**; we publish the risk
 value without claiming it is a calibrated confidence. Wrong stops among accepted answers are high (9 of 12 held-out answers exceed 5 pp).

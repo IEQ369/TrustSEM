@@ -7,9 +7,9 @@ git clone https://github.com/DL4EM/michack3-reliable-sem repos/michack3-reliable
 git -C repos/michack3-reliable-sem checkout 9521d94c5ecef9b7bf823643dae11a317b577593
 python -m venv venv && source venv/bin/activate
 pip install -e repos/michack3-reliable-sem scikit-learn scipy
-unzip data/datos_procesados.zip -d repos/michack3-reliable-sem/data/
-EXTRA=0 python benchmark/harness.py benchmark/candidatos/claude_code_r2.py --interno   # delivered forest (B), internal bench: 13.96 pp
-EXTRA=0 python benchmark/harness.py benchmark/candidatos/raiz_n1_fable.py --interno   # exploratory rule N1, internal bench: 4.85 pp
+unzip data/processed_data.zip -d repos/michack3-reliable-sem/data/
+EXTRA=0 python benchmark/harness.py benchmark/candidates/claude_code_r2.py --interno   # delivered forest (B), internal bench: 13.96 pp
+EXTRA=0 python benchmark/harness.py benchmark/candidates/raiz_n1_fable.py --interno   # exploratory rule N1, internal bench: 4.85 pp
 ```
 Both numbers were reproduced from a clean clone on 17 Dec 2026 (a few minutes each on a laptop CPU).
 - **Always run the harness with `--interno`. WITHOUT that option it runs the held-out evaluation, which was used once and must not be repeated** when developing or choosing a method.

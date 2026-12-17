@@ -1,6 +1,6 @@
 # Preregistro: ¿la dispersión entre árboles (S9 de MiMo) ordena imágenes que nunca usamos? (16 dic ~23:45, ANTES de ejecutar)
 
-**Señal:** riesgo = desviación típica entre los 120 árboles de la fracción que cada uno predice (`candidatos/mimo2_s9_sem.py`).
+**Señal:** riesgo = desviación típica entre los 120 árboles de la fracción que cada uno predice (`candidates/mimo2_s9_sem.py`).
 Sin máscaras. **Ya visto (no es ciego):** en el banco interno, P5 p = 0,009 (semilla 12345), 0,568 (1), 0,035 (2), 0,037 (3): 3 de 4 semillas bajo 0,05, aceptadas 9,1-9,8 frente a 13,9-14,1 (la 1: 13,5).
 Probada ~45 ideas el mismo día: una p de 0,009 entre tantas puede ser suerte.
 

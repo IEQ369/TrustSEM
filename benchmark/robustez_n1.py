@@ -4,7 +4,7 @@ import csv, os, sys
 from pathlib import Path
 import numpy as np
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 os.environ["EXTRA"] = "0"
 import raiz_n1_fable as n1
 import datos_extra, harness

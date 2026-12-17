@@ -41,7 +41,7 @@ def i1():
 
 def i2():
     from scipy.ndimage import binary_erosion, binary_dilation, generate_binary_structure, iterate_structure
-    sys.path[:0] = [str(AQUI), str(AQUI / "candidatos"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
+    sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
     os.environ["EXTRA"] = "0"
     import raiz_n1_fable as n1, datos_extra, harness
     yy, xx = np.ogrid[-3:4, -3:4]; st = (yy * yy + xx * xx) <= 9   # disco r=3

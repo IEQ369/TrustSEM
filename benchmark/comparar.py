@@ -2,7 +2,7 @@
 """Compara TODOS los candidatos con el mismo banco INTERNO y escribe una tabla.
 
 Uso: .venvs/sem319/bin/python benchmark/comparar.py
-Busca borradores/*/candidato_*.py y benchmark/candidatos/claude_code.py. Nunca corre el modo externo.
+Busca borradores/*/candidato_*.py y benchmark/candidates/claude_code.py. Nunca corre el modo externo.
 """
 import sys
 import traceback
@@ -15,11 +15,11 @@ RAIZ = harness.RAIZ
 
 
 def main():
-    rutas = sorted(RAIZ.glob("borradores/*/candidato_*.py")) + [RAIZ / "benchmark/candidatos/claude_code.py"]
+    rutas = sorted(RAIZ.glob("borradores/*/candidato_*.py")) + [RAIZ / "benchmark/candidates/claude_code.py"]
     ds = harness.Dataset(RAIZ / "repos/michack3-reliable-sem/data/processed")
     filas_tabla, ctrl_ref = [], None
     for ruta in rutas:
-        nombre = ruta.parent.name if ruta.parent.name != "candidatos" else "claude_code"
+        nombre = ruta.parent.name if ruta.parent.name != "candidates" else "claude_code"
         try:
             filas, ctrl = harness.evaluar(harness.cargar_candidato(ruta), ds, interno=True)
             r = harness.resumir(filas)
@@ -42,7 +42,7 @@ def main():
     texto = "\n".join(lineas)
     print(texto)
     salida = RAIZ / "benchmark/resultados/comparacion_interna.md"
-    salida.write_text("# Comparación interna de candidatos\n\n" + texto + "\n", encoding="utf-8")
+    salida.write_text("# Comparación interna de candidates\n\n" + texto + "\n", encoding="utf-8")
     print("\nguardado en", salida.relative_to(RAIZ))
 
 

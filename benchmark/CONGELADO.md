@@ -6,19 +6,19 @@
 - DECLARAR: el externo NO es virgen. El banco interno rotó los 3 especímenes, así que sus etiquetas ya influyeron en la elección de B
   y en las lecciones. Es una confirmación no independiente. n efectivo = 3, sin pruebas de significancia.
 - Comandos:
-  EXTRA=0 .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code_r2.py --salida benchmark/resultados/externo_B_baja
-  EXTRA=0 VISTA=bse_high .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code_r2.py --salida benchmark/resultados/externo_B_alta
+  EXTRA=0 .venvs/sem319/bin/python benchmark/harness.py benchmark/candidates/claude_code_r2.py --salida benchmark/resultados/externo_B_baja
+  EXTRA=0 VISTA=bse_high .venvs/sem319/bin/python benchmark/harness.py benchmark/candidates/claude_code_r2.py --salida benchmark/resultados/externo_B_alta
 - Huellas sha256 en el momento de congelar:
-  7723b0c20ffb2e1ad17df6774656d364c2187d599983026c0790184c35bb60ee  benchmark/candidatos/claude_code_r2.py
+  7723b0c20ffb2e1ad17df6774656d364c2187d599983026c0790184c35bb60ee  benchmark/candidates/claude_code_r2.py
   c6e3cc6db1e13737c5baae6647ccbd5be7ae8a75ee668768b5001ca59c962053  benchmark/harness.py
 
 ## Añadido 2026-12-16 (antes de correr el externo): secundario de MiMo
-- `candidatos/mimo_nosup_v2.py` (GMM por imagen; el bosque de B solo elige el grupo), semilla 12345, coste 1x.
+- `candidates/mimo_nosup_v2.py` (GMM por imagen; el bosque de B solo elige el grupo), semilla 12345, coste 1x.
 - Entra por el criterio de PREREGISTRO-MIMO.md, JUSTO: interno 12,01 (semillas 1-4: 12,02 a 12,22). Gana a B en Q980_9h (6,2 vs 15,4)
   y en Q980_0h solo por 0,11 con la semilla 12345 (con las otras 4 semillas pierde). En AsCast es peor (19,4 vs 16,0).
 - Advertencias: correlación dentro de AsCast y 9h negativa (-0,4): parece cambio de nivel, no mejor lectura de la región; y se eligió entre varias variantes.
 - B bse_low sigue siendo el PRIMARIO.
-- Comando: .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/mimo_nosup_v2.py --salida benchmark/resultados/externo_mimo_nosup
+- Comando: .venvs/sem319/bin/python benchmark/harness.py benchmark/candidates/mimo_nosup_v2.py --salida benchmark/resultados/externo_mimo_nosup
 - sha256: 10562c6db23762d2fcc9e4bbe4b95ea0a5084d7ed241ae69f201d4a6dd191bb1
 
 ## Preregistro del promedio por espécimen (escrito ANTES de correr el externo; el coordinador dio el OK)

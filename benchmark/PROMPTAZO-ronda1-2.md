@@ -29,10 +29,10 @@ Diagnóstico oficial agregado (Otsu): con la vista BSE baja solo 3/12 regiones q
 ## 4b. Mapa del proyecto (NO explores: todo está aquí)
 - Python del proyecto: `.venvs/sem319/bin/python` — tiene numpy, scipy, scikit-learn 1.10, matplotlib, Pillow y `reliable_sem` ya instalado (`from reliable_sem.core import ThresholdModel, normalize, otsu, iou`). **No hay scikit-image ni PyTorch.** No busques paquetes ni rutas: `find`/`ls` en `site-packages` no hace falta.
 - Código del starter (solo lectura): `repos/michack3-reliable-sem/src/reliable_sem/core.py` (Dataset, Replay, ThresholdModel, QualityGate) y `benchmark.py`.
-- Banco de pruebas: `benchmark/harness.py`. Ejemplos de interfaz: `benchmark/candidatos/PLANTILLA.py` y `ejemplo_otsu.py`. **No mires `claude_code.py`** (para que tu candidato sea independiente).
+- Banco de pruebas: `benchmark/harness.py`. Ejemplos de interfaz: `benchmark/candidates/PLANTILLA.py` y `ejemplo_otsu.py`. **No mires `claude_code.py`** (para que tu candidato sea independiente).
 - Los datos los maneja el banco; no abras los `.npy` directamente. Lee archivos con la herramienta de lectura, no con `cat`.
 
-## 5. Interfaz del candidato (ver `benchmark/candidatos/PLANTILLA.py`)
+## 5. Interfaz del candidato (ver `benchmark/candidates/PLANTILLA.py`)
 ```python
 class Metodo:
     def fit(self, entrenamiento): ...           # entrenamiento.regions / .image(roi, vista) / .label(roi) / .pliegues_internos()

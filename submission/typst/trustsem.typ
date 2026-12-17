@@ -1,5 +1,5 @@
 // TrustSEM — 2-page summary (Typst source). Build: typst compile trustsem.typ TrustSEM-summary.pdf
-// All numbers come from submission/CIFRAS_CONGELADAS.md (frozen table, in Spanish).
+// All numbers come from submission/FROZEN_NUMBERS.md (frozen table, in Spanish).
 #let ink = rgb("#171717")
 #let graphite = rgb("#333333")
 #let grey = rgb("#737373")

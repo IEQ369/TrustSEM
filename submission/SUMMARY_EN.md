@@ -1,7 +1,7 @@
 # TrustSEM: Is Another Image Worth Taking?
 
 **Challenge 3.19 "Know when to stop", Machine Learning for Microscopy Hackathon 3** · Code: https://github.com/IEQ369/TrustSEM
-This is the Markdown companion of the 2-page PDF (`submission/TrustSEM-summary.pdf`). It carries the same claims plus the earlier findings that did not fit in two pages. Every number is traced in [`CIFRAS_CONGELADAS.md`](CIFRAS_CONGELADAS.md); the whole trail, negative results included, is in [`RESEARCH.md`](../RESEARCH.md).
+This is the Markdown companion of the 2-page PDF (`submission/TrustSEM-summary.pdf`). It carries the same claims plus the earlier findings that did not fit in two pages. Every number is traced in [`FROZEN_NUMBERS.md`](FROZEN_NUMBERS.md); the whole trail, negative results included, is in [`RESEARCH.md`](../RESEARCH.md).
 
 **Answer.** In this dataset, rarely. A pixel forest on the cheap back-scattered (BSE) view estimates the carbide area fraction with **11.82 pp** held-out error against 14.26 pp for the training mean (3 specimens, 12 fields; not independent). The ≈25× costlier view (20–33× by region) lowers the mean by only 0.69 pp, and even an oracle that knew when to buy it would gain 1.0–1.3 pp. We could not predict when it helps: more than 50 stop signals were examined and none was confirmed. A two-mode grey-level threshold rule with no trained classifier (*exploratory*) has lower error than the forest on other imaging conditions and on unseen tiles of the same fields, and fails at 5 kV.
 

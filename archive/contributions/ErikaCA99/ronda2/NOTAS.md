@@ -26,13 +26,13 @@ Written in English as the round asked. Date: 17 Dec 2026. Status: **first versio
 
 - **The 12 regions** (three figures): the task asks for all of them; one figure per specimen keeps each figure readable at A4 width.
 - **Examples:** the top two of each group by error (see `tablas/table_representative_examples.csv`). They were chosen by the numbers, not by how they look.
-- **kV:** the 9 images of `data/kv_ejemplos/`; the zoom window is chosen automatically where the mask edge is longest, so it was not picked by eye.
+- **kV:** the 9 images of `data/kv_examples/`; the zoom window is chosen automatically where the mask edge is longest, so it was not picked by eye.
 - **SE vs BSE:** the three Detail Vilella regions, because the Task 1 check found SE/BSE shifts of 0 to 3 px there (up to 15 px in some Nital regions), so the same outline can be overlaid on both detectors with little offset.
 - **Video tiles:** one hit, one miss and one case where high dwell helped.
 
 ## What is missing or not done
 
-- **No scale bar:** the processed data (`index.json`) holds no pixel size or field width, and `kv_ejemplos/INDEX.csv` gives only the magnification (5000x), which does not fix the pixel size by itself. I could not open the Zenodo record from here. Add the bar if someone finds the calibration in the original metadata.
+- **No scale bar:** the processed data (`index.json`) holds no pixel size or field width, and `kv_examples/INDEX.csv` gives only the magnification (5000x), which does not fix the pixel size by itself. I could not open the Zenodo record from here. Add the bar if someone finds the calibration in the original metadata.
 - **Physics explanation:** the task says to describe without causes, so the confusion maps do not explain why carbide and matrix overlap. If the summary needs that, the coordinators should write it and cite a source; I can add the observations as supporting figures.
 - **Confusion maps use the masks** to choose the best cut, so the balanced accuracies are an upper bound of what one grey cut can do in each image, not a result of any method.
 - **No SVG:** the figures are mostly micrographs, so an SVG would embed the same rasters. PDF provided.
@@ -50,7 +50,7 @@ Written in English as the round asked. Date: 17 Dec 2026. Status: **first versio
 
 ## AI used and for what
 
-Claude (Anthropic) wrote `figuras_ronda2.py` and `confusion_ronda2.py`, generated the figures and tables, drafted `INDEX.md`, `OBSERVATIONS.md`, `storyboard.md` and these notes, and checked every figure rendered. Numbers come from `externo_B_baja|alta/filas.csv`, `processed/` and `data/kv_ejemplos/`; I compared the held-out numbers with `submission/SUMMARY_EN.md` and `submission/figC_paired_prediction.png` (6 regions improved, 6 worsened; all matched). The human check of the visual observations is still pending.
+Claude (Anthropic) wrote `figuras_ronda2.py` and `confusion_ronda2.py`, generated the figures and tables, drafted `INDEX.md`, `OBSERVATIONS.md`, `storyboard.md` and these notes, and checked every figure rendered. Numbers come from `externo_B_baja|alta/filas.csv`, `processed/` and `data/kv_examples/`; I compared the held-out numbers with `submission/SUMMARY_EN.md` and `submission/figC_paired_prediction.png` (6 regions improved, 6 worsened; all matched). The human check of the visual observations is still pending.
 
 ## Rebuild
 

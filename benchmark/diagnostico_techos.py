@@ -9,7 +9,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates")]
 os.environ["EXTRA"] = "0"
 import claude_code_r2 as b
 import harness

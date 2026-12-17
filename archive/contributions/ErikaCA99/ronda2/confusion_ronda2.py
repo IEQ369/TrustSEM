@@ -7,7 +7,7 @@ Descriptive only. For every image we take the expert mask ONLY TO LOOK: we compa
 those of matrix pixels, find the single grey-level threshold that would separate them best (balanced accuracy), and mark the
 pixels that stay on the wrong side. This is not a model and nothing here is tuned or evaluated on held-out data.
 Two versions: raw pixels, and pixels after a light Gaussian blur (sigma = 2 px) that removes most of the noise, so the
-remaining confusion is structure and not speckle. Reads only processed/ (from data/datos_procesados.zip). Runs no model.
+remaining confusion is structure and not speckle. Reads only processed/ (from data/processed_data.zip). Runs no model.
 Needs numpy, scipy, pandas, matplotlib, Pillow.
 Data: HCCI SEM dataset v1, Bachmann, Stiefel, Mueller, Muecklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0.
 """

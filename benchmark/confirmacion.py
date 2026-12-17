@@ -8,7 +8,7 @@ import numpy as np
 
 os.environ["EXTRA"] = "0"
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates")]
 import claude_code_r2 as base  # noqa: E402
 import claude_code_u1 as u1  # noqa: E402
 import datos_extra  # noqa: E402

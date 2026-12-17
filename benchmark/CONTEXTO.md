@@ -1,6 +1,6 @@
 # CONTEXTO — reto 3.19 "Know when to stop" (lo escribe el coordinador; no lo edites)
 **Objetivo:** dado un recorte SEM 1024×1024, devolver la **fracción de área de carburos** (0–1), un riesgo y `accept`. Puedes pedir más vistas (`bse_high`, `se_low`, `se_high`); cuestan dwell×píxeles (alta ≈25× baja). Error en puntos porcentuales (pp), menor es mejor. 12 regiones, 3 especímenes (`AsCast`, `Q980_0h_WC`, `Q980_9h_AC`).
-## Contrato (copia `benchmark/candidatos/PLANTILLA.py` y cámbiale lo necesario)
+## Contrato (copia `benchmark/candidates/PLANTILLA.py` y cámbiale lo necesario)
 ```python
 class Metodo:
     def fit(self, entrenamiento): ...   # .regions (dicts roi/specimen), .image(roi, vista)->uint8 1024², .label(roi)->bool, .especimenes(), .pliegues_internos()

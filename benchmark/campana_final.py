@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 AQUI = Path(__file__).resolve().parent
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 os.environ["EXTRA"] = "0"
 import raiz_n1_fable as n1, datos_extra, harness
 L = lambda p: list(csv.DictReader(open(p)))

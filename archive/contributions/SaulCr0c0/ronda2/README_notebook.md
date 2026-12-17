@@ -76,7 +76,7 @@ picture in section 2.
 
 ## 4. Where the data come from
 
-* **Images and masks** (only used for the optional picture of section 2): `data/datos_procesados.zip` in this repository
+* **Images and masks** (only used for the optional picture of section 2): `data/processed_data.zip` in this repository
   (44 MB, 48 images + 12 masks, 1024 x 1024 uint8 `.npy`, with `index.json`). It is a subset of the **HCCI SEM dataset** —
   Bachmann, Stiefel, Müller, Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379),
   **CC BY 4.0** — cropped and prepared with the official starter (see `data/README.md`).
@@ -109,7 +109,7 @@ frozen numbers of `submission/SUMMARY_EN.md`** — if the results change, update
 ## 6. Google Colab
 
 The first code cell is Colab-aware: in Colab it clones the public repository (`https://github.com/IEQ369/TrustSEM`),
-installs any missing package and unpacks `data/datos_procesados.zip`; on a local machine it is a no-op. To try it:
+installs any missing package and unpacks `data/processed_data.zip`; on a local machine it is a no-op. To try it:
 upload `TrustSEM_notebook.ipynb` to Colab (or open it from GitHub) and run all cells.
 **Not verified here:** we had no access to Google Colab while writing this (see `NOTAS.md`), so please run this once before
 the deadline.

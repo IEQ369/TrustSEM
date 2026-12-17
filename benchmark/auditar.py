@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auditoría estática de candidatos: busca señales de fuga o trampa. No ejecuta el candidato.
 
-Uso: .venvs/sem319/bin/python benchmark/auditar.py borradores/*/candidato_*.py benchmark/candidatos/claude_code.py
+Uso: .venvs/sem319/bin/python benchmark/auditar.py borradores/*/candidato_*.py benchmark/candidates/claude_code.py
 Una señal NO prueba trampa: indica dónde mirar a mano.
 """
 import ast

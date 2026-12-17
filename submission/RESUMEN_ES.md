@@ -1,6 +1,6 @@
 # Saber cuándo parar: qué puede y qué no puede decir una vista SEM barata
 
-**Reto 3.19** · Copia en español de la versión del 16 de diciembre de `SUMMARY_EN.md`, para entenderlo y revisarlo. Se entrega la versión en inglés. **No incluye lo del 17 de diciembre** (regla N1 de dos modos, comparación en 114 teselas: bosque 15,31 pp frente a N1 7,79 pp, exploratorio; promedio oficial de la política de tres decisiones: 13,46 pp y 75 % de aceptadas erróneas): eso está en `SUMMARY_EN.md`, en el PDF y en `CIFRAS_CONGELADAS.md`.
+**Reto 3.19** · Copia en español de la versión del 16 de diciembre de `SUMMARY_EN.md`, para entenderlo y revisarlo. Se entrega la versión en inglés. **No incluye lo del 17 de diciembre** (regla N1 de dos modos, comparación en 114 teselas: bosque 15,31 pp frente a N1 7,79 pp, exploratorio; promedio oficial de la política de tres decisiones: 13,46 pp y 75 % de aceptadas erróneas): eso está en `SUMMARY_EN.md`, en el PDF y en `FROZEN_NUMBERS.md`.
 
 ## La pregunta
 ¿Cuánta área ocupan los carburos en una fundición de alto cromo, y vale la pena pagar una segunda imagen unas 25

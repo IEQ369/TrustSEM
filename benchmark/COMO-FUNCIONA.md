@@ -4,7 +4,7 @@
 Le enseñamos a la computadora, píxel por píxel, cómo se ve un carburo; después mira una foto nueva, marca los píxeles
 que le parecen carburo y cuenta qué porcentaje son.
 
-## Los pasos (`candidatos/claude_code_r2.py`)
+## Los pasos (`candidates/claude_code_r2.py`)
 | Paso | Función | Qué hace |
 |---|---|---|
 | 1. Emparejar brillo | `normalize` (del starter) | Estira los grises de cada foto para que todas vayan de oscuro a claro |

@@ -11,10 +11,10 @@ Same protocol for everyone (Claude Code, MiMo, ChatGPT, Claude API...):
   * --interno mode: scores only with TRAINING specimens (to choose without looking at the held-out evaluation).
 
 Usage (from the project root):
-  .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code.py --interno
-  .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code.py   # held-out evaluation, ONCE at the end
+  .venvs/sem319/bin/python benchmark/harness.py benchmark/candidates/claude_code.py --interno
+  .venvs/sem319/bin/python benchmark/harness.py benchmark/candidates/claude_code.py   # held-out evaluation, ONCE at the end
 
-Contract of a candidate (see benchmark/candidatos/PLANTILLA.py):
+Contract of a candidate (see benchmark/candidates/PLANTILLA.py):
   class Metodo:
       def fit(self, entrenamiento): ...
       def decidir(self, replay) -> dict(fraction=float in [0,1], accept=bool, risk=optional float)

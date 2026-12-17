@@ -6,7 +6,7 @@ Tu nombre y tu ángulo van en el mensaje. Aquí no solo opinas: **lee, escribe t
 Estas instrucciones prevalecen sobre `CONTEXTO.md` y `AGENTS.md` en lo que difieran.
 
 ## Pasos
-1. Lee `benchmark/candidatos/claude_code_r2.py` (método base) y `benchmark/candidatos/PLANTILLA.py` (interfaz).
+1. Lee `benchmark/candidates/claude_code_r2.py` (método base) y `benchmark/candidates/PLANTILLA.py` (interfaz).
 2. ANTES de ejecutar nada, escribe en `borradores/r3_<nombre>/NOTAS.md`, para cada misión: fórmula, signo, parámetros,
    vista (`bse_low` o `bse_high`), por qué tiene sentido físico y qué resultado lo refutaría.
 3. Ejecución 1 = misión Medir (`medir.py`). Ejecución 2 = misión Dudar (`dudar.py`: la base cambiando solo `risk`).

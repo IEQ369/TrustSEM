@@ -22,7 +22,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 STARTER = RAIZ / "repos/michack3-reliable-sem"
 SALIDA = AQUI / "resultados" / "reproduccion"
-sys.path[:0] = [str(AQUI), str(AQUI / "candidatos")]
+sys.path[:0] = [str(AQUI), str(AQUI / "candidates")]
 os.environ["EXTRA"] = "0"
 import claude_code_r2 as b
 import harness
