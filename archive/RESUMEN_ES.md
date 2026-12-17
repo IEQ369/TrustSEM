@@ -30,7 +30,7 @@ Con la imagen barata le ganamos a la media en las 3 muestras (en una, por muy po
 y solo mejora 0,7 pp.
 
 ## El hallazgo principal: el número sigue más a los datos de entrenamiento que a la foto
-![Predicho contra real](pred_vs_real.png)
+![Predicho contra real](../submission/pred_vs_real.png)
 
 **Cómo leer la figura:** cada punto es una región. Si acertáramos, caería sobre la línea punteada.
 
