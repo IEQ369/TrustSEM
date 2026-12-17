@@ -1,6 +1,6 @@
 # Saber cuándo parar: qué puede y qué no puede decir una vista SEM barata
 
-**Reto 3.19** · Copia en español de `SUMMARY_EN.md`, para entenderlo y revisarlo. Se entrega la versión en inglés.
+**Reto 3.19** · Copia en español de la versión del 16 de diciembre de `SUMMARY_EN.md`, para entenderlo y revisarlo. Se entrega la versión en inglés. **No incluye lo del 17 de diciembre** (regla N1 de dos modos, comparación en 114 teselas: bosque 15,31 pp frente a N1 7,79 pp, exploratorio; promedio oficial de la política de tres decisiones: 13,46 pp y 75 % de aceptadas erróneas): eso está en `SUMMARY_EN.md`, en el PDF y en `CIFRAS_CONGELADAS.md`.
 
 ## La pregunta
 ¿Cuánta área ocupan los carburos en una fundición de alto cromo, y vale la pena pagar una segunda imagen unas 25
@@ -22,11 +22,11 @@ una vez. **Aviso:** no es independiente, porque durante el desarrollo ya habíam
 |---|---|---|
 | Adivinar la media del entrenamiento | 14,26 | 1× |
 | **Nuestro método, imagen barata** | **11,82** | 1× |
-| Nuestro método, imagen cara | 11,13 | 25× |
+| Nuestro método, imagen cara | 11,13 | ≈25× (20–33× según la región) |
 | Agrupamiento sin etiquetas | 12,01 | 1× |
 
 ## Lo que sí muestra
-Con la imagen barata le ganamos a la media en las 3 muestras (en una, por muy poco). La imagen cara cuesta 25×
+Con la imagen barata le ganamos a la media en las 3 muestras (en una, por muy poco). La imagen cara cuesta ≈25×
 y solo mejora 0,7 pp.
 
 ## El hallazgo principal: el número sigue más a los datos de entrenamiento que a la foto
@@ -57,7 +57,7 @@ y solo mejora 0,7 pp.
 Por eso aceptamos todo y mostramos el riesgo **sin decir que sea confianza**.
 
 ## Lo que dice la física de las imágenes (exploratorio; contando píxeles oscuros, no con nuestro programa)
-El dataset completo son **los mismos 12 campos** fotografiados muchas veces. Error al contar: BSE 10,7, SE 28,4, InLens
+El dataset completo son **los mismos 12 campos** fotografiados muchas veces. Error al contar (mediana): BSE 10,7, SE 28,4, InLens
 32,1. Con BSE, subir el voltaje ayuda: 5 kV 18,9 · 10 kV 12,4 · **20 kV 5,0** (en la misma zona, 20 kV gana a 10 kV en el
 68 %; en AsCast solo 50 %). Hay dos fallos distintos: surcos negros del ataque (AsCast) y fondo rugoso (templadas).
 **Idea por probar:** la "otra vista" que valdría la pena pedir es BSE a más voltaje; el reto no la ofrece.

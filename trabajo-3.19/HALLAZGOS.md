@@ -84,5 +84,10 @@ Aceptar solo por ese dato (quitar Nital) da 11,73 pp, mejor que cualquier señal
 ## Cierre del 16 dic (noche)
 - Las IAs en copias aisladas (Fable 5 ideas, MiMo 8+10, DeepSeek 9): ninguna pasó, salvo la dispersión entre árboles de MiMo (interno: 3 de 4 semillas con P5 < 0,05).
   Confirmación preregistrada en 24 imágenes nuevas: ganancia -0,02 pp, p = 0,53. NO se confirma. Más de 45 ideas en total.
-- Prueba con todas las imágenes BSE del dataset (277 por muestra retenida, mismos 12 campos): el error del bosque no baja con el voltaje
+- Prueba con todas las imágenes BSE del dataset (277 en total, 91–93 por muestra retenida, mismos 12 campos): el error del bosque no baja con el voltaje
   (5/10/20 kV: 12,1/11,5/12,7 pp); manda el sesgo por muestra (AsCast -12, Q980_0h +4, Q980_9h +15 pp). Contar píxeles oscuros sí mejora con el voltaje.
+
+## Filtro por objetos (17 dic ~01:15, O1, interno): idea nacida de mirar las imágenes
+Quitar de la máscara predicha lo fino (apertura r=3) y lo pequeño (<1000 px): MAE interno 13,96 -> 11,67 (4 semillas: -2,15 a -2,35); 3 -> 8 regiones dentro de 5 pp.
+Sesgo de las templadas casi desaparece (9 h: +15,4 -> +7,4); AsCast empeora +2,0 a +2,3 (subpredice más). NO pasa la regla escrita antes (AsCast > +2 en la 12345).
+No evaluado en la prueba final. Método entregado: B.

@@ -1,39 +1,68 @@
-# TrustSEM — Know when to stop (Microscopy Hackathon 3, reto 3.19)
-¿Puede un flujo de microscopía saber cuándo su medición es fiable y cuándo conviene pedir otra imagen?
+# TrustSEM: Is Another Image Worth Taking?
 
-Medimos la **fracción de área de carburo eutéctico** en imágenes SEM de hierro fundido con alto cromo, con un coste por cada imagen pedida.
-Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.com/DL4EM/michack3-reliable-sem).
+**Machine Learning for Microscopy Hackathon 3 · challenge 3.19 "Know when to stop"**
 
-*English summary: team workspace for challenge 3.19. A pixel random forest estimates carbide fraction; so far no acquisition gate beats random upgrades, and the main limitation is transfer across specimens. Held-out result (run once): 11.8 pp vs 14.3 pp for the training-mean constant; not fully independent, n = 3 specimens.*
+A scanning electron microscope can take a fast, noisy image or a slow, clean one. We measure the eutectic-carbide area fraction in high-chromium cast-iron SEM images and ask two things: does the slow image (≈25× the cost, 20–33× by field) improve the measurement enough to pay for it, and can a program tell when it does?
 
-## Empieza aquí
-| Quiero... | Voy a |
+[2-page summary (PDF)](entrega/typst/TrustSEM-summary.pdf) · [notebook](aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](entrega/CIFRAS_CONGELADAS.md)
+
+## The answer in four lines
+
+1. **Delivered measurement.** A random-forest pixel classifier on the cheap (short-dwell) back-scattered-electron (BSE) image: **11.82 pp** held-out mean absolute error against 14.26 pp for a constant, the training mean (12 fields from 3 specimens, run once, *not independent*). `accept` is always true and `risk` is *not* validated as confidence.
+2. **The second image is not worth it on average.** The expensive image lowers the mean error by 0.69 pp (it helps 6 fields and hurts 6). Even an oracle that always picked the better image would gain only 1.0–1.3 pp.
+3. **We could not predict when to stop.** More than 50 candidate stop signals, a forest–N1 disagreement rule and a ±3 px interval were examined (some only as agent reports we did not reproduce, some never run); none was confirmed. We do not claim a stopping rule.
+4. **Exploratory finding.** A two-mode grey-level threshold rule with no trained classifier (N1; it takes only the polarity and a fallback mean from the training specimens) has lower error than the forest on 277 images of the same 12 fields (9.80 vs 12.13 pp; 6.5 / 5.5 pp at 10 / 20 kV) and on 114 unseen tiles of those fields (7.79 vs 15.31 pp; AsCast 12.37). It fails at 5 kV (17.8 pp) and is not the delivered method.
+
+| Claim | Number | Status |
+|---|---|---|
+| Training mean / forest (cheap) / forest (expensive), held-out | 14.26 / **11.82** / 11.13 pp | confirmatory, n = 3 specimens |
+| Three-decision policy, official per-specimen mean | 13.46 pp, 75 % of accepted answers wrong | experimental; no edge over random in the pooled comparison (14.34 vs 13.77 pp, p = 0.67) |
+| Ceiling for buying the second view (BSE low vs high dwell, forest and N1) | 1.03–1.33 pp | exploratory |
+| N1 vs forest on 277 images of the same fields | 9.80 vs 12.13 pp (N1 fails at 5 kV: 17.8) | exploratory |
+| Training mean / forest / N1 on 114 unseen tiles | 17.84 / 15.31 / 7.79 pp (N1 on AsCast: 12.37) | exploratory, same fields, run once |
+
+Every published number is traced to a file in [`entrega/CIFRAS_CONGELADAS.md`](entrega/CIFRAS_CONGELADAS.md) (in Spanish).
+
+## Reproduce
+
+The notebook rebuilds the tables and figures from the saved results in `trabajo-3.19/resultados/`; nothing is trained.
+
+```bash
+git clone https://github.com/IEQ369/TrustSEM && cd TrustSEM
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r aportes/SaulCr0c0/ronda2/requirements.txt
+python -m pip install jupyterlab ipykernel
+jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
+```
+
+- **Data:** `datos/datos_procesados.zip` (48 images, 12 masks, CC BY 4.0).
+- **Full pipeline and internal bench:** [`trabajo-3.19/README.md`](trabajo-3.19/README.md). It needs the challenge starter, <https://github.com/DL4EM/michack3-reliable-sem>.
+- **PDF:** `entrega/typst/trustsem.typ` (Typst source) and `entrega/typst/fig_n1.py` (Figure 3, from saved CSVs).
+
+## What is where
+
+| Folder | Content |
 |---|---|
-| Saber cómo vamos hoy | [ESTADO.md](ESTADO.md) |
-| Ver la arquitectura | [ARQUITECTURA.md](ARQUITECTURA.md) |
-| Dar instrucciones a mi asistente de IA | [AGENTS.md](AGENTS.md) |
-| Entender el problema y el sistema (sin saber ML) | [docs/como-funciona.md](docs/como-funciona.md) |
-| Leer las reglas del reto | [docs/reto.md](docs/reto.md) |
-| Ver qué se probó y con qué resultado | [docs/experimentos.md](docs/experimentos.md) |
-| Saber mi tarea | [equipo/README.md](equipo/README.md) |
-| Subir lo que avancé | [CONTRIBUIR.md](CONTRIBUIR.md) |
-| Ver el consejo de IAs | [consejo/](consejo/) |
-| Ejecutar el código | [trabajo-3.19/README.md](trabajo-3.19/README.md) |
+| `entrega/` | 2-page summary (PDF and Typst source), Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
+| `trabajo-3.19/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
+| `otros-candidatos/` | reports of the independent AI agents and our audits of them |
+| `aportes/` | each team member's contributions (notebook, figures, image inspection) |
+| `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |
+| `docs/`, `equipo/`, `README_equipo.md` | the team's learning notes and task sheets (Spanish) |
 
-## Carpetas
-```
-docs/              explicación, reglas del reto, experimentos
-equipo/            tareas paso a paso, con scripts
-aportes/           una carpeta por persona: aquí va lo que cada quien avanza
-datos/             48 imágenes y 12 máscaras ya preparadas (CC BY 4.0)
-trabajo-3.19/      banco de pruebas, candidatos, resultados
-otros-candidatos/  propuestas de otras IAs (registro de lo probado)
-repos/             aquí se clona el starter oficial (no se sube)
-```
+Working notes are in Spanish, the language the team worked in; everything a reviewer needs is in English in this file, the PDF, `SUMMARY_EN.md` and `RESEARCH.md`.
 
-## Datos y créditos
-Dataset HCCI SEM, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), Björn-Ivo Bachmann, Marie Stiefel, Martin Müller y Frank Thomas Mücklich, CC BY 4.0.
-Usamos un subconjunto de 48 imágenes con un recorte central de 1024 px. El starter es de DL4EM.
+## Scope of the evidence
 
-## Herramientas de IA
-El código y los análisis se hicieron con ayuda de asistentes de IA (Claude Code y consultas a Claude Fable; candidatos propuestos con modelos de OpenAI, Xiaomi MiMo, DeepSeek y NVIDIA; opiniones de ChatGPT). Se declarará en el resumen final.
+The held-out run was used **once** and not repeated. Everything else is exploratory, designed or inspected with the data in view. The 277 images and the 114 tiles come from the same 12 fields and are not independent samples. With 3 specimens, every difference is descriptive.
+
+## Use of AI
+
+Code, analyses and reviews were produced with AI assistants (Claude Code and Claude Fable; candidates and reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and Google models), under human direction and verification. Independent agents' claims were reproduced before being used, and those we did not reproduce are labelled as such in `RESEARCH.md`.
+
+## Credits and licenses
+
+- **Team:** IEQ369, SaulCr0c0, ErikaCA99.
+- **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), **CC BY 4.0**.
+- **Starter code:** MIT (DL4EM/michack3-reliable-sem).
+- **Pre-trained MicroNet encoder (NASA):** MIT, downloaded separately and not redistributed here.

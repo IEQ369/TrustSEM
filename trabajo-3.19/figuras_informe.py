@@ -10,7 +10,7 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 RES = RAIZ / "trabajo-3.19/resultados"
-AZUL, VERDE, AMBAR, GRIS, ROJO = "#171717", "#A33D2D", "#737373", "#737373", "#8a8a8a"   # sobrio: negro, rojo óxido, grises
+AZUL, VERDE, AMBAR, GRIS, ROJO = "#171717", "#A33D2D", "#4d4d4d", "#4d4d4d", "#555555"   # sobrio: negro, rojo óxido, grises (oscurecidos el 17 dic para que se lean impresos)
 plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold",
                      "axes.titlesize": 10.5})
 lee = lambda p: [dict(r, error_pp=float(r["error_pp"]), cost=float(r["cost"])) for r in csv.DictReader(open(p))]
@@ -25,7 +25,7 @@ for fila in open(RES / "reproduccion/comparadores.md"):
     if m: ctrl[m[1]] = (float(m[2]), float(m[3].replace(",", "")))
 no_sup = float(re.search(r"\| No supervisado \| ([\d.]+) \|", open(RES / "reproduccion/comparadores.md").read())[1])
 
-fig, ax = plt.subplots(1, 3, figsize=(15, 4.6), gridspec_kw={"width_ratios": [1.15, 1, 1]})
+fig, ax = plt.subplots(1, 3, figsize=(12.2, 4.3), gridspec_kw={"width_ratios": [1.15, 1, 1]})
 # ---- A: error frente a coste (prueba apartada, cobertura 100 %)
 a = ax[0]
 c_baja, c_alta = np.mean([r["cost"] for r in baja]), np.mean([r["cost"] for r in alta])
@@ -43,7 +43,7 @@ a.fill_between(x, m_ - s_, m_ + s_, color="0.85"); a.plot(x, m_, color=GRIS, lw=
 a.text(1.1e6, 11.0, "our forest + random upgrades", color=GRIS, fontsize=8.5)
 a.axhline(ctrl["training_mean"][0], color="k", ls="--", lw=1.2)
 a.text(4.4e5, ctrl["training_mean"][0] + 0.12, "training mean (constant) 14.26", fontsize=8.5)
-puntos = [(c_baja, mae(baja), "forest, cheap view 11.82", AZUL, "o", (10, -15)), (c_alta, mae(alta), "forest, expensive\n11.13", VERDE, "o", (-92, 12)),
+puntos = [(c_baja, mae(baja), "forest, cheap view 11.82", AZUL, "o", (10, -15)), (c_alta, mae(alta), "forest, expensive\n11.13", VERDE, "o", (-62, 24)),
           (4.19e5, no_sup, "unsupervised 12.01", AMBAR, "o", (10, 5))]
 for cx, cy, t, c, mk, off in puntos:
     a.scatter(cx, cy, s=95, color=c, zorder=4, edgecolor="white", linewidth=1); a.annotate(t, (cx, cy), xytext=off, textcoords="offset points", fontsize=8.5, color=c, fontweight="bold")
@@ -82,8 +82,8 @@ ax[1].text(27, ax[1].get_ylim()[1] - 0.45, "grey band: random abstention (5-95 %
 ax[1].text(29, 10.3, "forest ambiguity", color=VERDE, fontsize=8.5, fontweight="bold")
 ax[1].text(29, 17.3, "two tones", color=AZUL, fontsize=8.5, fontweight="bold")
 ax[2].text(30, ax[2].get_ylim()[0] + 2, "both signals stay inside the random band:\nnone knows which answer is wrong", fontsize=8.5, color=GRIS)
-fig.suptitle("Accepting everything costs 11.8 pp; none of the tested stop rules beats random abstention", fontsize=12, fontweight="bold", y=1.02)
+fig.suptitle("Accepting everything gives 11.8 pp error; neither stop signal shown beats random abstention", fontsize=12, fontweight="bold", y=0.99)
 fig.tight_layout()
 (RAIZ / "entrega").mkdir(exist_ok=True)
-fig.savefig(RAIZ / "entrega/fig1_error_cost_coverage.png", dpi=170, bbox_inches="tight")
+fig.savefig(RAIZ / "entrega/fig1_error_cost_coverage.png", dpi=220, bbox_inches="tight")
 print("guardado entrega/fig1_error_cost_coverage.png")
