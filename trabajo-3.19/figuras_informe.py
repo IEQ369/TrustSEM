@@ -10,8 +10,8 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 RES = RAIZ / "trabajo-3.19/resultados"
-AZUL, VERDE, AMBAR, GRIS, ROJO = "#2a78d6", "#1baf7a", "#eda100", "#6b6b6b", "#c8443a"
-plt.rcParams.update({"font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold",
+AZUL, VERDE, AMBAR, GRIS, ROJO = "#171717", "#A33D2D", "#737373", "#737373", "#8a8a8a"   # sobrio: negro, rojo óxido, grises
+plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold",
                      "axes.titlesize": 10.5})
 lee = lambda p: [dict(r, error_pp=float(r["error_pp"]), cost=float(r["cost"])) for r in csv.DictReader(open(p))]
 baja, alta = lee(RES / "externo_B_baja/filas.csv"), lee(RES / "externo_B_alta/filas.csv")
