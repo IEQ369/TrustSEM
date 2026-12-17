@@ -59,7 +59,7 @@ archive/       how we got there: everything from the working process, kept for t
 | `team/`, `docs/` | task sheets, learning notes and working files (Spanish; start at `archive/team/README_equipo.md`) |
 | `notebook_16dec/` | the first notebook, superseded by `submission/TrustSEM_notebook.ipynb` |
 
-The team worked in Spanish. The working notes in `benchmark/` (written protocols, findings) are English translations of the originals, which remain in the git history; script names and the identifiers of the code are still in Spanish (code comments are in English), and `archive/` is kept as it was written; everything a reviewer needs is in English in this file, the PDF, the notebook, `submission/SUMMARY_EN.md` and `RESEARCH.md`.
+The team worked in Spanish. The working notes in `benchmark/` (written protocols, findings) are English translations of the originals, which remain in the git history; the identifiers of the code, the candidate file names and the names of the saved result folders are still in Spanish (script names and code comments are in English), and `archive/` is kept as it was written; everything a reviewer needs is in English in this file, the PDF, the notebook, `submission/SUMMARY_EN.md` and `RESEARCH.md`.
 
 ## Scope of the evidence
 
