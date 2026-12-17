@@ -29,9 +29,9 @@ From the repository root:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r aportes/SaulCr0c0/ronda2/requirements.txt
+python -m pip install -r contributions/SaulCr0c0/ronda2/requirements.txt
 python -m pip install jupyterlab ipykernel     # only needed to open the notebook
-jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
+jupyter lab contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 ```
 
 **Windows (PowerShell)**
@@ -40,9 +40,9 @@ jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r aportes\SaulCr0c0\ronda2\requirements.txt
+python -m pip install -r contributions\SaulCr0c0\ronda2\requirements.txt
 python -m pip install jupyterlab ipykernel
-jupyter lab aportes\SaulCr0c0\ronda2\TrustSEM_notebook.ipynb
+jupyter lab contributions\SaulCr0c0\ronda2\TrustSEM_notebook.ipynb
 ```
 
 Then choose **Run > Run All Cells**. The notebook also runs from its own folder; it finds the repository root by itself.
@@ -76,10 +76,10 @@ picture in section 2.
 
 ## 4. Where the data come from
 
-* **Images and masks** (only used for the optional picture of section 2): `datos/datos_procesados.zip` in this repository
+* **Images and masks** (only used for the optional picture of section 2): `data/datos_procesados.zip` in this repository
   (44 MB, 48 images + 12 masks, 1024 x 1024 uint8 `.npy`, with `index.json`). It is a subset of the **HCCI SEM dataset** —
   Bachmann, Stiefel, Müller, Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379),
-  **CC BY 4.0** — cropped and prepared with the official starter (see `datos/README.md`).
+  **CC BY 4.0** — cropped and prepared with the official starter (see `data/README.md`).
   The notebook reads the zip directly; it does not need to be unpacked (in Google Colab the first cell unpacks it anyway).
 * **Results** (everything else): `trabajo-3.19/resultados/` in this repository, produced by the frozen method running once on
   the held-out specimen. The notebook reads:
@@ -100,7 +100,7 @@ All results are read through the single variable `RESULTS_DIR` in the first code
 contents of that folder or set the variable:
 
 ```bash
-RESULTS_DIR=/path/to/new/results jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
+RESULTS_DIR=/path/to/new/results jupyter lab contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 ```
 
 Re-running all cells then regenerates every table and figure; no code changes are needed. **The prose of section 4 quotes the
@@ -109,7 +109,7 @@ frozen numbers of `entrega/SUMMARY_EN.md`** — if the results change, update th
 ## 6. Google Colab
 
 The first code cell is Colab-aware: in Colab it clones the public repository (`https://github.com/IEQ369/TrustSEM`),
-installs any missing package and unpacks `datos/datos_procesados.zip`; on a local machine it is a no-op. To try it:
+installs any missing package and unpacks `data/datos_procesados.zip`; on a local machine it is a no-op. To try it:
 upload `TrustSEM_notebook.ipynb` to Colab (or open it from GitHub) and run all cells.
 **Not verified here:** we had no access to Google Colab while writing this (see `NOTAS.md`), so please run this once before
 the deadline.

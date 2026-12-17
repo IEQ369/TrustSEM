@@ -1,5 +1,5 @@
 # Tareas del equipo
-Puedes hacer tu tarea en tu computadora sin instalar el starter. Sube lo que produzcas a tu carpeta en `aportes/` (ver `../CONTRIBUIR.md`).
+Puedes hacer tu tarea en tu computadora sin instalar el starter. Sube lo que produzcas a tu carpeta en `contributions/` (ver `../CONTRIBUIR.md`).
 
 ## 1. De qué trata (2 minutos)
 Tenemos fotos de microscopio electrónico (SEM) de **hierro fundido con mucho cromo**. En la imagen se ven zonas duras llamadas **carburos eutécticos** (en la máscara, color magenta). El reto pide: **calcular qué % del área de la imagen es carburo**, decir **cuánto nos fiamos** de ese número y decidir si **aceptarlo, pedir otra foto (más cara) o abstenernos**.
@@ -24,7 +24,7 @@ python -m venv venv
 source venv/bin/activate        # en Windows: venv\Scripts\activate
 pip install numpy matplotlib
 ```
-Los datos están en `../datos/datos_procesados.zip` (44 MB). Descomprímelo: te queda una carpeta `processed/` con `index.json`, `images/` y `labels/`. Son recortes de 1024×1024 ya preparados con la licencia del dataset (CC BY 4.0: Bachmann, Stiefel, Müller, Mücklich, Zenodo 21931379).
+Los datos están en `../data/datos_procesados.zip` (44 MB). Descomprímelo: te queda una carpeta `processed/` con `index.json`, `images/` y `labels/`. Son recortes de 1024×1024 ya preparados con la licencia del dataset (CC BY 4.0: Bachmann, Stiefel, Müller, Mücklich, Zenodo 21931379).
 
 ## 4. Tu tarea
 - **@ErikaCA99 — datos e imágenes:** [tarea1-datos/TAREA.md](tarea1-datos/TAREA.md)
@@ -32,14 +32,14 @@ Los datos están en `../datos/datos_procesados.zip` (44 MB). Descomprímelo: te 
 
 
 ## 4b. Ronda 2 (jueves 17 dic) — léela primero
-- **@SaulCr0c0 — notebook, reproducibilidad y gráficas:** [ronda2-saul/TAREA.md](ronda2-saul/TAREA.md) → trabajas en `aportes/SaulCr0c0/ronda2/`
-- **@ErikaCA99 — evidencia visual, figuras y video:** [ronda2-erika/TAREA.md](ronda2-erika/TAREA.md) → trabajas en `aportes/ErikaCA99/ronda2/`
-- Entrega de la primera versión: **jueves 17 dic 15:00 (Bolivia)**. Meta interna de entrega final: jueves 22:00; plazo oficial: viernes 18 dic 00:59 (Bolivia). Todo lo que se produzca va en inglés. Datos para visualizar 5/10/20 kV: `../datos/kv_ejemplos/`.
+- **@SaulCr0c0 — notebook, reproducibilidad y gráficas:** [ronda2-saul/TAREA.md](ronda2-saul/TAREA.md) → trabajas en `contributions/SaulCr0c0/ronda2/`
+- **@ErikaCA99 — evidencia visual, figuras y video:** [ronda2-erika/TAREA.md](ronda2-erika/TAREA.md) → trabajas en `contributions/ErikaCA99/ronda2/`
+- Entrega de la primera versión: **jueves 17 dic 15:00 (Bolivia)**. Meta interna de entrega final: jueves 22:00; plazo oficial: viernes 18 dic 00:59 (Bolivia). Todo lo que se produzca va en inglés. Datos para visualizar 5/10/20 kV: `../data/kv_ejemplos/`.
 
 
 ## 4c. Ronda 3 (jueves 17 dic, últimas tareas) — léela primero
-- **@SaulCr0c0 — notebook final, Colab limpio y cifras corregidas:** [ronda3-saul/TAREA.md](ronda3-saul/TAREA.md) → `aportes/SaulCr0c0/ronda3/` (entrega 17:30)
-- **@ErikaCA99 — revisión humana de imágenes y video:** [ronda3-erika/TAREA.md](ronda3-erika/TAREA.md) → `aportes/ErikaCA99/ronda3/` (storyboard 15:30, video 19:30)
+- **@SaulCr0c0 — notebook final, Colab limpio y cifras corregidas:** [ronda3-saul/TAREA.md](ronda3-saul/TAREA.md) → `contributions/SaulCr0c0/ronda3/` (entrega 17:30)
+- **@ErikaCA99 — revisión humana de imágenes y video:** [ronda3-erika/TAREA.md](ronda3-erika/TAREA.md) → `contributions/ErikaCA99/ronda3/` (storyboard 15:30, video 19:30)
 - Fuente de verdad de las cifras: `../entrega/CIFRAS_CONGELADAS.md`.
 
 ## 5. Reglas

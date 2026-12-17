@@ -9,4 +9,4 @@ salida_t*/
 *.npy
 processed/
 *.zip
-!datos/datos_procesados.zip
+!data/datos_procesados.zip

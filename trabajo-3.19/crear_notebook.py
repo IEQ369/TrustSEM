@@ -40,7 +40,7 @@ if not STARTER.exists():   # official starter (harness dependency): https://gith
     subprocess.check_call(["git", "clone", "-q", "https://github.com/DL4EM/michack3-reliable-sem", str(STARTER)])
 DATA = STARTER / "data/processed"
 if not (DATA / "index.json").exists():   # 48 images + 12 masks shipped with this repository (CC BY 4.0)
-    z = next(p for p in (ROOT / "datos/datos_procesados.zip", ROOT / "team/datos_procesados.zip") if p.exists())
+    z = next(p for p in (ROOT / "data/datos_procesados.zip", ROOT / "team/datos_procesados.zip") if p.exists())
     zipfile.ZipFile(z).extractall(STARTER / "data")
 sys.path[:0] = [str(STARTER / "src"), str(ROOT / "trabajo-3.19"), str(ROOT / "trabajo-3.19/candidatos")]
 os.environ["EXTRA"] = "0"

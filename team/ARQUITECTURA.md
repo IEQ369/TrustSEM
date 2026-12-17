@@ -26,7 +26,7 @@ B siempre acepta (`accept=True`): ninguna regla de decisión probada superó a e
 ## Piezas
 | Pieza | Archivo | Qué hace |
 |---|---|---|
-| Datos | `datos/datos_procesados.zip` | imágenes `.npy`, máscaras e `index.json` |
+| Datos | `data/datos_procesados.zip` | imágenes `.npy`, máscaras e `index.json` |
 | Lectura y coste | starter oficial (`reliable_sem.core`: `Dataset`, `Replay`) | coste = suma de dwell (µs) × píxeles por vista distinta; repetir una vista es gratis |
 | Banco de pruebas | `trabajo-3.19/harness.py` | entrena, prueba, calcula controles y registra cada intento |
 | Candidatos | `trabajo-3.19/candidatos/` | cada uno es una clase `Metodo` |

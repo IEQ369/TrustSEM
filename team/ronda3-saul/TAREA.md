@@ -1,5 +1,5 @@
 # Ronda 3 — @SaulCr0c0: notebook final, Colab limpio y cifras corregidas
-**Entrega:** jueves 17 dic **17:30 (Bolivia)**. **Dónde:** `aportes/SaulCr0c0/ronda3/`. Todo en inglés (notebook, README, figuras). No cambies el método ni ejecutes evaluaciones; no toques `trabajo-3.19/` salvo para leer. Si algo no cuadra, **no lo corrijas tú**: anótalo en `NOTAS.md` y avísanos.
+**Entrega:** jueves 17 dic **17:30 (Bolivia)**. **Dónde:** `contributions/SaulCr0c0/ronda3/`. Todo en inglés (notebook, README, figuras). No cambies el método ni ejecutes evaluaciones; no toques `trabajo-3.19/` salvo para leer. Si algo no cuadra, **no lo corrijas tú**: anótalo en `NOTAS.md` y avísanos.
 ## Fuente de verdad
 `entrega/CIFRAS_CONGELADAS.md` (tabla única de cifras, estado confirmatorio/exploratorio y frases vetadas). Toda cifra del notebook, de las figuras y del README tiene que estar ahí. Si el notebook dice otra cosa, gana la tabla.
 ## Qué hacer

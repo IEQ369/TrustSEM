@@ -1,6 +1,6 @@
 # NOTAS — Tarea 2: evaluación y gráficos (SaulCr0c0)
 
-Fecha: 16 dic 2026. Todo el trabajo está en `aportes/SaulCr0c0/`.
+Fecha: 16 dic 2026. Todo el trabajo está en `contributions/SaulCr0c0/`.
 
 ## Qué hice
 1. Ejecuté el script tal cual lo da la tarea (`team/tarea2-evaluacion/grafico.py`) sobre
@@ -61,4 +61,4 @@ Fecha: 16 dic 2026. Todo el trabajo está en `aportes/SaulCr0c0/`.
 
 ## Datos
 Las imágenes y máscaras proceden del dataset de **Bachmann, Stiefel, Müller y Mücklich**
-(CC BY 4.0, Zenodo 21931379), recortadas y preparadas por el equipo en `datos/datos_procesados.zip`.
+(CC BY 4.0, Zenodo 21931379), recortadas y preparadas por el equipo en `data/datos_procesados.zip`.

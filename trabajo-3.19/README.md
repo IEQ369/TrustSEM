@@ -5,7 +5,7 @@ git clone https://github.com/DL4EM/michack3-reliable-sem repos/michack3-reliable
 git -C repos/michack3-reliable-sem checkout 9521d94c5ecef9b7bf823643dae11a317b577593
 python -m venv venv && source venv/bin/activate
 pip install -e repos/michack3-reliable-sem scikit-learn scipy
-unzip datos/datos_procesados.zip -d repos/michack3-reliable-sem/data/
+unzip data/datos_procesados.zip -d repos/michack3-reliable-sem/data/
 EXTRA=0 python trabajo-3.19/harness.py trabajo-3.19/candidatos/claude_code_r2.py --interno   # B, ≈13,96
 ```
 - Todo lo final de una vez: `python trabajo-3.19/reproducir.py` (tabla por región, comparadores oficiales y gráfico).

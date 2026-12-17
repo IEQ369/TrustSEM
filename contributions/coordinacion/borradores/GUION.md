@@ -2,7 +2,7 @@
 Idioma del vídeo: inglés sencillo. Traducción al español bajo cada línea (subtítulo).
 Narradores: **P1** (abre y cierra · visión general) · **P2** (problema y señales de parada) · **P3** (cifras y límites).
 Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fuerte; sin gráficos animados que oculten cifras.
-**Actualizado el 17 dic** con los resultados externos de `entrega/SUMMARY_EN.md` (la versión del 16 dic decía que el externo no se había corrido y citaba 14,00 / 13,20 / 15,36, que eran cifras internas). Los huecos `[FILL]` se rellenan al congelar los resultados. Mismo texto que `aportes/ErikaCA99/ronda2/storyboard.md` (ahí está la tabla tiempo · imagen · voz y la lista de archivos de imagen).
+**Actualizado el 17 dic** con los resultados externos de `entrega/SUMMARY_EN.md` (la versión del 16 dic decía que el externo no se había corrido y citaba 14,00 / 13,20 / 15,36, que eran cifras internas). Los huecos `[FILL]` se rellenan al congelar los resultados. Mismo texto que `contributions/ErikaCA99/ronda2/storyboard.md` (ahí está la tabla tiempo · imagen · voz y la lista de archivos de imagen).
 
 ---
 
@@ -22,12 +22,12 @@ Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fu
 - ES: Entrenando con dos especímenes y probando con el tercero, la vista barata tiene un error medio de [FILL: 11,8] puntos porcentuales. Adivinar la media de entrenamiento da 14,3. La vista cara llega a [FILL: 11,1], a veinticinco veces el coste. La ganancia es pequeña y el error sigue siendo grande.
 
 ## Escena 4 — 0:48–1:07 (19 s) · P1 · Figura 4
-**Figura 4:** a la izquierda, `fig_video_AsCast_Detail_Nital_bse_high_outline.png`; a la derecha, texto grande: "true 62.0 %" y "predicted 27.6 %". Después, durante un segundo, `aportes/ErikaCA99/fig_que_falla.png` (panel a).
+**Figura 4:** a la izquierda, `fig_video_AsCast_Detail_Nital_bse_high_outline.png`; a la derecha, texto grande: "true 62.0 %" y "predicted 27.6 %". Después, durante un segundo, `contributions/ErikaCA99/fig_que_falla.png` (panel a).
 - EN: Some answers are far off. In this region the true carbide fraction is sixty-two percent. The system predicts twenty-seven point six, and its risk score is not higher than the median. Nine of the twelve held-out answers miss by more than five points.
 - ES: Algunas respuestas están muy lejos. En esta región la fracción real de carburo es del sesenta y dos por ciento. El sistema predice veintisiete coma seis, y su puntuación de riesgo no es mayor que la mediana. Nueve de las doce respuestas externas fallan por más de cinco puntos.
 
 ## Escena 5 — 1:07–1:27 (20 s) · P2 · Figura 5
-**Figura 5:** dos pares lado a lado, recortados de `aportes/ErikaCA99/ronda2/figuras_listas/fig_examples_hits_misses_dwell.png`: izquierda Q980_9h_AC_Overview_Vilella "14.3 → 9.2 pp"; derecha AsCast_Overview_Nital "10.0 → 14.5 pp". Leyenda: "Expensive view: helps here, hurts there."
+**Figura 5:** dos pares lado a lado, recortados de `contributions/ErikaCA99/ronda2/figuras_listas/fig_examples_hits_misses_dwell.png`: izquierda Q980_9h_AC_Overview_Vilella "14.3 → 9.2 pp"; derecha AsCast_Overview_Nital "10.0 → 14.5 pp". Leyenda: "Expensive view: helps here, hurts there."
 - EN: Does the expensive view help? Sometimes. In this Q980 region it cuts the error from fourteen point three to nine point two points. In this AsCast region it raises it from ten to fourteen point five. Over the twelve regions it helped in six and hurt in six.
 - ES: ¿Ayuda la vista cara? A veces. En esta región de Q980 baja el error de catorce coma tres a nueve coma dos puntos. En esta región de AsCast lo sube de diez a catorce coma cinco. En las doce regiones ayudó en seis y empeoró en seis.
 
@@ -50,8 +50,8 @@ Cada escena indica figura y quién narra. Duración total: 120 s. Sin música fu
 4. Si cambia alguna cifra de `SUMMARY_EN.md`, revisar también las escenas 3, 4 y 5.
 
 ## Estado epistémico de las cifras del guion
-- **Verificado** (de `entrega/SUMMARY_EN.md` del 17 dic, y recalculado desde `trabajo-3.19/resultados/externo_B_baja|alta/filas.csv` en las cifras por región; Saúl lo comprobó aparte en `aportes/SaulCr0c0/ronda2/NOTAS.md`): error externo 11,82 (barata) y 11,13 (cara); media de entrenamiento 14,26; coste de la vista cara ≈ 25× (cociente de costes medios; por región 20× en Vilella y 33× en Nital); AsCast Detail Nital: predicho 27,6 %, real 62,0 %, riesgo no mayor que la mediana; Q980 9h Overview Vilella 14,3 → 9,2 pp; AsCast Overview Nital 10,0 → 14,5 pp; la vista cara mejora 6 regiones y empeora 6; 9 de 12 respuestas externas con error > 5 pp; más de 45 señales probadas, dos preregistradas no confirmadas en 24 imágenes apartadas (p = 0,22 y p = 0,53).
+- **Verificado** (de `entrega/SUMMARY_EN.md` del 17 dic, y recalculado desde `trabajo-3.19/resultados/externo_B_baja|alta/filas.csv` en las cifras por región; Saúl lo comprobó aparte en `contributions/SaulCr0c0/ronda2/NOTAS.md`): error externo 11,82 (barata) y 11,13 (cara); media de entrenamiento 14,26; coste de la vista cara ≈ 25× (cociente de costes medios; por región 20× en Vilella y 33× en Nital); AsCast Detail Nital: predicho 27,6 %, real 62,0 %, riesgo no mayor que la mediana; Q980 9h Overview Vilella 14,3 → 9,2 pp; AsCast Overview Nital 10,0 → 14,5 pp; la vista cara mejora 6 regiones y empeora 6; 9 de 12 respuestas externas con error > 5 pp; más de 45 señales probadas, dos preregistradas no confirmadas en 24 imágenes apartadas (p = 0,22 y p = 0,53).
 - **Inferido:** el reparto de tiempos y la selección de figuras (decisiones de guion). El «≈ 25×» es una redondez del cociente de costes medios.
 - **Desconocido:** todo lo marcado [FILL] (pueden cambiar hoy).
 - **Cambios respecto a la versión del 16 dic:** se quitaron las cifras internas (14,00 / 13,20, controles 15,36 y puertas R3 13,44 vs 13,51) y la escena de IoU, porque `SUMMARY_EN.md` ya trae el resultado externo; la escena 7 pasó de «externo sin correr» a la conclusión final con hueco. El IoU 0,69 / 0,59 sigue en `SUMMARY_EN.md` por si el equipo quiere recuperar esa escena.
-- Ejecuciones del banco en esta tarea: **0**. Fuentes: `entrega/SUMMARY_EN.md`, `externo_B_baja|alta/filas.csv`, `aportes/ErikaCA99/ronda2/` (figuras y storyboard).
+- Ejecuciones del banco en esta tarea: **0**. Fuentes: `entrega/SUMMARY_EN.md`, `externo_B_baja|alta/filas.csv`, `contributions/ErikaCA99/ronda2/` (figuras y storyboard).

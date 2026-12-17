@@ -1,5 +1,5 @@
 # Ronda 3 — @ErikaCA99: revisión humana de imágenes y video
-**Entrega:** storyboard v2 jueves 17 dic **15:30**; video (borrador) **18:30**; video final **19:30** (Bolivia). **Dónde:** `aportes/ErikaCA99/ronda3/`. Todo en inglés. No cambies el método ni ejecutes evaluaciones. Si una cifra no cuadra con la tabla, no la corrijas: anótala y avísanos.
+**Entrega:** storyboard v2 jueves 17 dic **15:30**; video (borrador) **18:30**; video final **19:30** (Bolivia). **Dónde:** `contributions/ErikaCA99/ronda3/`. Todo en inglés. No cambies el método ni ejecutes evaluaciones. Si una cifra no cuadra con la tabla, no la corrijas: anótala y avísanos.
 ## Fuente de verdad
 `entrega/CIFRAS_CONGELADAS.md` (cifras congeladas, estado confirmatorio/exploratorio, frases vetadas). El video solo puede decir lo que esa tabla permite.
 ## Qué hacer

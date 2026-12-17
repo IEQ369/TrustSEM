@@ -1,6 +1,6 @@
 # NOTAS — Ronda 2, notebook y figuras (@SaulCr0c0)
 
-Fecha: jueves 17 de diciembre de 2026. Carpeta: `aportes/SaulCr0c0/ronda2/`.
+Fecha: jueves 17 de diciembre de 2026. Carpeta: `contributions/SaulCr0c0/ronda2/`.
 Regla de idioma: la tarea pedía todo el material de entrega en inglés (notebook, README, figuras); estas notas son para el
 equipo y las dejo en español. Si preferís el `NOTAS.md` en inglés, se cambia en un momento.
 
@@ -87,7 +87,7 @@ bueno que alguien del equipo lo abra una vez sin mirar nada más.
 
 ## 6. Reglas cumplidas
 
-- Solo escribí en `aportes/SaulCr0c0/ronda2/`. No toqué `trabajo-3.19/`, `team/`, `datos/`, ni carpetas de otras personas.
+- Solo escribí en `contributions/SaulCr0c0/ronda2/`. No toqué `trabajo-3.19/`, `team/`, `data/`, ni carpetas de otras personas.
 - **Cero ejecuciones del banco**: no hay evaluaciones externas nuevas ni `harness.py` (ni con `--interno`); todo sale de los
   CSV ya guardados.
 - Nada sensible en el repo: sin claves, sin datos personales, sin chats.

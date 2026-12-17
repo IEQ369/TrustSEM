@@ -26,7 +26,7 @@ Written in English as the round asked. Date: 17 Dec 2026. Status: **first versio
 
 - **The 12 regions** (three figures): the task asks for all of them; one figure per specimen keeps each figure readable at A4 width.
 - **Examples:** the top two of each group by error (see `tablas/table_representative_examples.csv`). They were chosen by the numbers, not by how they look.
-- **kV:** the 9 images of `datos/kv_ejemplos/`; the zoom window is chosen automatically where the mask edge is longest, so it was not picked by eye.
+- **kV:** the 9 images of `data/kv_ejemplos/`; the zoom window is chosen automatically where the mask edge is longest, so it was not picked by eye.
 - **SE vs BSE:** the three Detail Vilella regions, because the Task 1 check found SE/BSE shifts of 0 to 3 px there (up to 15 px in some Nital regions), so the same outline can be overlaid on both detectors with little offset.
 - **Video tiles:** one hit, one miss and one case where high dwell helped.
 
@@ -43,14 +43,14 @@ Written in English as the round asked. Date: 17 Dec 2026. Status: **first versio
 
 ## Things that do not match (not corrected, please check)
 
-- `entrega/VIDEO-guion.md`, named in the task, does not exist. The base script I found is `aportes/coordinacion/borradores/GUION.md`.
+- `entrega/VIDEO-guion.md`, named in the task, does not exist. The base script I found is `contributions/coordinacion/borradores/GUION.md`.
 - That script is older than `entrega/SUMMARY_EN.md`: it says the external results are not run yet and quotes the internal figures 14.00 and 13.20; the summary reports the held-out run (cheap 11.82, expensive 11.13, mean 14.26). The storyboard follows the summary.
 - "25x" in the summary is the ratio of mean costs. Per region it is 33x (Nital, 0.3 µs low dwell) or 20x (Vilella, 0.5 µs). The storyboard says "about 25 times".
 - The held-out result is not independent of development, as the summary itself states; the storyboard says so on screen in shot 3 (train on 2 specimens, test on the 3rd).
 
 ## AI used and for what
 
-Claude (Anthropic) wrote `figuras_ronda2.py` and `confusion_ronda2.py`, generated the figures and tables, drafted `INDEX.md`, `OBSERVATIONS.md`, `storyboard.md` and these notes, and checked every figure rendered. Numbers come from `externo_B_baja|alta/filas.csv`, `processed/` and `datos/kv_ejemplos/`; I compared the held-out numbers with `entrega/SUMMARY_EN.md` and `entrega/figC_paired_prediction.png` (6 regions improved, 6 worsened; all matched). The human check of the visual observations is still pending.
+Claude (Anthropic) wrote `figuras_ronda2.py` and `confusion_ronda2.py`, generated the figures and tables, drafted `INDEX.md`, `OBSERVATIONS.md`, `storyboard.md` and these notes, and checked every figure rendered. Numbers come from `externo_B_baja|alta/filas.csv`, `processed/` and `data/kv_ejemplos/`; I compared the held-out numbers with `entrega/SUMMARY_EN.md` and `entrega/figC_paired_prediction.png` (6 regions improved, 6 worsened; all matched). The human check of the visual observations is still pending.
 
 ## Rebuild
 

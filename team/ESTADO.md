@@ -38,7 +38,7 @@ que distinga imágenes dentro de una misma muestra.
 - [x] Evaluación externa, una sola vez
 - [x] Gráfico error–coste–cobertura (SaulCr0c0)
 - [ ] Hoja de imágenes y observaciones (equipo)
-- [ ] Resumen de 1–2 páginas ([borrador del 16 dic](../aportes/coordinacion/borradores/SUMMARY_EN.md), sin revisar)
+- [ ] Resumen de 1–2 páginas ([borrador del 16 dic](../contributions/coordinacion/borradores/SUMMARY_EN.md), sin revisar)
 - [ ] Video de ~2 minutos (borrador de guion)
 - [ ] Notebook ejecutable final
 

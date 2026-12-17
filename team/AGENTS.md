@@ -4,11 +4,11 @@ Proyecto TrustSEM, reto 3.19 "Know when to stop" (Microscopy Hackathon 3). Respo
 ## Antes de actuar
 1. Lee `ESTADO.md`, `ARQUITECTURA.md` y `trabajo-3.19/CONTEXTO.md`.
 2. Revisa `docs/experimentos.md`: **no repitas lo ya refutado** (puertas de decisión, datos extra, SE+BSE como rasgos, corrección de prevalencia EM).
-3. Pregunta a la persona en qué carpeta de `aportes/` trabaja.
+3. Pregunta a la persona en qué carpeta de `contributions/` trabaja.
 
 ## Dónde escribir
-- Solo en la carpeta de la persona, dentro de `aportes/`.
-- No cambies `AGENTS.md`, `ARQUITECTURA.md`, `ESTADO.md`, `trabajo-3.19/`, `team/`, `datos/` ni carpetas de otras personas, salvo que la persona coordinadora lo pida.
+- Solo en la carpeta de la persona, dentro de `contributions/`.
+- No cambies `AGENTS.md`, `ARQUITECTURA.md`, `ESTADO.md`, `trabajo-3.19/`, `team/`, `data/` ni carpetas de otras personas, salvo que la persona coordinadora lo pida.
 
 ## Reglas del experimento
 - Ejecuta el banco **siempre con `--interno`**. La evaluación externa (sin esa opción) **ya se ejecutó**: no la repitas ni ajustes nada con sus resultados.

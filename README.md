@@ -4,7 +4,7 @@
 
 A scanning electron microscope can take a fast, noisy image or a slow, clean one. We measure the eutectic-carbide area fraction in high-chromium cast-iron SEM images and ask two things: does the slow image (≈25× the cost, 20–33× by field) improve the measurement enough to pay for it, and can a program tell when it does?
 
-[2-page summary (PDF)](entrega/typst/TrustSEM-summary.pdf) · [notebook](aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](entrega/CIFRAS_CONGELADAS.md)
+[2-page summary (PDF)](entrega/typst/TrustSEM-summary.pdf) · [notebook](contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](entrega/CIFRAS_CONGELADAS.md)
 
 ## The answer in four lines
 
@@ -30,12 +30,12 @@ The notebook rebuilds the tables and figures from the saved results in `trabajo-
 ```bash
 git clone https://github.com/IEQ369/TrustSEM && cd TrustSEM
 python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -r aportes/SaulCr0c0/ronda2/requirements.txt
+python -m pip install -r contributions/SaulCr0c0/ronda2/requirements.txt
 python -m pip install jupyterlab ipykernel
-jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
+jupyter lab contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 ```
 
-- **Data:** `datos/datos_procesados.zip` (48 images, 12 masks, CC BY 4.0).
+- **Data:** `data/datos_procesados.zip` (48 images, 12 masks, CC BY 4.0).
 - **Full pipeline and internal bench:** [`trabajo-3.19/README.md`](trabajo-3.19/README.md). It needs the challenge starter, <https://github.com/DL4EM/michack3-reliable-sem>.
 - **PDF:** `entrega/typst/trustsem.typ` (Typst source) and `entrega/typst/fig_n1.py` (Figure 3, from saved CSVs).
 
@@ -46,7 +46,7 @@ jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 | `entrega/` | 2-page summary (PDF and Typst source), Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
 | `trabajo-3.19/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
 | `agent-reports/` | reports of the independent AI agents and our audits of them |
-| `aportes/` | each team member's contributions (notebook, figures, image inspection) |
+| `contributions/` | each team member's contributions (notebook, figures, image inspection) |
 | `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |
 | `docs/`, `team/` | the team's learning notes, task sheets and working files (Spanish; start at `team/README_equipo.md`) |
 

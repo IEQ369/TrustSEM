@@ -1,6 +1,6 @@
 # Figure bank — round 2 (challenge 3.19, TrustSEM)
 
-All figures are built by `../figuras_ronda2.py` (and `../confusion_ronda2.py` for the `fig_confusion_*` ones) from `datos/datos_procesados.zip` (crops of 1024x1024 px), the predictions already in `trabajo-3.19/resultados/externo_B_baja|alta/filas.csv` and `datos/kv_ejemplos/`. No model was run and no evaluation was repeated. PNG at 300 dpi (8-bit greyscale, except the four `fig_confusion_*` files, which are 256-colour because of the blue mask outline; their white and black marks stay distinct in greyscale), and a PDF of each figure. Width 7.1 in (full width of an A4 page). All figures are grey-only, so they stay distinguishable in grayscale. No scale bar: the pixel size is not in the data files we were given, so we did not invent one.
+All figures are built by `../figuras_ronda2.py` (and `../confusion_ronda2.py` for the `fig_confusion_*` ones) from `data/datos_procesados.zip` (crops of 1024x1024 px), the predictions already in `trabajo-3.19/resultados/externo_B_baja|alta/filas.csv` and `data/kv_ejemplos/`. No model was run and no evaluation was repeated. PNG at 300 dpi (8-bit greyscale, except the four `fig_confusion_*` files, which are 256-colour because of the blue mask outline; their white and black marks stay distinct in greyscale), and a PDF of each figure. Width 7.1 in (full width of an A4 page). All figures are grey-only, so they stay distinguishable in grayscale. No scale bar: the pixel size is not in the data files we were given, so we did not invent one.
 
 **Data credit (put it in every caption):** HCCI SEM dataset v1, Bachmann, Stiefel, Müller and Mücklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0. Expert masks are approximate. Images shown are derived crops of that dataset.
 
@@ -12,7 +12,7 @@ All figures are built by `../figuras_ronda2.py` (and `../confusion_ronda2.py` fo
 | `fig_regions_Q980_0h_WC_bse_low_high_mask` | same | Q980_0h_WC (4 regions) | same |
 | `fig_regions_Q980_9h_AC_bse_low_high_mask` | same | Q980_9h_AC (4 regions) | same |
 | `fig_examples_hits_misses_dwell` | 8 representative regions, each as a BSE low / BSE high pair with outline. Rows: close to truth, large error, high dwell reduced the error most, high dwell increased it most. True fraction, cheap and expensive predictions and errors written above each pair | Q980_0h_WC_Detail_Nital, Q980_0h_WC_Detail_Vilella, AsCast_Detail_Nital, Q980_9h_AC_Detail_Vilella, Q980_9h_AC_Overview_Vilella, Q980_9h_AC_Overview_Nital, AsCast_Overview_Nital, AsCast_Overview_Vilella | processed crops + `externo_B_baja/filas.csv`, `externo_B_alta/filas.csv`; numbers in `../tablas/table_representative_examples.csv` |
-| `fig_kv_overview_5_10_20kV` | BSE at 5, 10 and 20 kV of the same field, and the expert mask; a square marks the zoom window | AsCast, Q980_0h_WC, Q980_9h_AC (one field each) | `datos/kv_ejemplos/<specimen>_BSE_<kV>kV.png`, `<specimen>_expert_mask.png`, `INDEX.csv` |
+| `fig_kv_overview_5_10_20kV` | BSE at 5, 10 and 20 kV of the same field, and the expert mask; a square marks the zoom window | AsCast, Q980_0h_WC, Q980_9h_AC (one field each) | `data/kv_ejemplos/<specimen>_BSE_<kV>kV.png`, `<specimen>_expert_mask.png`, `INDEX.csv` |
 | `fig_kv_zoom_edges_5_10_20kV` | 256x256 px window on a carbide edge at 5, 10 and 20 kV, with mask outline | same | same |
 | `fig_se_vs_bse_detail_vilella` | SE low, SE high, BSE low, BSE high of the same field, with outline | AsCast_Detail_Vilella, Q980_0h_WC_Detail_Vilella, Q980_9h_AC_Detail_Vilella | processed crops |
 | `fig_se_vs_bse_grey_histograms` | Grey-level histograms inside and outside the mask for the four views; P(carbide darker) in each panel | same three regions | processed crops; all 12 regions in `../tablas/table_se_bse_separability_by_region.csv` |
@@ -61,7 +61,7 @@ Dwell: low 0.3 µs for Nital and 0.5 µs for Vilella; high 10 µs in all regions
 | Q980_9h_AC_Overview_Nital | 702 | 701 | 700 | 699 |
 | Q980_9h_AC_Overview_Vilella | 306 | 305 | 304 | 303 |
 
-kV images (dataset ids in `datos/kv_ejemplos/INDEX.csv`): AsCast 9, 21, 33 (5, 10, 20 kV); Q980_0h_WC 45, 57, 69; Q980_9h_AC 81, 93, 105. Helios G4 PFIB CXe, 5000x, high dwell, Vilella, Detail, centre-cropped to 1024x1024.
+kV images (dataset ids in `data/kv_ejemplos/INDEX.csv`): AsCast 9, 21, 33 (5, 10, 20 kV); Q980_0h_WC 45, 57, 69; Q980_9h_AC 81, 93, 105. Helios G4 PFIB CXe, 5000x, high dwell, Vilella, Detail, centre-cropped to 1024x1024.
 
 ## Not provided
 

@@ -73,9 +73,9 @@ for package, module in (("numpy", "numpy"), ("matplotlib", "matplotlib")):
     if importlib.util.find_spec(module) is None:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", package])
 
-# Optional pictures (section 2): 48 images + 12 reference masks shipped as datos/datos_procesados.zip.
-DATA_ZIP = REPO_ROOT / "datos" / "datos_procesados.zip"
-DATA_DIR = REPO_ROOT / "datos"
+# Optional pictures (section 2): 48 images + 12 reference masks shipped as data/datos_procesados.zip.
+DATA_ZIP = REPO_ROOT / "data" / "datos_procesados.zip"
+DATA_DIR = REPO_ROOT / "data"
 if IN_COLAB and DATA_ZIP.exists() and not (DATA_DIR / "processed" / "index.json").exists():
     zipfile.ZipFile(DATA_ZIP).extractall(DATA_DIR)
 
@@ -85,7 +85,7 @@ import matplotlib.pyplot as plt
 
 # --- THE single variable every result in this notebook is read from -----------
 RESULTS_DIR = Path(os.environ.get("RESULTS_DIR", REPO_ROOT / "trabajo-3.19" / "resultados"))
-FIG_DIR = REPO_ROOT / "aportes" / "SaulCr0c0" / "ronda2" / "figuras"
+FIG_DIR = REPO_ROOT / "contributions" / "SaulCr0c0" / "ronda2" / "figuras"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 SEEDS = list(range(20))          # fixed seeds for every random control in this notebook
@@ -197,7 +197,7 @@ Vilella) x 2 magnifications (Overview, Detail). Every region has a cheap and an 
 electrons: the Cr-rich carbides look **darker** than the iron matrix) plus two SE views that this notebook does not use. The
 reference masks mark eutectic carbide and are **approximate**.
 
-Images and masks come from `datos/datos_procesados.zip` in this repository (48 images + 12 masks, 1024 x 1024, uint8), a subset
+Images and masks come from `data/datos_procesados.zip` in this repository (48 images + 12 masks, 1024 x 1024, uint8), a subset
 of the **HCCI SEM dataset** (Bachmann, Stiefel, Müller, Mücklich; Zenodo 10.5281/zenodo.21931379, CC BY 4.0). The picture below
 is optional: sections 3 and later only need `RESULTS_DIR`.
 """)
@@ -212,7 +212,7 @@ print(f"\n{len(low)} regions | 3 specimens | mean cost of the cheap view: "
       f"{np.mean([r['cost'] for r in low]) / 1e6:.2f} M (dwell x pixels)")
 
 def load_array(roi, view=None, label=False):
-    '''One 1024x1024 array from datos/datos_procesados.zip (or from the unpacked datos/processed folder).'''
+    '''One 1024x1024 array from data/datos_procesados.zip (or from the unpacked data/processed folder).'''
     rel = "processed/%s/%s%s.npy" % ("labels" if label else "images", roi, "" if label else "__" + view)
     plain = DATA_DIR / rel
     if plain.exists():
@@ -231,7 +231,7 @@ if (DATA_DIR / "processed" / "index.json").exists() or DATA_ZIP.exists():
     plt.tight_layout()
     plt.show()
 else:
-    print("datos/datos_procesados.zip not found: the optional picture is skipped. "
+    print("data/datos_procesados.zip not found: the optional picture is skipped. "
           "Everything else in this notebook only needs RESULTS_DIR.")
 """)
 

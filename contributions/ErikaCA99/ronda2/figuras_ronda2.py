@@ -3,9 +3,9 @@
 Usage (from any folder):
   python figuras_ronda2.py --processed RUTA/processed --repo RUTA/TrustSEM --out figuras_listas
 
-Reads only: processed/ (images, labels, index.json from datos/datos_procesados.zip),
+Reads only: processed/ (images, labels, index.json from data/datos_procesados.zip),
 trabajo-3.19/resultados/externo_B_baja|alta/filas.csv (already produced predictions) and
-datos/kv_ejemplos/. It does NOT run any model or evaluation. Nothing here is tuned.
+data/kv_ejemplos/. It does NOT run any model or evaluation. Nothing here is tuned.
 Needs numpy, pandas, matplotlib, Pillow. Writes PNG (300 dpi) + PDF per figure and two CSV files.
 Data: HCCI SEM dataset, Bachmann, Stiefel, Mueller, Muecklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0.
 """
@@ -182,7 +182,7 @@ def fig_examples(R, m, out):
 
 # ---------------------------------------------------------------- C: 5, 10, 20 kV
 def kv_data(repo):
-    d = repo / "datos" / "kv_ejemplos"
+    d = repo / "data" / "kv_ejemplos"
     D = {}
     for sp in SPEC:
         D[sp] = {"mask": np.array(Image.open(d / f"{sp}_expert_mask.png").convert("L")) > 127}

@@ -24,8 +24,8 @@ Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.
 ```
 docs/              explicación, reglas del reto, experimentos
 team/            tareas paso a paso, con scripts
-aportes/           una carpeta por persona: aquí va lo que cada quien avanza
-datos/             48 imágenes y 12 máscaras ya preparadas (CC BY 4.0)
+contributions/           una carpeta por persona: aquí va lo que cada quien avanza
+data/             48 imágenes y 12 máscaras ya preparadas (CC BY 4.0)
 trabajo-3.19/      banco de pruebas, candidatos, resultados
 agent-reports/  propuestas de otras IAs (registro de lo probado)
 repos/             aquí se clona el starter oficial (no se sube)
