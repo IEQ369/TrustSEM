@@ -30,6 +30,12 @@ Los datos están en `../datos/datos_procesados.zip` (44 MB). Descomprímelo: te 
 - **@ErikaCA99 — datos e imágenes:** [tarea1-datos/TAREA.md](tarea1-datos/TAREA.md)
 - **@SaulCr0c0 — evaluación y gráficos:** [tarea2-evaluacion/TAREA.md](tarea2-evaluacion/TAREA.md)
 
+
+## 4b. Ronda 2 (jueves 17 dic) — léela primero
+- **@SaulCr0c0 — notebook, reproducibilidad y gráficas:** [ronda2-saul/TAREA.md](ronda2-saul/TAREA.md) → trabajas en `aportes/SaulCr0c0/ronda2/`
+- **@ErikaCA99 — evidencia visual, figuras y video:** [ronda2-erika/TAREA.md](ronda2-erika/TAREA.md) → trabajas en `aportes/ErikaCA99/ronda2/`
+- Entrega de la primera versión: **jueves 17 dic 15:00 (Bolivia)**. Meta interna de entrega final: jueves 22:00; plazo oficial: viernes 18 dic 00:59 (Bolivia). Todo lo que se produzca va en inglés. Datos para visualizar 5/10/20 kV: `../datos/kv_ejemplos/`.
+
 ## 5. Reglas
 - Trabaja con los scripts tal cual; puedes **mejorarlos** si entiendes qué haces, pero anota qué cambiaste.
 - Este repositorio es público: no subas claves, chats ni datos personales.
