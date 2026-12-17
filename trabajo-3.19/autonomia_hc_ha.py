@@ -20,7 +20,8 @@ def curva(ec, ee, nombre, costo_caro=25.0):
     for f in (0.0, 0.1, 0.25, 0.5, 1.0):
         k = int(round(f * n)); e_or = ec.copy(); e_or[orden[:k]] = ee[orden[:k]]
         azar = np.mean([np.where(np.isin(np.arange(n), rng.choice(n, k, replace=False)), ee, ec).mean() for _ in range(500)]) if k else ec.mean()
-        print("      %3d%%  %5.1f  %6.2f  %6.2f  %6.2f  %6.2f" % (100 * f, 1 + f * (costo_caro - 1), e_or.mean(), azar, ec.mean(), ee.mean()))
+        # coste de "pedir otra vista" = barata (1) + cara (costo_caro) a las k filas: 1 + (k/n)*costo_caro (corregido 17 dic: antes 1 + f*(costo_caro-1))
+        print("      %3d%% (k=%d, k/n=%.1f%%)  %5.1f  %6.2f  %6.2f  %6.2f  %6.2f" % (100 * f, k, 100 * k / n, 1 + (k / n) * costo_caro, e_or.mean(), azar, ec.mean(), ee.mean()))
     # cobertura: abstención oracular
     for cov in (1.0, 0.8, 0.6):
         k = int(round(cov * n)); print("      cobertura oracular %.0f%%: error barata aceptadas %.2f" % (100 * cov, np.sort(ec)[:k].mean()))
