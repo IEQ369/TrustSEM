@@ -12,13 +12,13 @@ Reto oficial y código de partida: [DL4EM/michack3-reliable-sem](https://github.
 | Saber cómo vamos hoy | [ESTADO.md](ESTADO.md) |
 | Ver la arquitectura | [ARQUITECTURA.md](ARQUITECTURA.md) |
 | Dar instrucciones a mi asistente de IA | [AGENTS.md](AGENTS.md) |
-| Entender el problema y el sistema (sin saber ML) | [docs/como-funciona.md](docs/como-funciona.md) |
-| Leer las reglas del reto | [docs/reto.md](docs/reto.md) |
-| Ver qué se probó y con qué resultado | [docs/experimentos.md](docs/experimentos.md) |
-| Saber mi tarea | [equipo/README.md](equipo/README.md) |
+| Entender el problema y el sistema (sin saber ML) | [docs/como-funciona.md](../docs/como-funciona.md) |
+| Leer las reglas del reto | [docs/reto.md](../docs/reto.md) |
+| Ver qué se probó y con qué resultado | [docs/experimentos.md](../docs/experimentos.md) |
+| Saber mi tarea | [equipo/README.md](README.md) |
 | Subir lo que avancé | [CONTRIBUIR.md](CONTRIBUIR.md) |
-| Ver el consejo de IAs | [consejo/](consejo/) |
-| Ejecutar el código | [trabajo-3.19/README.md](trabajo-3.19/README.md) |
+| Ver el consejo de IAs | [consejo/](../consejo/) |
+| Ejecutar el código | [trabajo-3.19/README.md](../trabajo-3.19/README.md) |
 
 ## Carpetas
 ```

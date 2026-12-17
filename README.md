@@ -48,7 +48,7 @@ jupyter lab aportes/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 | `otros-candidatos/` | reports of the independent AI agents and our audits of them |
 | `aportes/` | each team member's contributions (notebook, figures, image inspection) |
 | `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |
-| `docs/`, `equipo/`, `README_equipo.md` | the team's learning notes and task sheets (Spanish) |
+| `docs/`, `equipo/` | the team's learning notes, task sheets and working files (Spanish; start at `equipo/README_equipo.md`) |
 
 Working notes are in Spanish, the language the team worked in; everything a reviewer needs is in English in this file, the PDF, `SUMMARY_EN.md` and `RESEARCH.md`.
 
@@ -63,6 +63,7 @@ Code, analyses and reviews were produced with AI assistants (Claude Code and Cla
 ## Credits and licenses
 
 - **Team:** Isai Espinoza Quiroga ([IEQ369](https://github.com/IEQ369)), Saul Cordova Villaroel ([SaulCr0c0](https://github.com/SaulCr0c0)) and [ErikaCA99](https://github.com/ErikaCA99); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia.
+- **External advisor and reviewer:** Willy Menacho (ICMAB-CSIC, Barcelona), who advised the team on the submission and reviewed the repository independently ([issue #1](https://github.com/IEQ369/TrustSEM/issues/1)).
 - **Our code and documents:** MIT, see [`LICENSE`](LICENSE).
 - **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), **CC BY 4.0**.
 - **Starter code:** MIT (DL4EM/michack3-reliable-sem).
