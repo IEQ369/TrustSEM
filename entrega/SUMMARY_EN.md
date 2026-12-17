@@ -47,7 +47,13 @@ with abstention 35.33 (accepts 4 of 12). The expensive view costs 25× more for 
 - Nital images were taken at 0.3 µs dwell and Vilella at 0.5 µs: rejecting Nital gives 11.7 pp (p = 0.11), but etching
   and dwell are confounded.
 
-So we accept everything (9 of 12 held-out answers are off by more than 5 pp) and report the risk **without claiming it
+- **The three decisions, implemented** (`claude_code_decide.py`, preregistered): accept if the image separates into two
+  grey tones, otherwise buy the expensive view, otherwise abstain. Internal: 54 % coverage, accepted error 14.3 vs
+  14.0 accepting everything and 13.8 deciding at random (**p = 0.67**). It runs, but it is **experimental, not validated**.
+
+![Error against coverage](error_vs_coverage.png)
+
+So our reported measurement accepts everything (9 of 12 held-out answers are off by more than 5 pp) and report the risk **without claiming it
 means confidence**. A real stop rule needs validation on specimens never used in development.
 
 ## Exploratory physics of the imaging conditions (dark-pixel threshold, not our forest)
@@ -58,9 +64,9 @@ dark matrix (quenched specimens). We suggest, as a hypothesis to test, that the 
 at higher voltage**; the challenge replay does not offer it.
 
 ## Effort, reproduction, credits
-79 logged test-bench runs (76 internal, 3 held-out) plus extra checks; the delivered method had 10 internal runs, above
+81 logged test-bench runs (78 internal, 3 held-out) plus extra checks; the delivered method had 10 internal runs, above
 our own limit of 5. With 12 regions, an isolated good result may be luck. Reproduce: `trabajo-3.19/reproducir.py`
-(table, error–cost plot) and `trabajo-3.19/figura_prediccion.py` (figure above).
+(table, error–cost plot), `trabajo-3.19/figura_prediccion.py` and `trabajo-3.19/diagnostico_decide.py` (decisions).
 **Team:** IEQ369 (coordination, method, evaluation), SaulCr0c0 (check of evaluation and plots), ErikaCA99 (data and image inspection). Built with AI
 assistants: Claude Code and Claude Fable; candidates or reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and Google
 models. **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo 21931379, CC BY 4.0.

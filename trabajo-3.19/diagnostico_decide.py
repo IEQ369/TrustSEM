@@ -1,0 +1,93 @@
+"""Prueba 1, comparación de la política contra el azar y curva error-cobertura. Solo interno. Ver PREREGISTRO-DECISION.md."""
+import csv
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+AQUI = Path(__file__).resolve().parent
+sys.path[:0] = [str(AQUI), str(AQUI / "candidatos"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
+import claude_code_decide as dec
+import harness
+import senal
+
+RES = AQUI / "resultados"
+ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
+baja = list(csv.DictReader((RES / "figura/interno_base.csv").open()))
+alta = list(csv.DictReader((RES / "claude_code_r2_alta/filas.csv").open()))
+assert [f["roi"] for f in baja] == [f["roi"] for f in alta]
+eta = {(r["roi"], v): dec.dos_tonos(ds.image(r["roi"], v)) for r in ds.regions for v in ("bse_low", "bse_high")}
+
+print("== Prueba 1: la señal 'dos tonos' sobre B (BSE barata)")
+filas = [dict(f, risk=1 - eta[f["roi"], "bse_low"]) for f in baja]
+print(senal.informe(filas))
+print("== Referencia: la ambigüedad del bosque (riesgo que ya calculaba B)")
+print(senal.informe(baja))
+
+# curva error-cobertura (orden por riesgo dentro de cada entrenamiento) frente a abstención al azar
+grupos = [list(range(i, i + 4)) for i in range(0, 24, 4)]
+especimenes = {f["specimen"] for f in baja}
+# el banco da grupos (0,1), (2,3), (4,5): en cada par, un grupo se entrenó con la muestra que el otro prueba
+entrena_grupo = [baja[grupos[g ^ 1][0]]["specimen"] for g in range(6)]
+pliegues = [sum((grupos[g] for g in range(6) if entrena_grupo[g] == e), []) for e in sorted(set(entrena_grupo))]
+err_b = np.array([float(f["error_pp"]) for f in baja]); err_a = np.array([float(f["error_pp"]) for f in alta])
+senales = {"dos tonos": np.array([1 - eta[f["roi"], "bse_low"] for f in baja]),
+           "ambigüedad del bosque": np.array([float(f["risk"]) for f in baja])}
+ks = range(2, 9)
+curvas = {n: [np.mean([err_b[p][np.argsort(np.array(r)[p], kind="stable")[:k]].mean() for p in map(np.array, pliegues)])
+              for k in ks] for n, r in senales.items()}
+fig, ax = plt.subplots(figsize=(7.2, 4.6))
+x = [100 * k / 8 for k in ks]
+for (n, y), c, m in zip(curvas.items(), ("#2a78d6", "#1baf7a"), ("o", "s")):
+    ax.plot(x, y, marker=m, color=c, lw=2, label=n)
+ax.axhline(err_b.mean(), color="0.5", ls="--", lw=1.5, label="al azar (valor esperado)")
+
+# política de tres decisiones: índices de entrenamiento por fila
+def entrenamiento(i):
+    return entrena_grupo[i // 4]
+
+subir, abst = np.zeros(24, bool), np.zeros(24, bool)
+for i, f in enumerate(baja):
+    propias = [r["roi"] for r in ds.regions if r["specimen"] == entrenamiento(i)]
+    t_b = np.median([eta[r, "bse_low"] for r in propias]); t_a = np.median([eta[r, "bse_high"] for r in propias])
+    subir[i] = eta[f["roi"], "bse_low"] < t_b
+    abst[i] = subir[i] and eta[f["roi"], "bse_high"] < t_a
+final = np.where(subir, err_a, err_b)
+obs = final[~abst].mean()
+coste_b = np.array([float(f["cost"]) for f in baja]); coste_a = np.array([float(f["cost"]) for f in alta])
+coste = (coste_b + np.where(subir, coste_a, 0)).mean()
+
+rng = np.random.default_rng(0)
+azar = np.empty(20000)
+for s in range(len(azar)):
+    su, ab = np.zeros(24, bool), np.zeros(24, bool)
+    for g in grupos:
+        u = rng.choice(g, size=subir[g].sum(), replace=False); su[u] = True
+        ab[rng.choice(u, size=abst[g].sum(), replace=False)] = True
+    azar[s] = np.where(su, err_a, err_b)[~ab].mean()
+p = np.mean(azar <= obs + 1e-9)
+print(f"\n== Política: aceptar directo {24 - subir.sum()}/24 · pedir otra vista {subir.sum()}/24 · abstenerse {abst.sum()}/24")
+print(f"cobertura {np.mean(~abst):.2f} · error aceptadas {obs:.2f} pp (B aceptando todo {err_b.mean():.2f}) · azar {azar.mean():.2f} (p={p:.3f})")
+print(f"paradas erróneas (>5 pp) entre aceptadas {np.mean(final[~abst] > 5):.2f} · coste medio {coste:,.0f} ({coste / coste_b.mean():.1f}x la barata)")
+for s in sorted(especimenes):
+    g = np.array([f["specimen"] == s for f in baja])
+    print(f"  {s:12s} vistas extra {subir[g].sum()}/8 · abstenciones {abst[g].sum()}/8 · error aceptadas "
+          + (f"{final[g & ~abst].mean():.2f}" if (g & ~abst).any() else "sin aceptadas"))
+with (RES / "decision_interno.csv").open("w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["roi", "entrena", "eta_baja", "decision", "error_pp"])
+    for i, f in enumerate(baja):
+        w.writerow([f["roi"], entrenamiento(i), round(eta[f["roi"], "bse_low"], 4),
+                    "abstenerse" if abst[i] else "aceptar tras otra vista" if subir[i] else "aceptar", round(final[i], 3)])
+ax.scatter([100 * np.mean(~abst)], [obs], s=130, marker="*", color="#eda100", zorder=4, label="programa: 3 decisiones")
+ax.set_xlabel("respuestas aceptadas (%)"); ax.set_ylabel("error de las aceptadas (pp)")
+ax.set_title("Error frente a cobertura (pruebas internas)", fontsize=11)
+ax.grid(color="0.92", lw=0.6); ax.set_axisbelow(True); ax.legend(frameon=False, fontsize=8.5)
+for l in ("top", "right"): ax.spines[l].set_visible(False)
+fig.tight_layout(); fig.savefig(RES / "error_vs_cobertura.png", dpi=140)
+ax.set_title("Error against coverage (internal tests)", fontsize=11)
+ax.set_xlabel("accepted answers (%)"); ax.set_ylabel("error of accepted answers (pp)")
+ax.legend(ax.get_legend_handles_labels()[0], ["two tones", "forest ambiguity", "random (expected)", "program: 3 decisions"], frameon=False, fontsize=8.5)
+(AQUI.parent / "entrega").mkdir(exist_ok=True); fig.savefig(AQUI.parent / "entrega/error_vs_coverage.png", dpi=140)

@@ -77,3 +77,5 @@
 2026-12-16T22:15:29	borradores/arbol_gpt_a/nodo_02.py	interno	MAE=15.53
 2026-12-16T22:19:35	borradores/arbol_sonnet_c/nodo_01.py	interno	MAE=13.97
 2026-12-16T22:23:15	borradores/arbol_sonnet_c/nodo_02.py	interno	MAE=13.74
+2026-12-16T19:36:10	trabajo-3.19/candidatos/micronet_m1.py	interno	MAE=19.66
+2026-12-16T19:47:35	trabajo-3.19/candidatos/claude_code_decide.py	interno	MAE=12.99

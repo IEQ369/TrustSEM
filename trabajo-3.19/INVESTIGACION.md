@@ -28,5 +28,8 @@ pp = puntos porcentuales de error en la cantidad de carburo. "En el programa" = 
 
 Cómo repetirlo: `patrones.py`, `fisica.py`, `fisica_graficas.py`. Figuras en `resultados/patrones/`.
 
-## Imágenes
-Las figuras con recortes de microscopía son derivadas del dataset HCCI SEM (Bachmann, Stiefel, Müller, Mücklich; Zenodo 21931379), CC BY 4.0.
+## Prueba con MicroNet (16 dic)
+Red preentrenada en microscopía + el mismo bosque: **19,66 frente a 13,96**. Dentro de una muestra funciona (IoU 0,64),
+pero pasa peor de una muestra a otra. No entra al programa.
+OJO (Fable y MiMo): se cambiaron dos cosas a la vez, los rasgos y la normalización por foto. La conclusión vale solo
+para esa configuración; no demuestra que MicroNet o las redes no sirvan.

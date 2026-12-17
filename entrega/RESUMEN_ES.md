@@ -62,8 +62,15 @@ El dataset completo son **los mismos 12 campos** fotografiados muchas veces. Err
 68 %; en AsCast solo 50 %). Hay dos fallos distintos: surcos negros del ataque (AsCast) y fondo rugoso (templadas).
 **Idea por probar:** la "otra vista" que valdría la pena pedir es BSE a más voltaje; el reto no la ofrece.
 
+## Las tres decisiones, programadas y probadas
+El programa puede aceptar, pedir la imagen cara o abstenerse, usando si la foto se separa bien en dos tonos. En las
+pruebas internas responde el 54 % y se equivoca 14,3; aceptando todo, 14,0; decidiendo al azar, 13,8. **No funciona
+mejor que el azar** (p = 0,67). Queda como experimental; la medida principal sigue aceptando todo.
+
+![Error frente a cobertura](../trabajo-3.19/resultados/error_vs_cobertura.png)
+
 ## Cuánto probamos
-79 ejecuciones registradas (76 internas, 3 de la prueba apartada). Con 12 regiones y tantos intentos, un resultado
+81 ejecuciones registradas (78 internas, 3 de la prueba apartada). Con 12 regiones y tantos intentos, un resultado
 bueno aislado puede ser suerte.
 
 ## Palabras que te pueden preguntar
