@@ -1,4 +1,5 @@
-"""Figura predicho vs real (EN y ES). Solo lee CSV ya guardados: no entrena ni evalúa nada."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Predicted vs true figure (EN and ES). Only reads already saved CSVs: trains nothing and evaluates nothing."""
 import csv
 from pathlib import Path
 
@@ -11,7 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 RES = RAIZ / "benchmark" / "resultados"
 ESPEC = {"AsCast": ("#2a78d6", "o"), "Q980_0h_WC": ("#1baf7a", "s"), "Q980_9h_AC": ("#eda100", "^")}
 PANELES = [RES / "externo_B_baja" / "filas.csv", RES / "figura" / "interno_base.csv", RES / "figura" / "interno_union.csv"]
-# (MAE de la constante "media de entrenamiento" en cada protocolo)
+# (MAE of the "training mean" constant in each protocol)
 CONSTANTE = [14.26, 15.36, 15.36]
 TEXTOS = {
     "en": {"salida": "pred_vs_true.png",
@@ -58,10 +59,10 @@ for t in TEXTOS.values():
     fig.savefig(RAIZ / "submission" / t["salida"], dpi=160)
     plt.close(fig)
 
-# números que cita el resumen
+# numbers quoted in the summary
 for nombre, d in zip("ABC", datos):
     grupos, g = [], []
-    for fila in d:                     # grupos consecutivos de 4 regiones de una muestra
+    for fila in d:                     # consecutive groups of 4 regions of one specimen
         g.append(fila)
         if len(g) == 4:
             grupos.append(g); g = []

@@ -1,7 +1,8 @@
-"""DESCRIPTIVO: el método B congelado frente a TODAS las imágenes BSE del dataset completo de la muestra retenida
-(otros voltajes, microscopios, aumentos). Entrena con las 2 muestras de entrenamiento (recortes de 10 kV) y mide en la tercera.
-No ajusta nada. Las imágenes son los MISMOS 12 campos en otras condiciones: no es una prueba independiente.
-Uso: python benchmark/robustez.py  ->  resultados/robustez/filas.csv"""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""DESCRIPTIVE: the frozen method B against ALL the BSE images of the held-out specimen in the full dataset
+(other voltages, microscopes, magnifications). Trains on the 2 training specimens (10 kV crops) and measures on the third.
+Tunes nothing. The images are the SAME 12 fields under other conditions: it is not an independent test.
+Usage: python benchmark/robustez.py  ->  resultados/robustez/filas.csv"""
 import csv
 import os
 import sys
@@ -29,7 +30,7 @@ with (salida / "filas.csv").open("w", newline="") as fh:
         for n, f in enumerate(filas, 1):
             try:
                 img, mascara = extra.cargar(f["id"], lado=1024)
-            except FileNotFoundError:   # 3 imágenes listadas en los metadatos no están en el dataset
+            except FileNotFoundError:   # 3 images listed in the metadata are not in the dataset
                 print("falta la imagen", f["id"], flush=True); continue
             x = b._rasgos(b.normalize(img)).reshape(-1, 14)
             idx = np.random.default_rng(b.SEMILLA + 1).choice(len(x), size=min(b.SUBMUESTRA_PREDICCION, len(x)), replace=False)

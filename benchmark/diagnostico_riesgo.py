@@ -1,4 +1,5 @@
-"""Pruebas P1-P4 de PREREGISTRO-RIESGO.md, solo con las filas del banco interno ya generadas (no entrena nada)."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Tests P1-P4 of PREREGISTRO-RIESGO.md, using only the internal bench rows already generated (trains nothing)."""
 import csv
 import sys
 from pathlib import Path
@@ -12,13 +13,13 @@ RES = Path(__file__).parent / "resultados"
 def leer(carpeta):
     filas = list(csv.DictReader(open(RES / carpeta / "filas.csv")))
     grupos = [filas[i:i + 4] for i in range(0, len(filas), 4)]
-    # El banco recorre, para cada muestra excluida, las dos restantes: se valida en una y se entrena con la otra.
+    # For each excluded specimen, the bench goes through the two remaining ones: it validates on one and trains on the other.
     todas = {f["specimen"] for f in filas}
     salida = []
     for i in range(0, len(grupos), 2):
         a, b = grupos[i][0]["specimen"], grupos[i + 1][0]["specimen"]
         assert a != b and {a, b} < todas
-        salida += [(b, a, grupos[i]), (a, b, grupos[i + 1])]  # (entrena, prueba, filas)
+        salida += [(b, a, grupos[i]), (a, b, grupos[i + 1])]  # (trains on, tests on, rows)
     return salida
 
 
@@ -26,7 +27,7 @@ def col(filas, k):
     return np.array([float(f[k]) for f in filas])
 
 
-# Opcional: python diagnostico_riesgo.py <carpeta_baja> <carpeta_alta> (para repetir con otras semillas)
+# Optional: python diagnostico_riesgo.py <carpeta_baja> <carpeta_alta> (to repeat with other seeds)
 cb, ca = sys.argv[1:3] if len(sys.argv) > 2 else ("claude_code_r2_R2-1", "claude_code_r2_alta")
 baja, alta = leer(cb), leer(ca)
 
@@ -52,7 +53,7 @@ for nombre, grupos in [("B bse_low", baja), ("B bse_high", alta)]:
         print(f"P2 cobertura {cob:.0%}: aceptadas {np.mean(obs):.2f} vs azar {azar.mean():.2f} (p={np.mean(azar <= np.mean(obs)):.3f})"
               f" por entrenamiento: {', '.join(f'{x:.1f}' for x in obs)}")
 
-    # P5: al azar SOLO dentro de cada muestra de prueba (mantiene cuántas regiones se aceptan de cada muestra, en promedio).
+    # P5: at random ONLY within each test specimen (keeps how many regions are accepted from each specimen, on average).
     obs, nulo = [], np.zeros(20000)
     for tr in entrenamientos:
         dos = [g for t, _, g in grupos if t == tr]

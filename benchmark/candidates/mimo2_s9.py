@@ -1,14 +1,15 @@
-"""Candidato MiMo2 (dispersión entre árboles): base B + riesgo = dispersión de la FRACCIÓN entre árboles.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""MiMo2 candidate (dispersion across trees): base B + risk = dispersion of the FRACTION across trees.
 
-Señal S9 de PREREGISTRO.md (declarada antes de calcular):
-  para cada árbol t del bosque, f_t = media de la probabilidad de clase carburo sobre 100k píxeles de la imagen;
-  risk = desviación típica de {f_t}. Incertidumbre de la MEDIDA agregada, no de cada píxel de frontera
-  (distinta de la ambigüedad por píxel 4p(1-p), refutada).
+Signal S9 of PREREGISTRO.md (declared before computing it):
+  for each tree t of the random forest, f_t = mean carbide-class probability over 100k pixels of the image;
+  risk = standard deviation of {f_t}. Uncertainty of the aggregate MEASUREMENT, not of each boundary pixel
+  (different from the per-pixel ambiguity 4p(1-p), which was refuted).
 
-Medida: fracción = media de p>0,5 sobre los píxeles de bse_low (mismo bosque que claude_code_r2, sin datos extra).
-Política: pide bse_low; acepta si risk <= 0.01 (los árboles no discrepan en más de 1 pp sobre la fracción;
-umbral fijo a priori, no se ajusta contra errores). Si no, abstención (o pedir otra vista si hay presupuesto).
-Sin fuga: fit() solo usa `entrenamiento`; decidir() solo usa replay.request("bse_low").
+Measurement: fraction = mean of p>0.5 over the bse_low pixels (same random forest as claude_code_r2, no extra data).
+Policy: request bse_low; accept if risk <= 0.01 (the trees do not disagree by more than 1 pp on the fraction;
+threshold fixed a priori, not tuned against errors). Otherwise, abstain (or request another view if there is budget).
+No leakage: fit() only uses `entrenamiento`; decidir() only uses replay.request("bse_low").
 """
 import numpy as np
 from scipy.ndimage import gaussian_filter, maximum_filter, minimum_filter

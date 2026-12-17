@@ -1,5 +1,6 @@
-"""DESCRIPTIVO: N1 (Fable, constantes congeladas) frente a TODAS las imágenes BSE de la muestra retenida. No ajusta nada.
-Mismos 12 campos en otras condiciones: no es prueba independiente. Uso: python benchmark/robustez_n1.py -> resultados/robustez_n1/filas.csv"""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""DESCRIPTIVE: N1 (Fable, frozen constants) against ALL the BSE images of the held-out specimen. Tunes nothing.
+Same 12 fields under other conditions: it is not an independent test. Usage: python benchmark/robustez_n1.py -> resultados/robustez_n1/filas.csv"""
 import csv, os, sys
 from pathlib import Path
 import numpy as np

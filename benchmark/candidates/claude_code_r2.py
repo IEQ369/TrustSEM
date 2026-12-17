@@ -1,3 +1,4 @@
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """Candidate R2 (Claude Code): type-B estimator + extra data from the full dataset + optional shrinkage.
 
 Base: the multiscale pixel classifier of MiMo's candidate B (within-image rank features,

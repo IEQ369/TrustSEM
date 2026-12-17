@@ -36,7 +36,7 @@ ax[1].bar(x + w2, en, w2, color=RUST, edgecolor=INK, linewidth=0.5, label="N1")
 for i in range(3):
     ax[1].text(x[i] - w2, ec[i] + 0.3, f"{ec[i]:.1f}", ha="center", fontsize=6.3, color=INK)
     ax[1].text(x[i], eb[i] + 0.3, f"{eb[i]:.1f}", ha="center", fontsize=6.3, color=INK)
-    ax[1].text(x[i] + w2, (8.35 if 6.9 < en[i] < 8.2 else en[i] + 0.3), f"{en[i]:.1f}", ha="center", fontsize=6.3, color=RUST)  # no tachar la etiqueta con la línea de 8 pp
+    ax[1].text(x[i] + w2, (8.35 if 6.9 < en[i] < 8.2 else en[i] + 0.3), f"{en[i]:.1f}", ha="center", fontsize=6.3, color=RUST)  # keep the label clear of the 8 pp line
 ax[1].axhline(8, color=GREY, lw=0.6, ls=(0, (3, 2))); ax[1].text(2.55, 8.3, "8 pp", fontsize=5.6, color=GREY, ha="right")
 ax[1].set_xticks(x); ax[1].set_xticklabels(lab); ax[1].set_ylim(0, 24)
 ax[1].set_title("b  114 tiles outside the central crop (11 fields)", loc="left", fontsize=7.2, fontweight="bold"); ax[1].legend(frameon=False, fontsize=5.8, loc="upper right", ncol=3, columnspacing=1.0, handlelength=1.4)

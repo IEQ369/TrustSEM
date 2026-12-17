@@ -1,11 +1,12 @@
-"""Candidato E (Claude Code): contracción hacia la media de entrenamiento + puerta de aceptación.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Candidate E (Claude Code): shrinkage towards the training mean + acceptance gate.
 
-Idea (hipótesis, no resultado): la media de entrenamiento le gana a los umbrales sueltos, así que se
-mezcla la estimación por imagen con esa media, con un peso w elegido por cross-fit ENTRE especímenes de
-entrenamiento. El riesgo es la inestabilidad de la estimación: max(|f_Otsu - f_umbral_ajustado|,
-sensibilidad a ±0,04 del umbral). Política secuencial: pide bse_low; si riesgo <= tau acepta; si no,
-pide bse_high y vuelve a decidir; si aun así riesgo > tau, abstiene (accept=False) pero informa fracción.
-Todo (w, tau) se fija solo con especímenes de entrenamiento. Sin usar SE (peor estimadora con umbral global).
+Idea (a hypothesis, not a result): the training mean beats standalone thresholds, so the per-image
+estimate is blended with that mean, using a weight w chosen by cross-fitting ACROSS training
+specimens. The risk is the instability of the estimate: max(|f_Otsu - f_fitted_threshold|,
+sensitivity to ±0.04 of the threshold). Sequential policy: request bse_low; if risk <= tau, accept; otherwise
+request bse_high and decide again; if risk > tau even then, abstain (accept=False) but still report the fraction.
+Everything (w, tau) is set using training specimens only. SE is not used (a worse estimator with a global threshold).
 """
 import numpy as np
 from reliable_sem.core import ThresholdModel
@@ -25,7 +26,7 @@ class Metodo:
         self.media = float(np.mean([ent.label(r["roi"]).mean() for r in regs]))
         self.mo = ThresholdModel("otsu").fit(regs, ent.image, ent.label)
         self.mf = ThresholdModel("fitted").fit(regs, ent.image, ent.label)
-        filas = {v: [] for v in VISTAS}  # (f_img, riesgo, verdad, media_del_resto)
+        filas = {v: [] for v in VISTAS}  # (f_img, risk, ground truth, mean of the rest)
         if len(ent.especimenes()) >= 2:
             for _s, tr, va in ent.pliegues_internos():
                 mo = ThresholdModel("otsu").fit(tr, ent.image, ent.label)
@@ -43,7 +44,7 @@ class Metodo:
                 err = [np.mean([abs(w * f + (1 - w) * m - t) for f, _k, t, m in rows]) for w in pesos]
                 self.w[v] = float(pesos[int(np.argmin(err))])
             else:
-                self.w[v] = 0.5  # sin cross-fit posible (un solo espécimen de entrenamiento)
+                self.w[v] = 0.5  # no cross-fit possible (a single training specimen)
         riesgos = [k for _f, k, _t, _m in filas["bse_low"]]
         self.tau = float(np.median(riesgos)) if riesgos else 0.05
 

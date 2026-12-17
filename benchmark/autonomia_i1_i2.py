@@ -1,4 +1,5 @@
-"""I1 (desacuerdo B vs N1) e I2 (intervalo por borde). Ver PREREGISTRO-AUTONOMIA.md. Solo salidas ya existentes (I1) y N1 sobre las 277 BSE (I2)."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""I1 (B vs N1 disagreement) and I2 (boundary-based interval). See PREREGISTRO-AUTONOMIA.md. Already existing outputs only (I1) and N1 on the 277 BSE images (I2)."""
 import csv, os, sys
 from pathlib import Path
 import numpy as np
@@ -8,7 +9,7 @@ rng = np.random.default_rng(20261217)
 L = lambda p: list(csv.DictReader(open(p)))
 
 def prueba(grupos, riesgo, error, n_perm=5000):
-    """Acepta el 50 % de menor riesgo dentro de cada muestra. Devuelve (MAE todas, MAE aceptadas, media permutada, p)."""
+    """Accepts the 50 % with the lowest risk within each specimen. Returns (MAE all, MAE accepted, permuted mean, p)."""
     def mae_acept(rg):
         v = []
         for g in np.unique(grupos):
@@ -25,7 +26,7 @@ def prueba(grupos, riesgo, error, n_perm=5000):
     return float(error.mean()), obs, float(nulls.mean()), float((nulls <= obs).mean())
 
 def i1():
-    # (a) interno 24 filas
+    # (a) internal, 24 rows
     b = L(R / "claude_code_r2_R2-1/filas.csv"); n = L(R / "raiz_n1_interno/filas.csv"); assert len(b) == len(n) == 24
     for x, y in zip(b, n): assert x["roi"] == y["roi"] and abs(float(x["verdad"]) - float(y["verdad"])) < 1e-6
     g = np.array([x["specimen"] for x in n]); rk = np.array([abs(float(x["fraction"]) - float(y["fraction"])) for x, y in zip(b, n)])
@@ -44,7 +45,7 @@ def i2():
     sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
     os.environ["EXTRA"] = "0"
     import raiz_n1_fable as n1, datos_extra, harness
-    yy, xx = np.ogrid[-3:4, -3:4]; st = (yy * yy + xx * xx) <= 9   # disco r=3
+    yy, xx = np.ogrid[-3:4, -3:4]; st = (yy * yy + xx * xx) <= 9   # disk r=3
     ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
     salida = R / "i2_intervalo"; salida.mkdir(parents=True, exist_ok=True)
     filas = []

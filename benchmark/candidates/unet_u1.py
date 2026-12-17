@@ -1,4 +1,5 @@
-"""U1: U-Net pequeño con aumentos de apariencia. Ver ../PREREGISTRO-UNET.md. Se ejecuta con el entorno con PyTorch (GPU)."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""U1: small U-Net with appearance augmentations. See ../PREREGISTRO-UNET.md. Runs in the PyTorch (GPU) environment."""
 import os
 
 import numpy as np
@@ -39,7 +40,7 @@ class UNet(nn.Module):
 
 
 def aumentar(x, g):
-    """x: (B,1,H,W) en [0,1]. Cambia apariencia como lo haría pasar de una muestra a otra."""
+    """x: (B,1,H,W) in [0,1]. Changes the appearance the way moving from one specimen to another would."""
     b = x.shape[0]
     gamma = torch.empty(b, 1, 1, 1, device=x.device).uniform_(0.7, 1.4, generator=g)
     cont = torch.empty(b, 1, 1, 1, device=x.device).uniform_(0.8, 1.25, generator=g)

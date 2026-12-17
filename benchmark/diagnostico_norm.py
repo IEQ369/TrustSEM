@@ -1,4 +1,5 @@
-"""¿Las predicciones se mueven con la imagen? Uso: python diagnostico_norm.py <carpeta> [<carpeta> ...] (filas internas)."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Do the predictions move with the image? Usage: python diagnostico_norm.py <carpeta> [<carpeta> ...] (internal rows)."""
 import csv
 import statistics as st
 import sys

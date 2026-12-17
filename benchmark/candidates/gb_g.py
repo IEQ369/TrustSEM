@@ -1,4 +1,5 @@
-"""A13: HistGradientBoosting (MODE=G1) o media bosque+boosting (MODE=G2) sobre los 14 rasgos por rango de B. Ver ../PREREGISTRO-CAMINOS.md."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""A13: HistGradientBoosting (MODE=G1) or the random forest + boosting average (MODE=G2) on B's 14 rank features. See ../PREREGISTRO-CAMINOS.md."""
 import os
 import sys
 from pathlib import Path
@@ -15,7 +16,7 @@ MODO = os.environ.get("MODO", "G1")
 
 class Metodo(b.Metodo):
     def fit(self, ent):
-        super().fit(ent)                                   # bosque B (mismo muestreo y semilla)
+        super().fit(ent)                                   # B's random forest (same sampling and seed)
         rng = np.random.default_rng(b.SEMILLA)
         xs, ys = [], []
         for r in ent.regions:

@@ -1,4 +1,5 @@
-"""Genera archive/notebook_16dec/TrustSEM.ipynb (sin salidas). Ejecutarlo con ejecutar_notebook.py para incrustar las salidas."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Generates archive/notebook_16dec/TrustSEM.ipynb (without outputs). Run it with ejecutar_notebook.py to embed the outputs."""
 import json
 from pathlib import Path
 

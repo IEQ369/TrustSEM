@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Diagnóstico entre candidatos a partir de sus `filas.csv` (resultados INTERNOS ya calculados).
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Cross-candidate diagnostics from their `filas.csv` files (INTERNAL results already computed).
 
-Uso: .venvs/sem319/bin/python benchmark/analizar_filas.py
-Imprime: (1) error por región y candidato, (2) sesgo con signo (sobre/subestima), (3) relación entre el
-riesgo y el error, (4) si pedir la vista alta ayudó. Solo lectura; no entrena nada.
-AVISO metodológico: estas cifras cubren las 12 regiones; úsalas para formular hipótesis y probarlas con
-experimentos nuevos, NO para ajustar umbrales sobre ellas.
+Usage: .venvs/sem319/bin/python benchmark/analizar_filas.py
+Prints: (1) error per region and candidate, (2) signed bias (over/underestimation), (3) relationship between
+risk and error, (4) whether requesting the high view helped. Read-only; it trains nothing.
+Methodological WARNING: these figures cover the 12 regions; use them to form hypotheses and test those with
+new experiments, NOT to tune thresholds on them.
 """
 import csv
 import sys
@@ -38,7 +39,7 @@ def spearman(a, b):
 def main():
     datos = cargar()
     print("candidatos:", ", ".join(datos))
-    # 1) error por región (media sobre los pliegues internos donde aparece)
+    # 1) error per region (mean over the internal folds where it appears)
     regiones = sorted({r["roi"] for d in datos.values() for r in d})
     print("\n== 1) ERROR por región (pp, media entre pliegues internos) ==")
     print(f"{'región':26s} " + " ".join(f"{n[:9]:>9s}" for n in datos) + "   verdad")
@@ -52,20 +53,20 @@ def main():
                 if r["roi"] == roi:
                     verdad[roi] = float(r["verdad"])
         print(f"{roi:26s} " + " ".join(f"{x:9.1f}" for x in fila) + f"   {100 * verdad.get(roi, float('nan')):5.1f}%")
-    # 2) sesgo con signo
+    # 2) signed bias
     print("\n== 2) SESGO con signo (predicción − verdad, pp): >0 sobreestima, <0 subestima ==")
     for n, d in datos.items():
         s = defaultdict(list)
         for r in d:
             s[r["specimen"]].append((float(r["fraction"]) - float(r["verdad"])) * 100)
         print(f"{n[:22]:22s} " + " | ".join(f"{k[:10]}: {np.mean(v):+6.1f}" for k, v in sorted(s.items())))
-    # 3) ¿el riesgo ordena el error?
+    # 3) does the risk rank the error?
     print("\n== 3) ¿El riesgo predice el error? (Spearman riesgo vs error; ~0 o negativo = no sirve) ==")
     for n, d in datos.items():
         rk = np.array([float(r["risk"]) for r in d]); er = np.array([float(r["error_pp"]) for r in d])
         ok = np.isfinite(rk)
         print(f"{n[:22]:22s} rho={spearman(rk[ok], er[ok]):+.2f}  (n={int(ok.sum())})")
-    # 4) vista alta
+    # 4) high view
     print("\n== 4) ¿Pedir bse_high ayudó? ATENCIÓN: los 'sin alta' (n=2) son la región extrema; esta comparación mide regiones, NO vistas (corregido tras la consulta 01) ==")
     for n, d in datos.items():
         con = [float(r["error_pp"]) for r in d if "bse_high" in r["vistas"]]

@@ -28,7 +28,7 @@ def code(source):
     CELLS.append(("code", source.strip("\n") + "\n"))
 
 
-# ---------------------------------------------------------------- título ----
+# ---------------------------------------------------------------- title ----
 md(r"""
 # TrustSEM: Is Another Image Worth Taking?
 
@@ -180,7 +180,7 @@ print("repository:", REPO_ROOT.name, "| results folder:", RESULTS_DIR)
 print("python", sys.version.split()[0], "| numpy", np.__version__, "| matplotlib", matplotlib.__version__)
 """)
 
-# ---------------------------------------------------------------- datos ------
+# ---------------------------------------------------------------- data ------
 md(r"""
 ## 1. Objective
 
@@ -244,7 +244,7 @@ else:
           "Everything else in this notebook only needs RESULTS_DIR.")
 """)
 
-# ---------------------------------------------------------------- método ----
+# ---------------------------------------------------------------- method ----
 md(r"""
 ## 3. Method (three lines)
 
@@ -260,7 +260,7 @@ The method is frozen: this notebook does **not** retrain anything. It reads the 
 `RESULTS_DIR` and rebuilds every table and figure from them.
 """)
 
-# ------------------------------------------------------------- resultados ---
+# ------------------------------------------------------------- results ---
 md(r"""
 ## 4. Results
 
@@ -347,7 +347,7 @@ print(f"  confident error: {confident['roi']}: predicted {100 * confident['fract
 print(f"wrong stops among accepted answers (error > 5 pp): {len(low) - within(low)} of {len(low)}")
 """)
 
-# --------------------------------------------------------------- figuras ----
+# --------------------------------------------------------------- figures ----
 md(r"""
 ### Figures
 
@@ -633,7 +633,7 @@ thresholds actually applied are not stored in the CSVs, so panel B can show the 
 but not the second one. A full trace would need a per-region log of the decision rule (inputs, thresholds, final action).
 """)
 
-# ------------------------------------------------------- N1 (exploratorio) --
+# ------------------------------------------------------- N1 (exploratory) --
 md(r"""
 ## 5. Exploratory: a second view, and a two-mode threshold rule (N1)
 
@@ -778,7 +778,7 @@ in the three specimens and in the 11 fields.
   change the delivered method.
 """)
 
-# ------------------------------------------------------- limitaciones -------
+# ------------------------------------------------------- limitations -------
 md(r"""
 ## 6. Limitations
 

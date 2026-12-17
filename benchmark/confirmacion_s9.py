@@ -1,4 +1,5 @@
-"""PREREGISTRO-DISPERSION.md: confirma (o no) la dispersión entre árboles en las 24 imágenes nuevas de 5 y 20 kV."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""PREREGISTRO-DISPERSION.md: confirms (or not) the between-tree dispersion on the 24 new 5 and 20 kV images."""
 import csv
 import os
 import sys
@@ -7,7 +8,7 @@ from pathlib import Path
 os.environ["EXTRA"] = "0"
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
-import confirmacion as c  # noqa: E402  (reutiliza la carga de imágenes y la prueba de permutación)
+import confirmacion as c  # noqa: E402  (reuses the image loading and the permutation test)
 import datos_extra  # noqa: E402
 import mimo2_s9_sem as s9  # noqa: E402
 from harness import Dataset, VistaEntrenamiento  # noqa: E402

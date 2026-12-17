@@ -1,4 +1,5 @@
-"""N1: U-Net con encoder MicroNet-ResNet18 descongelado a tasa baja. Ver ../../PREREGISTRO.md."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""N1: U-Net with a MicroNet-ResNet18 encoder unfrozen at a low learning rate. See ../../PREREGISTRO.md."""
 import os
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from reliable_sem.core import normalize
 
 SEMILLA = int(os.environ.get("SEED", "12345"))
 VISTA = os.environ.get("VISTA", "bse_low")
-PESOS = Path(__file__).resolve().parents[2] / ".venvs/micronet/pesos/resnet18_micronet_weights.pth"  # ruta ajustada a este repositorio (copia sin otros cambios)
+PESOS = Path(__file__).resolve().parents[2] / ".venvs/micronet/pesos/resnet18_micronet_weights.pth"  # path adjusted to this repository (copy with no other changes)
 PREENTRENADO = os.environ.get("PRETRAINED", "1") == "1"
 LR_ENC = float(os.environ.get("LR_ENC", "1e-4"))
 PASOS, LOTE, LADO = int(os.environ.get("PASOS", "1500")), 12, 192
@@ -69,7 +70,7 @@ def aumentar(x, g):
     return x.clamp(0, 1)
 
 
-_ENTRENADAS = {}   # mismo proceso, mismas regiones de entrenamiento y misma configuracion -> misma red (no se reentrena)
+_ENTRENADAS = {}   # same process, same training regions and same configuration -> same network (not retrained)
 
 
 class Metodo:
@@ -120,7 +121,7 @@ class Metodo:
         x = F.pad(x, (0, (-ancho) % 32, 0, (-alto) % 32), mode="reflect")
         p = torch.sigmoid(self.red(x))[..., :alto, :ancho]
         riesgo = float((4 * p * (1 - p)).mean())
-        if os.environ.get("RISK_TTA", "0") == "1":   # riesgo = dispersion de la fraccion bajo 8 simetrias x 3 gammas (24 pasadas)
+        if os.environ.get("RISK_TTA", "0") == "1":   # risk = dispersion of the fraction under 8 symmetries x 3 gammas (24 passes)
             fr = []
             for gam in (1.0, 0.8, 1.25):
                 for r in range(4):

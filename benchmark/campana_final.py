@@ -1,4 +1,5 @@
-"""E1 (mensurando: magenta vs magenta+verde) y E2 (N1 en teselas fuera del recorte central). Ver PREREGISTRO-AUTONOMIA.md. CPU, sin entrenar."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""E1 (measurand: magenta vs magenta+green) and E2 (N1 on tiles outside the central crop). See PREREGISTRO-AUTONOMIA.md. CPU, no training."""
 import csv, os, sys, io
 from pathlib import Path
 import numpy as np
@@ -53,7 +54,7 @@ def e2():
             T = 512
             for y in range(0, h - T + 1, T):
                 for x in range(0, w - T + 1, T):
-                    if not (y + T <= t0 or y >= t0 + sh or x + T <= l0 or x >= l0 + sw): continue   # solapa con el recorte central
+                    if not (y + T <= t0 or y >= t0 + sh or x + T <= l0 or x >= l0 + sw): continue   # overlaps the central crop
                     seg, info = n1.segmentar(img[y:y + T, x:x + T], m.oscuro); v = float(mk[y:y + T, x:x + T].mean())
                     fb = seg is None; p = m.media if fb else float(seg.mean())
                     filas.append(dict(specimen=ret, id=f["id"], kind=f["kind"], etching=f["etching"], y=y, x=x, truth=round(v, 5), pred=round(p, 5), fallback=int(fb), const=round(m.media, 5),

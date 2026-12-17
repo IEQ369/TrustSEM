@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Caja cerrada (bubblewrap) para que las IAs ejecuten Python sin red, sin tu carpeta personal y con límites.
-#   benchmark/caja.sh <nombre> borradores/<nombre>/analisis.py         análisis libre (SIN máscaras)
-#   benchmark/caja.sh <nombre> banco borradores/<nombre>/candidato.py  banco interno (nunca el externo)
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+# Closed sandbox (bubblewrap) so that AIs can run Python with no network, without your home folder and with limits.
+#   benchmark/caja.sh <nombre> borradores/<nombre>/analisis.py         free analysis (WITHOUT masks)
+#   benchmark/caja.sh <nombre> banco borradores/<nombre>/candidato.py  internal bench (never the held-out evaluation)
 set -o pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"
 uso(){ echo "uso: benchmark/caja.sh <nombre> [banco] borradores/<nombre>/<archivo>.py"; exit 2; }
@@ -25,7 +26,7 @@ a=(--unshare-all --die-with-parent --new-session --clearenv
    --setenv PATH /usr/bin --setenv HOME /tmp --setenv PYTHONDONTWRITEBYTECODE 1 --setenv MPLBACKEND Agg --setenv EXTRA 0
    --setenv OMP_NUM_THREADS 4 --setenv OPENBLAS_NUM_THREADS 4 --setenv LOKY_MAX_CPU_COUNT 4)
 [[ "$SEED" =~ ^[0-9]+$ ]] && a+=(--setenv SEED "$SEED")
-# Lo que ya vio la prueba externa no entra en la caja.
+# Anything that has already seen the held-out evaluation does not enter the sandbox.
 for x in "$T"/resultados/externo_B_* "$T"/resultados/externo_mimo_nosup "$T"/resultados/reproduccion; do [ -d "$x" ] && a+=(--tmpfs "$x"); done
 for x in "$T"/RESULTADOS-EXTERNOS.md "$T"/HALLAZGOS.md "$T"/CONTEXTO.md "$T"/resultados/externo_resumen.txt; do [ -f "$x" ] && a+=(--ro-bind /dev/null "$x"); done
 
@@ -37,7 +38,7 @@ else
   nombre="${S##*/}"
   cmd=("$R/.venvs/sem319/bin/python" benchmark/harness.py "$S" --interno --salida "borradores/$N/${nombre%.py}")
 fi
-# Límites para esta laptop (16 hilos, 15 GB, sin swap): pensados para 2 o 3 cajas a la vez.
+# Limits for this laptop (16 threads, 15 GB, no swap): sized for 2 or 3 sandboxes at a time.
 systemd-run --user --scope -q -p MemoryMax=3500M -p MemorySwapMax=0 -p CPUQuota=400% -- \
   nice -n 5 timeout 900 bwrap "${a[@]}" "${cmd[@]}" 2>&1 | tail -c 6000
 rc=${PIPESTATUS[0]}

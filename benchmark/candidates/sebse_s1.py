@@ -1,4 +1,5 @@
-"""A10: bosque con 14 rasgos de bse_low + 14 de se_low registrada por correlación del gradiente. Ver ../PREREGISTRO-CAMINOS.md."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""A10: random forest with 14 features from bse_low + 14 from se_low registered by gradient correlation. See ../PREREGISTRO-CAMINOS.md."""
 import os
 import sys
 from pathlib import Path

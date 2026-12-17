@@ -1,4 +1,5 @@
-"""Ejecuta archive/notebook_16dec/TrustSEM.ipynb celda a celda con el núcleo de Jupyter y guarda las salidas dentro del archivo."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Runs archive/notebook_16dec/TrustSEM.ipynb cell by cell with the Jupyter kernel and saves the outputs inside the file."""
 import json
 import queue
 import sys

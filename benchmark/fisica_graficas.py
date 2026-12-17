@@ -1,4 +1,5 @@
-"""Gráficas de fisica.csv y correlaciones de las medidas SIN máscara con el error (EXPLORATORIO)."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Plots of fisica.csv and correlations of the measurements WITHOUT mask with the error (EXPLORATORY)."""
 import csv
 import matplotlib
 matplotlib.use("Agg")

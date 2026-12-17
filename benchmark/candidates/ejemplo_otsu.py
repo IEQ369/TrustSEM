@@ -1,4 +1,5 @@
-"""Ejemplo funcional con el predictor Otsu del starter (línea base). No es una solución, solo prueba el banco."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Working example using the starter's Otsu predictor (baseline). It is not a solution; it only exercises the bench."""
 from reliable_sem.core import ThresholdModel
 
 

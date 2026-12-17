@@ -1,6 +1,7 @@
-"""Compone el informe de 2 páginas (A4) con HTML + Firefox sin interfaz y lo guarda como submission/TrustSEM-summary.pdf.
-Estilo sobrio: casi todo en grises, un acento rojo óxido, encabezados negros, tablas sin rejilla. Las cifras salen de los CSV
-guardados (ver SUMMARY_EN.md para el mismo texto en Markdown). Uso: python benchmark/informe_pdf.py"""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Composes the 2-page report (A4) with HTML + headless Firefox and saves it as submission/TrustSEM-summary.pdf.
+Sober style: almost everything in greys, one rust-red accent, black headings, tables without grid. The numbers come from the saved
+CSVs (see SUMMARY_EN.md for the same text in Markdown). Usage: python benchmark/informe_pdf.py"""
 import re
 import subprocess
 import tempfile

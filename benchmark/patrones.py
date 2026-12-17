@@ -1,5 +1,6 @@
-"""EXPLORATORIO: busca patrones con trozos de 256 px (12 regiones x 16 = 192 puntos).
-Usa las máscaras para mirar, no para validar nada. Los trozos de una misma imagen NO son independientes."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""EXPLORATORY: looks for patterns with 256 px tiles (12 regions x 16 = 192 points).
+Uses the masks to look, not to validate anything. Tiles from the same image are NOT independent."""
 import json
 from pathlib import Path
 
@@ -111,7 +112,7 @@ e_crudo = np.mean(np.abs(val("oscuro", trozos) - val("verdad", trozos)))
 e_des = np.mean([abs(t["oscuro"] + next(x[4] for x in rectas if x[0] == t["roi"]) - t["verdad"]) for t in trozos])
 print(f"\nerror por trozo contando oscuros: {e_crudo:.1f} pp; si se conociera el desfase de cada imagen: {e_des:.1f} pp")
 
-# Gráfica resumen (recomendada por Fable y MiMo): el patrón y el desfase por imagen
+# Summary plot (recommended by Fable and MiMo): the pattern and the offset per image
 RARAS = {"AsCast_Detail_Nital": "black etch grooves at the borders", "Q980_0h_WC_Overview_Nital": "dark mottled matrix"}
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6.2), gridspec_kw={"width_ratios": [1.15, 1]})
 for esp, color in ESPEC.items():

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Corte ideal por imagen y regla de 1 parámetro (ver PREREGISTRO-CORTE.md). Usa máscaras: exploratorio."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Ideal cut per image and 1-parameter rule (see PREREGISTRO-CORTE.md). Uses masks: exploratory."""
 import csv
 from pathlib import Path
 

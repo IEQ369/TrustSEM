@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Mide a cada candidato CONTRA el predictor constante de su mismo pliegue (consulta 01 a Fable, hipótesis H1).
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Measures each candidate AGAINST the constant predictor of its own fold (query 01 to Fable, hypothesis H1).
 
-Idea: en el banco interno cada pliegue entrena con un espécimen; el control `PLANTILLA` predice la media de
-ese espécimen (constante). Si un candidato casi no se aparta de esa constante, no aporta señal de imagen.
-Todos los `filas.csv` internos tienen las mismas 24 filas en el mismo orden, así que se alinean por posición.
-Uso: .venvs/sem319/bin/python benchmark/analizar_vs_constante.py
+Idea: in the internal bench each fold trains on one specimen; the `PLANTILLA` control predicts the mean of
+that specimen (a constant). If a candidate barely departs from that constant, it adds no image signal.
+All internal `filas.csv` files have the same 24 rows in the same order, so they are aligned by position.
+Usage: .venvs/sem319/bin/python benchmark/analizar_vs_constante.py
 """
 import csv
 import sys
@@ -13,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[1]
-EXTREMA = "AsCast_Detail_Nital"  # región extrema señalada en el diagnóstico (se informa con y sin ella)
+EXTREMA = "AsCast_Detail_Nital"  # extreme region flagged in the diagnostics (reported with and without it)
 
 
 def leer(p):
@@ -50,7 +51,7 @@ def main():
         gana = int(np.sum(err < errc)); apart = np.mean(np.abs(f - c))
         rhos = []
         for e in sorted(set(esp)):
-            for k in (0, 1):  # dos pliegues por espécimen: filas pares/impares del bloque
+            for k in (0, 1):  # two folds per specimen: even/odd rows of the block
                 idx = np.flatnonzero(esp == e)
                 idx = idx[:4] if k == 0 else idx[4:8]
                 rhos.append(spearman(f[idx], y[idx]))

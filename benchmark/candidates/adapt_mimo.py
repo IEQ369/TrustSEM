@@ -1,18 +1,19 @@
-"""Candidato ADAPT: adaptación al dominio en tiempo de prueba (raíz nueva, reto 3.19).
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""ADAPT candidate: test-time domain adaptation (new root, challenge 3.19).
 
-Base: clasificador por píxeles de B (claude_code_r2.py: rasgos por rango + bosque).
-Modos (variable de entorno MODE), cada uno = un nodo del PREREGISTRO.md:
-  base  ... B sin cambios (control interno)
-  fda   ... N1: estilo de Fourier (FDA) de las imágenes de entrenamiento hacia la de prueba
-  ens   ... N2: 3 normalizaciones con voto
-  hist  ... N3: igualación de histogramas entrenamiento -> prueba
-  st    ... N4: autoentrenamiento con pseudoetiquetas de la imagen de prueba
-  coral ... N5: CORAL (alineación de covarianzas de rasgos)
-  fda_st / hist_st ... N6: composición estilo + autoentrenamiento
-  memo  ... N7: mejor nodo + media con aumentos y risk = desacuerdo (base en MEMO_BASE)
+Base: per-pixel classifier of B (claude_code_r2.py: rank features + random forest).
+Modes (environment variable MODE), each one = a node of PREREGISTRO.md:
+  base  ... B unchanged (internal control)
+  fda   ... N1: Fourier style (FDA) of the training images towards the test image
+  ens   ... N2: 3 normalizations with voting
+  hist  ... N3: histogram matching training -> test
+  st    ... N4: self-training with pseudo-labels from the test image
+  coral ... N5: CORAL (alignment of feature covariances)
+  fda_st / hist_st ... N6: composition of style + self-training
+  memo  ... N7: best node + mean over augmentations and risk = disagreement (base in MEMO_BASE)
 
-Sin fuga: fit() solo usa `entrenamiento`; decidir() solo usa replay.request("bse_low")
-y la propia imagen de prueba (permitido por el encargo). Nada depende del nombre de muestra.
+No leakage: fit() only uses `entrenamiento`; decidir() only uses replay.request("bse_low")
+and the test image itself (allowed by the assignment). Nothing depends on the specimen name.
 """
 import os
 
@@ -84,7 +85,7 @@ def _rasgos_norm(img, cual):
 
 
 def _fase_phi(a):
-    """Coordenada de fase: (I - mu_oscura)/(mu_brillante - mu_oscura) con GMM de 2 componentes."""
+    """Phase coordinate: (I - mu_dark)/(mu_bright - mu_dark) with a 2-component GMM."""
     from sklearn.mixture import GaussianMixture
     v = a.reshape(-1, 1)
     if v.shape[0] > 50000:
@@ -105,7 +106,7 @@ def _fase_phi(a):
 
 
 def _fase_phi3(a):
-    """3 fases (surco/carburo/matriz): anclas = componentes principales más oscuro y brillante."""
+    """3 phases (groove/carbide/matrix): anchors = darkest and brightest main components."""
     from sklearn.mixture import GaussianMixture
     v = a.reshape(-1, 1)
     if v.shape[0] > 50000:
@@ -132,7 +133,7 @@ def _fase_phi3(a):
 
 
 def _rasgos_fase(img):
-    """14 rasgos por rango + la coordenada de fase cruda (misma escala física en toda imagen)."""
+    """14 rank features + the raw phase coordinate (same physical scale in every image)."""
     a = _norm_pct(img)
     base = _rasgos(a)
     phi = _fase_phi(a)[..., None]
@@ -140,7 +141,7 @@ def _rasgos_fase(img):
 
 
 def _rasgos_fase3(img):
-    """φ (GMM-3) sustituye al canal 1 (rango de intensidad, acoplado al prior)."""
+    """φ (GMM-3) replaces channel 1 (intensity rank, coupled to the prior)."""
     a = _norm_pct(img)
     base = _rasgos(a)
     phi = _fase_phi3(a)[..., None]
@@ -148,7 +149,7 @@ def _rasgos_fase3(img):
 
 
 def _frac_mixp(p):
-    """Fracción = peso del modo alto de la mezcla posterior (desmezcla de fases)."""
+    """Fraction = weight of the high mode of the posterior mixture (phase unmixing)."""
     if np.std(p) < 0.02:
         return float(np.mean(p > 0.5))
     pc = np.clip(p, 1e-3, 1 - 1e-3)
@@ -163,7 +164,7 @@ def _frac_mixp(p):
 
 
 def _sep_mixpg(p):
-    """Separacion de los modos de la mezcla posterior (identificabilidad de fases)."""
+    """Separation of the modes of the posterior mixture (phase identifiability)."""
     if np.std(p) < 0.02:
         return 0.0
     pc = np.clip(p, 1e-3, 1 - 1e-3)
@@ -181,7 +182,7 @@ def _sep_mixpg(p):
 
 
 def _frac_mixpg(p):
-    """Desmezcla SOLO si los modos son identificables (bandas de confianza 0,2/0,8)."""
+    """Unmix ONLY if the modes are identifiable (confidence bands 0.2/0.8)."""
     if np.std(p) < 0.02:
         return float(np.mean(p > 0.5))
     pc = np.clip(p, 1e-3, 1 - 1e-3)
@@ -201,7 +202,7 @@ def _frac_mixpg(p):
 
 
 def _fda_swap(src, tgt, beta):
-    """Amplitud de baja frecuencia de tgt sobre la fase de src (FDA, Yang & Soatto 2020)."""
+    """Low-frequency amplitude of tgt on the phase of src (FDA, Yang & Soatto 2020)."""
     Fs = np.fft.fft2(src)
     Ft = np.fft.fft2(tgt)
     As, ph = np.abs(Fs), np.angle(Fs)
@@ -218,7 +219,7 @@ def _fda_swap(src, tgt, beta):
 
 
 def _hist_match(src, tgt):
-    """Warp monótona: CDF de src -> CDF de tgt (igualación de histogramas)."""
+    """Monotonic warp: CDF of src -> CDF of tgt (histogram matching)."""
     s_vals, bin_idx, s_cnt = np.unique(src.ravel(), return_inverse=True, return_counts=True)
     t_vals, t_cnt = np.unique(tgt.ravel(), return_counts=True)
     s_q = np.cumsum(s_cnt).astype(np.float64)
@@ -246,7 +247,7 @@ def _pos_de(bosque):
 class Metodo:
     def fit(self, ent):
         rng = np.random.default_rng(SEMILLA)
-        self.imagenes = []  # (img en [0,1], mascara bool)
+        self.imagenes = []  # (img in [0,1], bool mask)
         xs, ys = [], []
         for r in ent.regions:
             img = _norm_pct(ent.image(r["roi"], VISTA))
@@ -372,8 +373,8 @@ class Metodo:
         if MODE in ("fda", "hist", "fda_st", "hist_st"):
             if MODE.endswith("_st"):
                 estilo = MODE.split("_")[0]
-                frac0 = self._fraccion_estilo(tgt)  # entrena el bosque de estilo; se reusa abajo
-                # recomputar p del estilo para el adaptador
+                frac0 = self._fraccion_estilo(tgt)  # trains the style random forest; reused below
+                # recompute the style p for the adapter
                 modo_e = estilo
                 rng = np.random.default_rng(SEMILLA + 3)
                 xs, ys = [], []
@@ -385,7 +386,7 @@ class Metodo:
                 b = _bosque(np.concatenate(xs), np.concatenate(ys))
                 feats = _rasgos(tgt)
                 p0, idx, f = self._p_de(feats, b)
-                # autoentrenamiento sobre el p del modelo estilizado
+                # self-training on the p of the stylized model
                 hi = np.where(p0 >= P_HI)[0]
                 lo = np.where(p0 <= P_LO)[0]
                 if len(hi) < 2000:

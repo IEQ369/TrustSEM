@@ -1,3 +1,4 @@
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 import csv
 from pathlib import Path
 import matplotlib

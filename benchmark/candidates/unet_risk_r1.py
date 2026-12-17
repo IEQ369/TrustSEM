@@ -1,10 +1,11 @@
-"""R1: raíz "incertidumbre de forma" — riesgo = entropía por objeto sobre la segmentación U-Net U1.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""R1: "shape uncertainty" root — risk = per-object entropy on the U1 U-Net segmentation.
 
-Ver ../PREREGISTRO.md (Nodo 1). Mismo modelo y entrenamiento que unet_u1.py (semilla por SEED),
-pero el riesgo no es la ambigüedad media por píxel sino la ambigüedad 4p(1-p) PROMEDIADA DENTRO
-de los objetos conectados de la máscara predicha (ponderada por área). La fracción es la misma que U1.
+See ../PREREGISTRO.md (Node 1). Same model and training as unet_u1.py (seed set via SEED),
+but the risk is not the mean per-pixel ambiguity; it is the ambiguity 4p(1-p) AVERAGED INSIDE
+the connected objects of the predicted mask (area-weighted). The fraction is the same as U1's.
 
-Sin fuga: fit() solo usa `entrenamiento`; decidir() solo usa replay.request("bse_low").
+No leakage: fit() only uses `entrenamiento`; decidir() only uses replay.request("bse_low").
 """
 import os
 import sys

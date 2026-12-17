@@ -1,4 +1,5 @@
-"""U1 (PREREGISTRO-UNION.md): base + rasgos locales sin rango (NVIDIA, ronda 3) + 8 globales del histograma (Fable, ronda 3)."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""U1 (PREREGISTRO-UNION.md): base + local features without rank normalization (NVIDIA, round 3) + 8 global histogram features (Fable, round 3)."""
 import os
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ def _locales(a):
 
 
 def _globales(a):
-    """Cuantiles, asimetría, fracción oscura y separabilidad de Otsu de la imagen suavizada (código de Fable)."""
+    """Quantiles, skewness, dark fraction and Otsu separability of the smoothed image (Fable's code)."""
     s = gaussian_filter(np.asarray(a, dtype=np.float64), 2.0).ravel()
     q = np.quantile(s, [0.10, 0.25, 0.50, 0.75, 0.90])
     mu, sd = s.mean(), s.std()

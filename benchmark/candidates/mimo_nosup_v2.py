@@ -1,6 +1,7 @@
-"""Reconstrucción (Claude) de la ejecución 2 de MiMo (borradores/mimo_c_nosup), para verificar su 12,01 pp.
-GMM K=2 por imagen sobre intensidad suavizada y varianza local en bruto; el bosque de B solo elige el grupo carburo.
-SEED cambia bosque, muestreo y GMM.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Reconstruction (by Claude) of MiMo's run 2 (borradores/mimo_c_nosup), to verify its 12.01 pp.
+Per-image GMM with K=2 on raw smoothed intensity and local variance; B's random forest only picks the carbide cluster.
+SEED changes the random forest, the sampling and the GMM.
 """
 import os
 import sys

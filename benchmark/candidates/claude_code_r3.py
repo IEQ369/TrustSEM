@@ -1,13 +1,14 @@
-"""Candidato R3 (Claude Code) — PREREGISTRADO en notas/STATE.md (2026-12-15 23:15) antes de implementarlo.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Candidate R3 (Claude Code) — REGISTERED IN A WRITTEN PROTOCOL in notas/STATE.md (2026-12-15 23:15) before implementing it.
 
-Hipótesis: el bosque B (rasgos multiescala por rango intra-imagen; ver borradores/mimo/candidato_mimo.py,
-reutilizado con atribución) da más señal con `bse_high` (correlación intra-espécimen ~0,60 vs ~0,2), y su propia
-ambigüedad en `bse_low` predice débilmente cuándo ayuda la vista cara. Política secuencial SIN otros ajustes:
-  1. pedir bse_low; ambigüedad a = mean(4·p·(1−p)) del bosque de bse_low;
-  2. si a <= tau: aceptar la fracción de bse_low;  si no: pedir bse_high y usar un segundo bosque (entrenado con vistas altas).
-tau (solo entrenamiento): mediana de la ambigüedad predicha por validación cruzada ENTRE especímenes de entrenamiento
-(si solo hay un espécimen, como en el banco interno: dejar una región fuera; subestima la ambigüedad; se declara).
-Sin fuga: fit() usa solo `entrenamiento`; decidir() solo replay.request(...). Una sola ejecución interna.
+Hypothesis: random forest B (multiscale features with within-image rank normalization; see borradores/mimo/candidato_mimo.py,
+reused with attribution) gives more signal with `bse_high` (within-specimen correlation ~0.60 vs ~0.2), and its own
+ambiguity on `bse_low` weakly predicts when the expensive view helps. Sequential policy with NO other tuning:
+  1. request bse_low; ambiguity a = mean(4·p·(1−p)) of the bse_low random forest;
+  2. if a <= tau: accept the bse_low fraction;  otherwise: request bse_high and use a second random forest (trained on high views).
+tau (training only): median of the ambiguity predicted by cross-validation ACROSS training specimens
+(if there is only one specimen, as in the internal bench: leave one region out; this underestimates the ambiguity; it is declared).
+No leakage: fit() uses only `entrenamiento`; decidir() only replay.request(...). A single internal run.
 """
 import numpy as np
 from scipy.ndimage import gaussian_filter, maximum_filter, minimum_filter
@@ -60,8 +61,8 @@ def _ambig(p):
 class Metodo:
     def fit(self, ent):
         rng = np.random.default_rng(SEMILLA)
-        self.mu = {}    # (roi, vista) -> (X de entrenamiento, y)
-        self.pred = {}  # roi -> rasgos submuestreados de bse_low para medir ambigüedad
+        self.mu = {}    # (roi, view) -> (training X, y)
+        self.pred = {}  # roi -> subsampled bse_low features used to measure ambiguity
         for r in ent.regions:
             lab = np.asarray(ent.label(r["roi"])).reshape(-1)
             for v in VISTAS:
@@ -75,11 +76,11 @@ class Metodo:
         todos = [r["roi"] for r in ent.regions]
         self.bosque = {v: _bosque(np.concatenate([self.mu[(q, v)][0] for q in todos]),
                                   np.concatenate([self.mu[(q, v)][1] for q in todos])) for v in VISTAS}
-        # tau: ambigüedad predicha fuera de muestra (solo entrenamiento)
+        # tau: ambiguity predicted out of sample (training only)
         amb = []
         esp = ent.especimenes()
         grupos = ([(s, [r["roi"] for r in ent.regions if r["specimen"] == s]) for s in esp] if len(esp) >= 2
-                  else [(q, [q]) for q in todos])  # un espécimen: dejar una región fuera
+                  else [(q, [q]) for q in todos])  # a single specimen: leave one region out
         for _g, fuera in grupos:
             dentro = [q for q in todos if q not in fuera]
             if not dentro:

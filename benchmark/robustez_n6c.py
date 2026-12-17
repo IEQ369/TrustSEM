@@ -1,4 +1,5 @@
-"""DESCRIPTIVO: N6c (MiMo, MODE=fase_mixpg) frente a TODAS las imágenes BSE de la muestra retenida. No ajusta nada; mismos 12 campos."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""DESCRIPTIVE: N6c (MiMo, MODE=fase_mixpg) against ALL the BSE images of the held-out specimen. Tunes nothing; same 12 fields."""
 import csv, os, sys
 from pathlib import Path
 os.environ["EXTRA"] = "0"; os.environ.setdefault("MODE", "fase_mixpg"); os.environ.setdefault("SEED", "12345")

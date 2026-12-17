@@ -1,4 +1,5 @@
-"""Mismo diagnóstico que diagnostico_iou.py (intra y cruzado), con los rasgos de M1. No es otra configuración."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Same diagnostic as diagnostico_iou.py (within-specimen and cross-specimen), with the M1 features. It is not another configuration."""
 import csv
 import os
 import sys

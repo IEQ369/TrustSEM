@@ -1,3 +1,4 @@
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """N1: two phases at object scale; threshold at the midpoint between the two grey-level modes of the image itself. See PREREGISTRO.md (root)."""
 import os
 

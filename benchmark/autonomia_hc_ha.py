@@ -1,4 +1,5 @@
-"""H-C (techo del beneficio de otra vista) y H-A (bandera sin dos modos fuera de 5 kV). Ver PREREGISTRO-AUTONOMIA.md. Solo salidas ya existentes."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""H-C (ceiling of the benefit of another view) and H-A (no-two-modes flag outside 5 kV). See PREREGISTRO-AUTONOMIA.md. Already existing outputs only."""
 import csv, collections
 from pathlib import Path
 import numpy as np
@@ -14,15 +15,15 @@ def hc_interno():
     curva(eb, ea, "interno B")
 
 def curva(ec, ee, nombre, costo_caro=25.0):
-    """Pedir la vista cara a las k filas de mayor ganancia real (oráculo) vs azar; coste medio = 1 + k/n*(costo_caro-1)."""
+    """Request the expensive view for the k rows with the largest real gain (oracle) vs chance; mean cost = 1 + k/n*(costo_caro-1)."""
     n = len(ec); gan = ec - ee; orden = np.argsort(-gan)
     print("   curva error-coste (%s): k  coste  error-oráculo  error-azar  error-siempre-barata  error-siempre-cara" % nombre)
     for f in (0.0, 0.1, 0.25, 0.5, 1.0):
         k = int(round(f * n)); e_or = ec.copy(); e_or[orden[:k]] = ee[orden[:k]]
         azar = np.mean([np.where(np.isin(np.arange(n), rng.choice(n, k, replace=False)), ee, ec).mean() for _ in range(500)]) if k else ec.mean()
-        # coste de "pedir otra vista" = barata (1) + cara (costo_caro) a las k filas: 1 + (k/n)*costo_caro (corregido 17 dic: antes 1 + f*(costo_caro-1))
+        # cost of "requesting another view" = cheap (1) + expensive (costo_caro) for the k rows: 1 + (k/n)*costo_caro (corrected 17 Dec: previously 1 + f*(costo_caro-1))
         print("      %3d%% (k=%d, k/n=%.1f%%)  %5.1f  %6.2f  %6.2f  %6.2f  %6.2f" % (100 * f, k, 100 * k / n, 1 + (k / n) * costo_caro, e_or.mean(), azar, ec.mean(), ee.mean()))
-    # cobertura: abstención oracular
+    # coverage: oracle abstention
     for cov in (1.0, 0.8, 0.6):
         k = int(round(cov * n)); print("      cobertura oracular %.0f%%: error barata aceptadas %.2f" % (100 * cov, np.sort(ec)[:k].mean()))
 

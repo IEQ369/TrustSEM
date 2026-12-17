@@ -1,4 +1,5 @@
-"""PREREGISTRO-CONFIRMACION.md: entrena U1 y la base con una muestra (10 kV) y evalúa en imágenes de 5 y 20 kV de las otras."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""PREREGISTRO-CONFIRMACION.md: trains U1 and the baseline on one specimen (10 kV) and evaluates on 5 and 20 kV images of the others."""
 import csv
 import os
 import sys
@@ -60,7 +61,7 @@ def medir():
 
 
 def probar(filas, metodo, clave):
-    """Una prueba: riesgo y error promediados sobre semillas; permutación dentro de muestra y kV."""
+    """One test: risk and error averaged over seeds; permutation within specimen and kV."""
     g = {}
     for f in filas:
         if f["metodo"] == metodo:

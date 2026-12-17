@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Compara TODOS los candidatos con el mismo banco INTERNO y escribe una tabla.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Compares ALL candidates on the same INTERNAL bench and writes a table.
 
-Uso: .venvs/sem319/bin/python benchmark/comparar.py
-Busca borradores/*/candidato_*.py y benchmark/candidates/claude_code.py. Nunca corre el modo externo.
+Usage: .venvs/sem319/bin/python benchmark/comparar.py
+Looks for borradores/*/candidato_*.py and benchmark/candidates/claude_code.py. It never runs the held-out evaluation mode.
 """
 import sys
 import traceback
@@ -25,7 +26,7 @@ def main():
             r = harness.resumir(filas)
             ctrl_ref = ctrl_ref or ctrl
             filas_tabla.append((nombre, r))
-        except Exception as e:  # un candidato roto no debe tumbar la comparación
+        except Exception as e:  # a broken candidate must not bring down the comparison
             filas_tabla.append((nombre, {"error": f"{type(e).__name__}: {e}"}))
             traceback.print_exc(limit=2)
     fmt = lambda x, n=2: "—" if x is None else f"{x:.{n}f}"

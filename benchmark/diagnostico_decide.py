@@ -1,4 +1,5 @@
-"""Prueba 1, comparación de la política contra el azar y curva error-cobertura. Solo interno. Ver PREREGISTRO-DECISION.md."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Test 1, comparison of the policy against chance, and error-coverage curve. Internal only. See PREREGISTRO-DECISION.md."""
 import csv
 import sys
 from pathlib import Path
@@ -27,10 +28,10 @@ print(senal.informe(filas))
 print("== Reference: forest ambiguity (the risk B already computed)")
 print(senal.informe(baja))
 
-# curva error-cobertura (orden por riesgo dentro de cada entrenamiento) frente a abstención al azar
+# error-coverage curve (ordered by risk within each training run) against random abstention
 grupos = [list(range(i, i + 4)) for i in range(0, 24, 4)]
 especimenes = {f["specimen"] for f in baja}
-# el banco da grupos (0,1), (2,3), (4,5): en cada par, un grupo se entrenó con la muestra que el otro prueba
+# the bench yields groups (0,1), (2,3), (4,5): in each pair, one group was trained on the specimen the other one tests
 entrena_grupo = [baja[grupos[g ^ 1][0]]["specimen"] for g in range(6)]
 pliegues = [sum((grupos[g] for g in range(6) if entrena_grupo[g] == e), []) for e in sorted(set(entrena_grupo))]
 err_b = np.array([float(f["error_pp"]) for f in baja]); err_a = np.array([float(f["error_pp"]) for f in alta])
@@ -45,7 +46,7 @@ for (n, y), c, m in zip(curvas.items(), ("#2a78d6", "#1baf7a"), ("o", "s")):
     ax.plot(x, y, marker=m, color=c, lw=2, label=n)
 ax.axhline(err_b.mean(), color="0.5", ls="--", lw=1.5, label="al azar (valor esperado)")
 
-# política de tres decisiones: índices de entrenamiento por fila
+# three-decision policy: training indices per row
 def entrenamiento(i):
     return entrena_grupo[i // 4]
 

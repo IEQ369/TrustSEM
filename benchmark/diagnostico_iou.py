@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Diagnóstico pixel a pixel del clasificador B (ver PREREGISTRO-SE-BSE.md). Solo entrenamiento/interno.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Pixel-by-pixel diagnostic of classifier B (see PREREGISTRO-SE-BSE.md). Training/internal only.
 
-Uso: diagnostico_iou.py bse_low [se_low ...]   (vistas cuyos rasgos se concatenan)
+Usage: diagnostico_iou.py bse_low [se_low ...]   (views whose features are concatenated)
 """
 import csv
 import os
@@ -15,7 +16,7 @@ from sklearn.ensemble import RandomForestClassifier
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates")]
 os.environ["EXTRA"] = "0"
-import claude_code_r2 as b          # mismos rasgos e hiperparámetros que B
+import claude_code_r2 as b          # same features and hyperparameters as B
 import harness
 
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
@@ -59,10 +60,10 @@ filas = []
 especimenes = sorted({r["specimen"] for r in ds.regions})
 for s in especimenes:
     propias = [r for r in ds.regions if r["specimen"] == s]
-    for r in propias:  # INTRA: deja una región entera fuera
+    for r in propias:  # INTRA: leaves one whole region out
         m = entrenar([x for x in propias if x["roi"] != r["roi"]])
         filas.append({"regimen": "intra", "entrena": s, "evalua": r["specimen"], "roi": r["roi"], **medir(m, r)})
-    m = entrenar(propias)  # CRUZADO
+    m = entrenar(propias)  # CROSS-SPECIMEN
     for r in ds.regions:
         if r["specimen"] != s:
             filas.append({"regimen": "cruzado", "entrena": s, "evalua": r["specimen"], "roi": r["roi"], **medir(m, r)})

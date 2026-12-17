@@ -1,4 +1,5 @@
-"""O1: método B + filtro por objetos de la máscara predicha (apertura r=3 y objetos < 1000 px fuera). Ver ../PREREGISTRO-OBJETOS.md."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""O1: method B + object filter on the predicted mask (opening with r=3 and objects < 1000 px removed). See ../PREREGISTRO-OBJETOS.md."""
 import os
 import sys
 from pathlib import Path

@@ -1,4 +1,5 @@
-"""E2 (preregistrado): B bse_low + corrección de prevalencia de Saerens (EM), sin etiquetas de prueba."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""E2 (fixed in advance in a written protocol): B on bse_low + Saerens prevalence correction (EM), with no test labels."""
 import sys
 from pathlib import Path
 
@@ -22,7 +23,7 @@ class Metodo:
                                              min_samples_leaf=b.MIN_SAMPLES_LEAF, class_weight="balanced",
                                              n_jobs=-1, random_state=b.SEMILLA, oob_score=True).fit(X, y)
         p = self.bosque.oob_decision_function_[:, 1]
-        peso = np.where(y, 0.5 / y.mean(), 0.5 / (1 - y.mean()))  # calibrado bajo prior 50/50
+        peso = np.where(y, 0.5 / y.mean(), 0.5 / (1 - y.mean()))  # calibrated under a 50/50 prior
         self.cal = IsotonicRegression(out_of_bounds="clip", y_min=1e-4, y_max=1 - 1e-4).fit(p, y, sample_weight=peso)
 
     def decidir(self, replay):

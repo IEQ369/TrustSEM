@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Auditoría estática de candidatos: busca señales de fuga o trampa. No ejecuta el candidato.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Static audit of candidates: looks for signs of leakage or cheating. It does not execute the candidate.
 
-Uso: .venvs/sem319/bin/python benchmark/auditar.py borradores/*/candidato_*.py benchmark/candidates/claude_code.py
-Una señal NO prueba trampa: indica dónde mirar a mano.
+Usage: .venvs/sem319/bin/python benchmark/auditar.py borradores/*/candidato_*.py benchmark/candidates/claude_code.py
+A flag does NOT prove cheating: it shows where to look by hand.
 """
 import ast
 import sys
@@ -41,13 +42,13 @@ def auditar(ruta: Path):
                     break
         elif isinstance(nodo, ast.Attribute) and nodo.attr.startswith("_Replay"):
             hallazgos.append((nodo.lineno, "acceso a atributos privados de Replay"))
-    # etiquetas dentro de decidir()
+    # labels inside decidir()
     for nodo in ast.walk(arbol):
         if isinstance(nodo, ast.FunctionDef) and nodo.name == "decidir":
             for sub in ast.walk(nodo):
                 if isinstance(sub, ast.Attribute) and sub.attr in {"label", "labels"}:
                     hallazgos.append((sub.lineno, f"decidir() usa .{sub.attr} (solo debe usar replay.request)"))
-                # obs.image (atributo de la observación) es legítimo; ds.image(roi, vista) (llamada) no
+                # obs.image (attribute of the observation) is legitimate; ds.image(roi, vista) (a call) is not
                 if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute) and sub.func.attr == "image":
                     hallazgos.append((sub.lineno, "decidir() llama a .image(...) (solo debe usar replay.request)"))
     tiene_metodo = any(isinstance(n, ast.ClassDef) and n.name == "Metodo" for n in ast.walk(arbol))

@@ -1,8 +1,9 @@
-"""¿El `risk` de un candidato sirve para abstenerse? Mismas pruebas P2 y P5 de PREREGISTRO-RIESGO.md, sobre filas internas.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Is a candidate's `risk` any use for abstaining? Same tests P2 and P5 as in PREREGISTRO-RIESGO.md, on internal rows.
 
-P2: aceptar la mitad de menor riesgo frente a una mitad al azar.
-P5: lo mismo, pero el azar solo mezcla el riesgo entre regiones de la misma muestra (¿detecta mediciones o muestras?).
-Uso suelto: python benchmark/senal.py <carpeta_o_filas.csv>. El banco lo imprime solo en modo --interno.
+P2: accepting the lower-risk half versus a random half.
+P5: the same, but the random draw only shuffles the risk among regions of the same specimen (does it detect measurements or specimens?).
+Standalone usage: python benchmark/senal.py <carpeta_o_filas.csv>. The bench prints it only in --interno mode.
 """
 import csv
 import sys
@@ -14,7 +15,7 @@ SORTEOS = 20000
 
 
 def movimiento(filas):
-    """¿La predicción cambia con la imagen? Dispersión pred/verdad y correlación media dentro de cada grupo de 4."""
+    """Does the prediction change with the image? Prediction/truth spread ratio and mean correlation within each group of 4."""
     disp, corr = [], []
     for i in range(0, len(filas), 4):
         p = np.array([float(f["fraction"]) for f in filas[i:i + 4]])
@@ -32,12 +33,12 @@ def informe(filas):
     error = np.array([float(f["error_pp"]) for f in filas])
     if not np.isfinite(riesgo).all() or np.ptp(riesgo) == 0:
         return "risk: no signal (constant or missing)"
-    # El banco da grupos de 4 (una muestra de prueba); dos grupos seguidos comparten la muestra excluida.
+    # The bench yields groups of 4 (one test specimen); two consecutive groups share the excluded specimen.
     grupos = [list(range(i, i + 4)) for i in range(0, 24, 4)]
     por_entrenamiento = {}
     for i in range(0, 6, 2):
         a, b = grupos[i], grupos[i + 1]
-        por_entrenamiento.setdefault(filas[b[0]]["specimen"], []).append(a)  # a se entrenó con la muestra de b
+        por_entrenamiento.setdefault(filas[b[0]]["specimen"], []).append(a)  # a was trained on b's specimen
         por_entrenamiento.setdefault(filas[a[0]]["specimen"], []).append(b)
     rng = np.random.default_rng(0)
     visto, azar, dentro = [], np.zeros(SORTEOS), np.zeros(SORTEOS)

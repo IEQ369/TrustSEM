@@ -1,5 +1,6 @@
-"""Figuras nuevas del informe (estilo sobrio: grises + rojo óxido): micrografías reales y error pareado barata->cara.
-Solo lee imágenes y resultados guardados; no entrena ni evalúa nada."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""New figures of the report (sober style: greys + rust red): real micrographs and paired error cheap->expensive.
+Only reads saved images and results; trains nothing and evaluates nothing."""
 import csv
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ ds = harness.Dataset(RAIZ / "repos/michack3-reliable-sem/data/processed")
 lee = lambda p: {r["roi"]: dict(r, error_pp=float(r["error_pp"]), fraction=float(r["fraction"]), verdad=float(r["verdad"])) for r in csv.DictReader(open(p))}
 baja, alta = lee(RES / "externo_B_baja/filas.csv"), lee(RES / "externo_B_alta/filas.csv")
 
-# ---- Figura A: la misma región, tres vistas (alineación BSE baja/alta comprobada por Erika: 0-1 px en esta región)
+# ---- Figure A: the same region, three views (BSE low/high alignment checked by Erika: 0-1 px in this region)
 roi = "Q980_9h_AC_Detail_Vilella"
 reg = next(r for r in ds.regions if r["roi"] == roi)
 fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.75))
@@ -39,7 +40,7 @@ fig.tight_layout(w_pad=0.6)
 fig.savefig(RAIZ / "submission/figA_micrographs.png", dpi=230, bbox_inches="tight")
 print("A:", roi, "error barata", round(baja[roi]["error_pp"], 1), "cara", round(alta[roi]["error_pp"], 1))
 
-# ---- Figura C: (a) error pareado de las 12 regiones; (b) predicho frente a verdad (prueba apartada, vista barata)
+# ---- Figure C: (a) paired error of the 12 regions; (b) predicted versus truth (held-out evaluation, cheap view)
 fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.5), gridspec_kw={"width_ratios": [1.25, 1]})
 a = ax[0]
 orden = sorted(baja, key=lambda k: alta[k]["error_pp"] - baja[k]["error_pp"])

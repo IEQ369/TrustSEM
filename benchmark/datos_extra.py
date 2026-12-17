@@ -1,11 +1,12 @@
-"""Acceso a las OTRAS condiciones del dataset completo (777 imágenes, 4 microscopios, 3 voltajes),
-leyendo directamente del ZIP, con una guarda anti-fugas:
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Access to the OTHER conditions of the full dataset (777 images, 4 microscopes, 3 voltages),
+read directly from the ZIP, with an anti-leakage guard:
 
-  * Solo se exponen imágenes de los ESPECÍMENES PERMITIDOS (los de entrenamiento de ese pliegue).
-  * Cualquier imagen de otro espécimen lanza PermissionError (también si se pide por su id).
-  * Nunca se expone el espécimen retenido, en ninguna condición (microscopio, voltaje, aumento).
+  * Only images from the ALLOWED SPECIMENS are exposed (the training specimens of that fold).
+  * Any image from another specimen raises PermissionError (also when requested by its id).
+  * The held-out specimen is NEVER exposed, under any condition (microscope, voltage, magnification).
 
-Uso (lo crea el banco; llega a los candidatos como `entrenamiento.extra`, o None si no hay ZIP):
+Usage (the bench creates it; candidates receive it as `entrenamiento.extra`, or None if there is no ZIP):
     for fila in entrenamiento.extra.filas(detector="BSE"):   # dicts: id, sample, sem, voltage, mag, detector, dwell, ...
         img, mascara = entrenamiento.extra.cargar(fila["id"], lado=1024)   # uint8 (h,w), bool (h,w)
 """
@@ -20,18 +21,18 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[1]
 ZIP = RAIZ / "repos/michack3-reliable-sem/data/full/HCCI_Dataset.zip"
-CARPETA = RAIZ / "repos/michack3-reliable-sem/data/full/HCCI_Dataset"  # ZIP ya descomprimido
+CARPETA = RAIZ / "repos/michack3-reliable-sem/data/full/HCCI_Dataset"  # ZIP already unpacked
 XLSX = RAIZ / "repos/michack3-reliable-sem/data/raw/Metadata_All_Samples.xlsx"
-CARBURO_RGB = (255, 0, 255)  # "EutecticCarbides_all" según Classes.txt del dataset
+CARBURO_RGB = (255, 0, 255)  # "EutecticCarbides_all" according to the dataset's Classes.txt
 
 
 def disponible() -> bool:
-    """True si hay ZIP o carpeta descomprimida del dataset completo."""
+    """True if the ZIP or the unpacked folder of the full dataset is present."""
     return ZIP.exists() or (CARPETA / "Images").is_dir()
 
 
 class _Lector:
-    """Lee `Images/..` y `Masks/..` del ZIP si existe; si no, de la carpeta descomprimida."""
+    """Reads `Images/..` and `Masks/..` from the ZIP if it exists; otherwise from the unpacked folder."""
 
     def __init__(self, zip_path: Path):
         self._z = zipfile.ZipFile(zip_path) if Path(zip_path).exists() else None

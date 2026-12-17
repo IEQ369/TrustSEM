@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Techos con "corte perfecto" (usa máscaras; solo diagnóstico). Ver PREREGISTRO-TECHOS.md."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Ceilings with a "perfect cut" (uses masks; diagnostic only). See PREREGISTRO-TECHOS.md."""
 import csv
 import os
 import sys
@@ -20,7 +21,7 @@ N = 100000
 
 
 def mejor_corte(s, y):
-    """IoU máximo sobre todos los cortes de la puntuación s (>= corte es positivo)."""
+    """Maximum IoU over all cuts of the score s (>= cut is positive)."""
     o = np.argsort(-s, kind="stable")
     tp = np.cumsum(y[o])
     n = np.arange(1, y.size + 1)

@@ -1,8 +1,9 @@
-"""M1: rasgos de MicroNet (ResNet18 preentrenado, congelado) + el mismo bosque que el método B.
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""M1: MicroNet features (pretrained ResNet18, frozen) + the same random forest as method B.
 
-Preregistro: ../PREREGISTRO-MICRONET.md. Pesos: huggingface.co/jstuckner/microscopy-resnet18-micronet (MIT),
-encoder de github.com/nasa/pretrained-microscopy-models. Sin fuga: fit() solo usa `entrenamiento`.
-Entorno aparte: .venvs/micronet (PyTorch con GPU).
+Written protocol: ../PREREGISTRO-MICRONET.md. Weights: huggingface.co/jstuckner/microscopy-resnet18-micronet (MIT),
+encoder from github.com/nasa/pretrained-microscopy-models. No leakage: fit() only uses `entrenamiento`.
+Separate environment: .venvs/micronet (PyTorch with GPU).
 """
 import os
 from pathlib import Path
@@ -27,7 +28,7 @@ def _cargar_red():
     red = torchvision.models.resnet18(weights=None)
     estado = torch.load(PESOS, map_location="cpu", weights_only=True)
     faltan, sobran = red.load_state_dict(estado, strict=False)
-    if sobran or any(not k.startswith("fc.") for k in faltan):   # nada de cargar pesos a medias en silencio
+    if sobran or any(not k.startswith("fc.") for k in faltan):   # never load partial weights silently
         raise RuntimeError(f"pesos incompatibles: faltan {faltan[:5]} sobran {sobran[:5]}")
     return red.eval().to(DISPOSITIVO)
 
@@ -39,7 +40,7 @@ DESV = torch.tensor([0.229, 0.224, 0.225], device=DISPOSITIVO).view(1, 3, 1, 1)
 
 @torch.inference_mode()
 def _rasgos_en(img, indices):
-    """Rasgos (n, 512) de los píxeles `indices` de la imagen, parche a parche."""
+    """Features (n, 512) for the pixels `indices` of the image, patch by patch."""
     a = normalize(img).astype(np.float32)
     alto, ancho = a.shape
     relleno_h, relleno_w = (-alto) % PARCHE, (-ancho) % PARCHE

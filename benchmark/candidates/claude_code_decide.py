@@ -1,3 +1,4 @@
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """B + the three decisions: accept, request another view, abstain. Rule: ../PREREGISTRO-DECISION.md.
 
 The measurement is B's (same features and random forest), with one random forest per view. The decision uses "two tones" (Otsu's eta),

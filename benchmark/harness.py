@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """COMMON test bench for candidates of challenge 3.19 "Know when to stop".
 
 Same protocol for everyone (Claude Code, MiMo, ChatGPT, Claude API...):

@@ -1,4 +1,5 @@
-"""Figura 1 del informe: error-coste-cobertura (3 paneles). Solo lee resultados guardados; no evalúa nada nuevo."""
+# Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
+"""Figure 1 of the report: error-cost-coverage (3 panels). Only reads saved results; evaluates nothing new."""
 import csv
 import re
 from pathlib import Path
@@ -10,7 +11,7 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 RES = RAIZ / "benchmark/resultados"
-AZUL, VERDE, AMBAR, GRIS, ROJO = "#171717", "#A33D2D", "#4d4d4d", "#4d4d4d", "#555555"   # sobrio: negro, rojo óxido, grises (oscurecidos el 17 dic para que se lean impresos)
+AZUL, VERDE, AMBAR, GRIS, ROJO = "#171717", "#A33D2D", "#4d4d4d", "#4d4d4d", "#555555"   # sober: black, rust red, greys (darkened on 17 Dec so they read well in print)
 plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold",
                      "axes.titlesize": 10.5})
 lee = lambda p: [dict(r, error_pp=float(r["error_pp"]), cost=float(r["cost"])) for r in csv.DictReader(open(p))]
@@ -18,7 +19,7 @@ baja, alta = lee(RES / "externo_B_baja/filas.csv"), lee(RES / "externo_B_alta/fi
 esp = ("AsCast", "Q980_0h_WC", "Q980_9h_AC")
 mae = lambda rows: np.mean([np.mean([r["error_pp"] for r in rows if r["specimen"] == s]) for s in esp])
 
-# controles oficiales del starter (de comparadores.md)
+# official starter controls (from comparadores.md)
 ctrl = {}
 for fila in open(RES / "reproduccion/comparadores.md"):
     m = re.match(r"\| starter: (\w+) \| ([\d.]+) \| ([\d,]+) \|", fila)
@@ -26,7 +27,7 @@ for fila in open(RES / "reproduccion/comparadores.md"):
 no_sup = float(re.search(r"\| No supervisado \| ([\d.]+) \|", open(RES / "reproduccion/comparadores.md").read())[1])
 
 fig, ax = plt.subplots(1, 3, figsize=(12.2, 4.3), gridspec_kw={"width_ratios": [1.15, 1, 1]})
-# ---- A: error frente a coste (prueba apartada, cobertura 100 %)
+# ---- A: error versus cost (held-out evaluation, 100 % coverage)
 a = ax[0]
 c_baja, c_alta = np.mean([r["cost"] for r in baja]), np.mean([r["cost"] for r in alta])
 rng = np.random.default_rng(0)
@@ -55,7 +56,7 @@ a.set_xscale("log"); a.set_xlim(3.3e5, 2.6e7); a.set_ylim(10.4, 16.4)
 a.set_xlabel("mean cost per region (proxy: dwell x pixels)"); a.set_ylabel("fraction error (pp)")
 a.set_title("A  Error vs cost (held-out, 100 % coverage)", loc="left"); a.grid(color="0.93", lw=0.6); a.set_axisbelow(True)
 
-# ---- B y C: error y paradas erróneas frente a cobertura (banco interno)
+# ---- B and C: error and wrong stops versus coverage (internal bench)
 base = lee(RES / "figura/interno_base.csv")
 dec = list(csv.DictReader(open(RES / "decision_interno.csv")))
 err = np.array([r["error_pp"] for r in base])
