@@ -36,6 +36,12 @@ Los datos están en `../datos/datos_procesados.zip` (44 MB). Descomprímelo: te 
 - **@ErikaCA99 — evidencia visual, figuras y video:** [ronda2-erika/TAREA.md](ronda2-erika/TAREA.md) → trabajas en `aportes/ErikaCA99/ronda2/`
 - Entrega de la primera versión: **jueves 17 dic 15:00 (Bolivia)**. Meta interna de entrega final: jueves 22:00; plazo oficial: viernes 18 dic 00:59 (Bolivia). Todo lo que se produzca va en inglés. Datos para visualizar 5/10/20 kV: `../datos/kv_ejemplos/`.
 
+
+## 4c. Ronda 3 (jueves 17 dic, últimas tareas) — léela primero
+- **@SaulCr0c0 — notebook final, Colab limpio y cifras corregidas:** [ronda3-saul/TAREA.md](ronda3-saul/TAREA.md) → `aportes/SaulCr0c0/ronda3/` (entrega 17:30)
+- **@ErikaCA99 — revisión humana de imágenes y video:** [ronda3-erika/TAREA.md](ronda3-erika/TAREA.md) → `aportes/ErikaCA99/ronda3/` (storyboard 15:30, video 19:30)
+- Fuente de verdad de las cifras: `../entrega/CIFRAS_CONGELADAS.md`.
+
 ## 5. Reglas
 - Trabaja con los scripts tal cual; puedes **mejorarlos** si entiendes qué haces, pero anota qué cambiaste.
 - Este repositorio es público: no subas claves, chats ni datos personales.
