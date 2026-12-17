@@ -1,13 +1,13 @@
-"""Candidato R2 (Claude Code): estimador tipo B + datos extra del dataset completo + contracción opcional.
+"""Candidate R2 (Claude Code): type-B estimator + extra data from the full dataset + optional shrinkage.
 
-Base: el clasificador de píxeles multiescala del candidato B de MiMo (rasgos por rango intra-imagen,
-bosque balanceado, frontera 0,5), reutilizado con su atribución (borradores/mimo/candidato_mimo.py).
-Lo nuevo, con interruptores para ATRIBUIR cada mejora (una variable por experimento):
-  EXTRA=1  añade imágenes BSE de OTRAS condiciones (otros microscopios y voltajes) de los especímenes
-           de entrenamiento, vía entrenamiento.extra (el banco bloquea el espécimen retenido).
-  SHRINK=w mezcla la fracción con la media de entrenamiento: f' = w*f + (1-w)*media (w=1: sin mezcla).
-Hipótesis (no resultado): entrenar con más variedad de adquisición reduce la deriva entre especímenes.
-Sin fuga: fit() solo usa `entrenamiento`; decidir() solo usa replay.request("bse_low").
+Base: the multiscale pixel classifier of MiMo's candidate B (within-image rank features,
+balanced random forest, decision boundary 0.5), reused with attribution (borradores/mimo/candidato_mimo.py).
+What is new, with switches so that each improvement can be ATTRIBUTED (one variable per experiment):
+  EXTRA=1  adds BSE images taken under OTHER conditions (other microscopes and voltages) of the training
+           specimens, via entrenamiento.extra (the bench blocks the held-out specimen).
+  SHRINK=w blends the fraction with the training mean: f' = w*f + (1-w)*media (w=1: no blending).
+Hypothesis (not a result): training on more acquisition variety reduces the drift between specimens.
+No leakage: fit() only uses `entrenamiento`; decidir() only uses replay.request("bse_low").
 """
 import os
 
@@ -19,13 +19,13 @@ from reliable_sem.core import normalize
 
 EXTRA = os.environ.get("EXTRA", "1") == "1"
 SHRINK = float(os.environ.get("SHRINK", "1.0"))
-EXTRA_SEM = os.environ.get("EXTRA_SEM", "")  # p. ej. "Helios NanoLab": solo ese microscopio (otros voltajes y aumentos)
+EXTRA_SEM = os.environ.get("EXTRA_SEM", "")  # e.g. "Helios NanoLab": only that microscope (other voltages and magnifications)
 IMAGENES_EXTRA_POR_ESPECIMEN = 30
 PIXELES_POR_IMAGEN = 8000
 SUBMUESTRA_PREDICCION = 100000
 N_ESTIMADORES, MAX_DEPTH, MIN_SAMPLES_LEAF, BINS_RANGO = 120, 16, 30, 256
-SEMILLA = int(os.environ.get("SEED", "12345"))   # variar solo para medir la varianza entre semillas
-VISTA = os.environ.get("VISTA", "bse_low")        # "bse_high": prueba directa de si la vista cara ayuda a B
+SEMILLA = int(os.environ.get("SEED", "12345"))   # vary only to measure the variance between seeds
+VISTA = os.environ.get("VISTA", "bse_low")        # "bse_high": direct test of whether the expensive view helps B
 
 
 def _rango01(ch):

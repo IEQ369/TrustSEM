@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenera desde cero la tabla por región, los comparadores oficiales y la figura final.
+"""Regenerates from scratch the per-region table, the official comparators and the final figure.
 
-Uso (desde la raíz):  python benchmark/reproducir.py
-No es una evaluación nueva: repite las corridas externas congeladas (CONGELADO.md) para reproducirlas,
-sin ajustar nada y sin escribir en intentos.log. Salidas en benchmark/resultados/reproduccion/.
+Usage (from the root):  python benchmark/reproducir.py
+This is not a new evaluation: it repeats the frozen held-out runs (CONGELADO.md) to reproduce them,
+without tuning anything and without writing to intentos.log. Outputs in benchmark/resultados/reproduccion/.
 """
 import csv
 import json
@@ -40,13 +40,13 @@ def correr(clase, vista="bse_low"):
 
 baja, alta, gmm = correr(b.Metodo), correr(b.Metodo, "bse_high"), correr(nosup.Metodo)
 
-# Comparadores oficiales del starter (incluye la puerta de calidad), ejecutados por su propio código.
+# Official comparators from the starter (including the quality gate), run by its own code.
 with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable, str(STARTER / "scripts/run_baseline.py"), "--data", str(STARTER / "data/processed"),
                     "--output", tmp, "--method", "otsu", "--abstain"], check=True, stdout=subprocess.DEVNULL)
     oficiales = json.loads((Path(tmp) / "summary.json").read_text())["policies"]
 
-# Tabla por región
+# Per-region table
 rois = sorted(baja)
 media = {r: np.mean([float(ds.label(x["roi"]).mean()) for x in ds.regions if x["specimen"] != baja[r]["specimen"]]) for r in rois}
 tabla = []
@@ -63,7 +63,7 @@ with (SALIDA / "tabla_regiones.csv").open("w", newline="") as f:
 
 e_b = np.array([baja[r]["error_pp"] for r in rois]); c_b = np.array([baja[r]["cost"] for r in rois])
 e_a = np.array([alta[r]["error_pp"] for r in rois]); c_a = np.array([alta[r]["cost"] for r in rois])
-# B con mejoras al azar (20 semillas): B barata y, en k regiones sorteadas, además la cara (se paga low + high).
+# B with random upgrades (20 seeds): cheap-view B and, in k randomly drawn regions, the expensive view as well (low + high are both paid).
 curva = []
 for k in range(len(rois) + 1):
     es, cs = [], []

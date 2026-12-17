@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Banco de pruebas COMÚN para candidatos del reto 3.19 "Know when to stop".
+"""COMMON test bench for candidates of challenge 3.19 "Know when to stop".
 
-Mismo protocolo para todos (Claude Code, MiMo, ChatGPT, Claude API...):
-  * validación dejando fuera UN espécimen completo (3 pliegues);
-  * `fit` solo ve regiones de entrenamiento (VistaEntrenamiento bloquea el resto);
-  * `decidir` recibe un Replay: solo ve lo que pide con replay.request(vista), sin etiquetas
-    y sin el nombre del espécimen;
-  * controles con el MISMO número de mejoras a alta dwell: media de entrenamiento, siempre bajo,
-    siempre alto y mejora aleatoria con 20 semillas;
-  * modo --interno: puntúa solo con especímenes de ENTRENAMIENTO (para elegir sin mirar el externo).
+Same protocol for everyone (Claude Code, MiMo, ChatGPT, Claude API...):
+  * validation leaving out ONE whole specimen (3 folds);
+  * `fit` only sees training regions (VistaEntrenamiento blocks everything else);
+  * `decidir` receives a Replay: it only sees what it asks for with replay.request(vista), with no labels
+    and without the specimen name;
+  * controls with the SAME number of high-dwell upgrades: training mean, always low,
+    always high and random upgrade with 20 seeds;
+  * --interno mode: scores only with TRAINING specimens (to choose without looking at the held-out evaluation).
 
-Uso (desde la raíz del proyecto):
+Usage (from the project root):
   .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code.py --interno
-  .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code.py   # externo, UNA vez al final
+  .venvs/sem319/bin/python benchmark/harness.py benchmark/candidatos/claude_code.py   # held-out evaluation, ONCE at the end
 
-Contrato de un candidato (ver benchmark/candidatos/PLANTILLA.py):
+Contract of a candidate (see benchmark/candidatos/PLANTILLA.py):
   class Metodo:
       def fit(self, entrenamiento): ...
-      def decidir(self, replay) -> dict(fraction=float en [0,1], accept=bool, risk=float opcional)
+      def decidir(self, replay) -> dict(fraction=float in [0,1], accept=bool, risk=optional float)
 """
 from __future__ import annotations
 
@@ -40,13 +40,13 @@ VISTAS = ("bse_low", "bse_high", "se_low", "se_high")
 
 
 class VistaEntrenamiento:
-    """Acceso a imágenes y etiquetas SOLO de las regiones de entrenamiento."""
+    """Access to images and labels ONLY for the training regions."""
 
     def __init__(self, ds: Dataset, regiones):
         self._ds = ds
         self.regions = [dict(r) for r in regiones]
         self._ok = {r["roi"] for r in self.regions}
-        # Datos extra del dataset completo: SOLO de los especímenes de entrenamiento de este pliegue.
+        # Extra data from the full dataset: ONLY from the training specimens of this fold.
         self.extra = None
         try:
             import datos_extra
@@ -57,7 +57,7 @@ class VistaEntrenamiento:
 
     def _revisar(self, roi):
         if roi not in self._ok:
-            raise PermissionError(f"región fuera del entrenamiento: {roi}")
+            raise PermissionError(f"region outside the training set: {roi}")
 
     def image(self, roi, view):
         self._revisar(roi)
@@ -71,7 +71,7 @@ class VistaEntrenamiento:
         return sorted({r["specimen"] for r in self.regions})
 
     def pliegues_internos(self):
-        """(espécimen, entrenamiento_interno, validación_interna) dentro del entrenamiento."""
+        """(specimen, internal_training, internal_validation) within the training set."""
         for s in self.especimenes():
             yield (s, [r for r in self.regions if r["specimen"] != s],
                    [r for r in self.regions if r["specimen"] == s])
@@ -89,7 +89,7 @@ def region_anonima(region):
 
 
 def correr_candidato(Metodo, ds, entrenamiento, prueba):
-    """Ajusta con `entrenamiento` y decide sobre `prueba`. Devuelve filas por región."""
+    """Fits on `entrenamiento` and decides on `prueba`. Returns one row per region."""
     vista = VistaEntrenamiento(ds, entrenamiento)
     metodo = Metodo()
     metodo.fit(vista)
@@ -99,8 +99,8 @@ def correr_candidato(Metodo, ds, entrenamiento, prueba):
         d = metodo.decidir(replay)
         fr = float(d["fraction"])
         if not (0.0 <= fr <= 1.0) or not np.isfinite(fr):
-            raise ValueError("fraction fuera de [0,1]")
-        verdad = float(ds.label(r["roi"]).mean())  # solo el evaluador, DESPUÉS de decidir
+            raise ValueError("fraction outside [0,1]")
+        verdad = float(ds.label(r["roi"]).mean())  # evaluator only, AFTER deciding
         filas.append({"specimen": r["specimen"], "roi": r["roi"], "fraction": fr, "verdad": verdad,
                       "error_pp": abs(fr - verdad) * 100, "accept": bool(d["accept"]),
                       "risk": float(d.get("risk", float("nan"))), "cost": replay.cost,
@@ -109,7 +109,7 @@ def correr_candidato(Metodo, ds, entrenamiento, prueba):
 
 
 def controles(ds, entrenamiento, prueba, k_mejoras, tipo_otsu="otsu"):
-    """Controles con las mismas regiones; la mejora aleatoria usa k_mejoras a bse_high."""
+    """Controls on the same regions; the random upgrade uses k_mejoras upgrades to bse_high."""
     modelo = ThresholdModel(tipo_otsu).fit(entrenamiento, ds.image, ds.label)
     media = float(np.mean([ds.label(r["roi"]).mean() for r in entrenamiento]))
     pred = {v: [modelo.predict(ds.image(r["roi"], v), v).fraction for r in prueba] for v in ("bse_low", "bse_high")}
@@ -153,7 +153,7 @@ def evaluar(Metodo, ds, interno: bool):
     filas, ctrl, total_k = [], [], 0
     for out, train, test in ds.folds():
         if interno:
-            # SOLO especímenes de entrenamiento: entrenar con uno y validar en el otro.
+            # ONLY training specimens: train on one and validate on the other.
             vista = VistaEntrenamiento(ds, train)
             for s, tr, va in vista.pliegues_internos():
                 f = correr_candidato(Metodo, ds, tr, va)
@@ -171,7 +171,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidato", type=Path)
     ap.add_argument("--datos", type=Path, default=RAIZ / "repos/michack3-reliable-sem/data/processed")
-    ap.add_argument("--interno", action="store_true", help="puntuar solo con especímenes de entrenamiento")
+    ap.add_argument("--interno", action="store_true", help="score only with training specimens (WITHOUT this flag the held-out evaluation is run: it was used once and must NOT be repeated)")
     ap.add_argument("--salida", type=Path, default=None)
     a = ap.parse_args(argv)
     ds = Dataset(a.datos)
@@ -189,7 +189,7 @@ def main(argv=None):
     for p in res["por_espécimen"]:
         print(f"  {p['specimen']:12s} n={p['n']} cobertura={p['cobertura']:.2f} MAE(todas)={p['mae_todas_pp']:.2f} "
               f"mejoras={p['mejoras_bse_high']}")
-    if a.interno:  # solo informa; no cambia ningún resultado (ver senal.py)
+    if a.interno:  # reports only; does not change any result (see senal.py)
         import senal
         print(senal.movimiento(filas))
         print(senal.informe(filas))
@@ -199,7 +199,7 @@ def main(argv=None):
         w = csv.DictWriter(f, fieldnames=list(filas[0])); w.writeheader(); w.writerows(filas)
     (salida / "resumen.json").write_text(json.dumps({"modo": modo, "candidato": res, "controles": ctrl}, indent=2, ensure_ascii=False))
     print("guardado en", salida.relative_to(RAIZ) if RAIZ in salida.parents else salida)
-    # Registro de intentos (lo escribe el banco, no los modelos): permite verificar el máximo de 5.
+    # Log of attempts (written by the bench, not by the models): makes it possible to verify the maximum of 5.
     import datetime
     reg = RAIZ / "benchmark" / "resultados" / "intentos.log"
     reg.parent.mkdir(parents=True, exist_ok=True)

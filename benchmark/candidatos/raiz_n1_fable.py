@@ -1,10 +1,10 @@
-"""N1: dos fases a escala de objeto; umbral en el punto medio entre los dos modos de gris de la propia imagen. Ver PREREGISTRO.md (raíz)."""
+"""N1: two phases at object scale; threshold at the midpoint between the two grey-level modes of the image itself. See PREREGISTRO.md (root)."""
 import os
 
 import numpy as np
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, label
 
-# Valores preregistrados; las variables de entorno solo existen para el análisis de sensibilidad (N2).
+# Preregistered values; the environment variables exist only for the sensitivity analysis (N2).
 SIGMA_PX = float(os.environ.get("N1_SIGMA", "4"))
 SIGMA_H = float(os.environ.get("N1_SIGMA_H", "3"))
 SEP_MIN = 10
@@ -14,7 +14,7 @@ VISTA = os.environ.get("N1_VISTA", "bse_low")
 
 
 def modos(s):
-    """Devuelve (p1, p2, valle_rel) sobre el histograma suavizado del gris suavizado; p2=None si es unimodal."""
+    """Returns (p1, p2, valle_rel) from the smoothed histogram of the smoothed grey level; p2=None if it is unimodal."""
     h = np.bincount(np.clip(np.rint(s), 0, 255).astype(int).ravel(), minlength=256) / s.size
     hs = gaussian_filter1d(h, SIGMA_H, mode="constant")
     picos = [i for i in range(256) if hs[i] > 0 and (i == 0 or hs[i] > hs[i - 1]) and (i == 255 or hs[i] >= hs[i + 1])]
@@ -31,7 +31,7 @@ def modos(s):
 
 
 def perturbar(img):
-    """Solo para N6 (robustez simulada a los ajustes del detector); sin variables de entorno no hace nada."""
+    """Only for N6 (simulated robustness to detector settings); without environment variables it does nothing."""
     c, g = float(os.environ.get("N1_CONTRASTE", "1")), float(os.environ.get("N1_GAMMA", "1"))
     if c == 1 and g == 1:
         return img
@@ -65,7 +65,7 @@ class Metodo:
     def fit(self, ent):
         self.media = float(np.mean([ent.label(r["roi"]).mean() for r in ent.regions]))
         dif = [ent.image(r["roi"], VISTA)[ent.label(r["roi"])].mean() - ent.image(r["roi"], VISTA)[~ent.label(r["roi"])].mean() for r in ent.regions]
-        self.oscuro = bool(np.nanmean(dif) < 0)  # nanmean: regiones de entrenamiento sin carburo (corrección de fallo, N3)
+        self.oscuro = bool(np.nanmean(dif) < 0)  # nanmean: training regions with no carbide (bug fix, N3)
 
     def decidir(self, replay):
         m, info = segmentar(perturbar(replay.request(VISTA).image), self.oscuro)

@@ -1,4 +1,4 @@
-"""B (congelado) frente a N1 en las 114 teselas de E2. Protocolo: PREREGISTRO-AUTONOMIA.md (sección «B»). Una sola ejecución."""
+"""B (frozen) versus N1 on the 114 tiles of E2. Written protocol: PREREGISTRO-AUTONOMIA.md (section «B»). One single run only."""
 import csv, os, sys
 from pathlib import Path
 import numpy as np

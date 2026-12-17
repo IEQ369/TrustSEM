@@ -1,7 +1,7 @@
-"""B + las tres decisiones: aceptar, pedir otra vista, abstenerse. Regla: ../PREREGISTRO-DECISION.md.
+"""B + the three decisions: accept, request another view, abstain. Rule: ../PREREGISTRO-DECISION.md.
 
-La medida es la de B (mismos rasgos y bosque), con un bosque por vista. La decisión usa "dos tonos" (eta de Otsu),
-que no necesita máscaras. ESTADO: ver el resultado al final del preregistro antes de fiarse de la decisión.
+The measurement is B's (same features and random forest), with one random forest per view. The decision uses "two tones" (Otsu's eta),
+which needs no masks. STATUS: see the result at the end of the preregistration before trusting the decision.
 """
 import os
 import sys
@@ -16,7 +16,7 @@ import claude_code_r2 as b
 
 
 def dos_tonos(img):
-    """eta de Otsu en [0, 1]: cuánto de la variación de grises explica separar la foto en dos tonos."""
+    """Otsu's eta in [0, 1]: how much of the grey-level variation is explained by splitting the image into two tones."""
     s = gaussian_filter(b.normalize(img), 1)
     h, e = np.histogram(s, bins=256)
     c = (e[:-1] + e[1:]) / 2
@@ -38,7 +38,7 @@ class Metodo:
     def _medir(self, replay, vista):
         b.VISTA = vista
         out = self.bosques[vista].decidir(replay)
-        eta = dos_tonos(replay.request(vista).image)          # la vista ya se pidió: no vuelve a costar
+        eta = dos_tonos(replay.request(vista).image)          # the view was already requested: it is not charged again
         return out["fraction"], eta
 
     def decidir(self, replay):
