@@ -151,10 +151,10 @@ print(f"Confident error    : {confiado['roi']}: predicted {100 * confiado['fract
 """)
 md("""
 ## 6. Reliability and the accept / buy another view / abstain policy
-We preregistered every reliability signal and evaluated it on the **internal bench** (train on one specimen, test on the other two), never on the
-held-out run. A signal counts only if it beats random abstention **within each specimen** (otherwise it merely recognizes which specimen is easy).
+We judged reliability signals on the **internal bench** (train on one specimen, test on the other two). The main tests were written down first, but not every signal was preregistered, and the forest ambiguity was also checked once, descriptively, on the saved
+held-out rows. A signal counts only if it beats random abstention **within each specimen** (otherwise it merely recognizes which specimen is easy).
 More than 45 signals were tried (forest ambiguity, view and model disagreement, perturbation stability, edges, shape, correlation length, histogram,
-etch/dwell, out-of-distribution distance, calibration, two-tone separability and many more, by several AI assistants). **None passed.**
+etch/dwell, out-of-distribution distance, calibration, two-tone separability and many more, by several AI assistants). **None was validated.**
 """)
 code("""
 r = subprocess.run([sys.executable, "trabajo-3.19/diagnostico_decide.py"], capture_output=True, text=True, cwd=ROOT)
@@ -227,7 +227,7 @@ md("""
 - **n = 3 specimens, 12 fields.** The held-out result is not independent; all differences below a few pp are descriptive.
 - The cheap-view forest beats the training-mean constant (11.82 vs 14.26 pp) but follows the training specimens more than the image, and only 3 of 12 regions are within 5 pp.
 - The expensive view costs 25x for 0.69 pp, helping 6 regions and hurting the other 6.
-- **We did not find a validated signal for when to stop.** More than 45 preregistered signals failed; those that looked good recognized the specimen, not the measurement, or failed on new images.
+- **We did not find a validated signal for when to stop.** More than 45 signals were tried and none was validated; those that looked good recognized the specimen, not the measurement, or failed on new images.
 - Even perfect abstention would leave most accepted answers outside 5 pp, because the measurement itself is the bottleneck.
 - Physical insight: with a simple threshold, detector and voltage explain much of the error; with our forest, the per-specimen bias dominates and voltage does not help.
 
