@@ -112,7 +112,7 @@ e_des = np.mean([abs(t["oscuro"] + next(x[4] for x in rectas if x[0] == t["roi"]
 print(f"\nerror por trozo contando oscuros: {e_crudo:.1f} pp; si se conociera el desfase de cada imagen: {e_des:.1f} pp")
 
 # Gráfica resumen (recomendada por Fable y MiMo): el patrón y el desfase por imagen
-RARAS = {"AsCast_Detail_Nital": "surcos negros en los bordes", "Q980_0h_WC_Overview_Nital": "fondo moteado oscuro"}
+RARAS = {"AsCast_Detail_Nital": "black etch grooves at the borders", "Q980_0h_WC_Overview_Nital": "dark mottled matrix"}
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6.2), gridspec_kw={"width_ratios": [1.15, 1]})
 for esp, color in ESPEC.items():
     for ataque, forma in FORMA.items():
@@ -123,22 +123,22 @@ for esp, color in ESPEC.items():
                            facecolors="none" if rara else color, edgecolors=color if rara else "white",
                            label=None if rara else f"{esp} · {ataque}")
 a1.plot([0, 100], [0, 100], color="0.55", lw=1, ls="--")
-a1.text(12, 101, "hueco = " + RARAS["AsCast_Detail_Nital"], fontsize=8.5)
-a1.text(36, 1, "hueco = " + RARAS["Q980_0h_WC_Overview_Nital"], fontsize=8.5)
-a1.set_xlabel("píxeles oscuros en el trozo (%)"); a1.set_ylabel("carburo real (%)")
-a1.set_title("Más oscuro = más carburo (192 trozos)", fontsize=10); a1.set_ylim(-4, 108)
-a1.legend(fontsize=7.5, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.22))
+a1.text(12, 101, "hollow = " + RARAS["AsCast_Detail_Nital"], fontsize=8.5)
+a1.text(61, 9, "hollow = " + RARAS["Q980_0h_WC_Overview_Nital"], fontsize=8.5)
+a1.set_xlabel("dark pixels in the tile (%)"); a1.set_ylabel("true carbide (%)")
+a1.set_title("Darker = more carbide (192 tiles)", fontsize=10); a1.set_ylim(-4, 108)
+a1.legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(0.62, 0.93))
 for k, (r, _, _, _, des) in enumerate(sorted(rectas, key=lambda x: x[4])):
     esp = next(e for e in ESPEC if r.startswith(e))
     a2.scatter(des, k, s=60, c="none" if r in RARAS else ESPEC[esp], edgecolors=ESPEC[esp],
                marker=FORMA[r.rsplit("_", 1)[1]], linewidths=1.5)
     a2.text(-59, k, r.replace("_", " "), fontsize=8, va="center")
 a2.axvline(0, color="0.55", lw=1, ls="--"); a2.set_yticks([]); a2.set_xlim(-60, 55)
-a2.set_xlabel("desfase: carburo real − píxeles oscuros (pp)")
-a2.set_title("Pero cada imagen empieza en un sitio distinto (12 imágenes)", fontsize=10)
+a2.set_xlabel("offset: true carbide - dark pixels (pp)")
+a2.set_title("But every image starts from a different offset (12 images)", fontsize=10)
 for ax in (a1, a2):
     ax.grid(color="0.92", lw=0.6); ax.set_axisbelow(True)
     for lado in ("top", "right"):
         ax.spines[lado].set_visible(False)
-fig.suptitle("EXPLORATORIO (miramos con las máscaras): el problema es desde dónde se cuenta", fontsize=12)
+fig.suptitle("EXPLORATORY (reference masks were used to look): the problem is where to start counting", fontsize=12)
 fig.tight_layout(); fig.savefig(OUT / "resumen_patron.png", dpi=140); plt.close(fig)

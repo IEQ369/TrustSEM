@@ -21,10 +21,10 @@ alta = list(csv.DictReader((RES / "claude_code_r2_alta/filas.csv").open()))
 assert [f["roi"] for f in baja] == [f["roi"] for f in alta]
 eta = {(r["roi"], v): dec.dos_tonos(ds.image(r["roi"], v)) for r in ds.regions for v in ("bse_low", "bse_high")}
 
-print("== Prueba 1: la señal 'dos tonos' sobre B (BSE barata)")
+print("== Test 1: the 'two tones' signal on method B (cheap BSE view)")
 filas = [dict(f, risk=1 - eta[f["roi"], "bse_low"]) for f in baja]
 print(senal.informe(filas))
-print("== Referencia: la ambigüedad del bosque (riesgo que ya calculaba B)")
+print("== Reference: forest ambiguity (the risk B already computed)")
 print(senal.informe(baja))
 
 # curva error-cobertura (orden por riesgo dentro de cada entrenamiento) frente a abstención al azar
@@ -69,18 +69,18 @@ for s in range(len(azar)):
         ab[rng.choice(u, size=abst[g].sum(), replace=False)] = True
     azar[s] = np.where(su, err_a, err_b)[~ab].mean()
 p = np.mean(azar <= obs + 1e-9)
-print(f"\n== Política: aceptar directo {24 - subir.sum()}/24 · pedir otra vista {subir.sum()}/24 · abstenerse {abst.sum()}/24")
-print(f"cobertura {np.mean(~abst):.2f} · error aceptadas {obs:.2f} pp (B aceptando todo {err_b.mean():.2f}) · azar {azar.mean():.2f} (p={p:.3f})")
-print(f"paradas erróneas (>5 pp) entre aceptadas {np.mean(final[~abst] > 5):.2f} · coste medio {coste:,.0f} ({coste / coste_b.mean():.1f}x la barata)")
+print(f"\n== Policy: accept directly {24 - subir.sum()}/24 · request another view {subir.sum()}/24 · abstain {abst.sum()}/24")
+print(f"coverage {np.mean(~abst):.2f} · accepted error {obs:.2f} pp (B accepting everything {err_b.mean():.2f}) · random {azar.mean():.2f} (p={p:.3f})")
+print(f"wrong stops (>5 pp) among accepted {np.mean(final[~abst] > 5):.2f} · mean cost {coste:,.0f} ({coste / coste_b.mean():.1f}x the cheap view)")
 for s in sorted(especimenes):
     g = np.array([f["specimen"] == s for f in baja])
-    print(f"  {s:12s} vistas extra {subir[g].sum()}/8 · abstenciones {abst[g].sum()}/8 · error aceptadas "
-          + (f"{final[g & ~abst].mean():.2f}" if (g & ~abst).any() else "sin aceptadas"))
+    print(f"  {s:12s} extra views {subir[g].sum()}/8 · abstentions {abst[g].sum()}/8 · accepted error "
+          + (f"{final[g & ~abst].mean():.2f}" if (g & ~abst).any() else "none accepted"))
 with (RES / "decision_interno.csv").open("w", newline="") as fh:
-    w = csv.writer(fh); w.writerow(["roi", "entrena", "eta_baja", "decision", "error_pp"])
+    w = csv.writer(fh); w.writerow(["roi", "trained_on", "eta_low", "decision", "error_pp"])
     for i, f in enumerate(baja):
         w.writerow([f["roi"], entrenamiento(i), round(eta[f["roi"], "bse_low"], 4),
-                    "abstenerse" if abst[i] else "aceptar tras otra vista" if subir[i] else "aceptar", round(final[i], 3)])
+                    "abstain" if abst[i] else "accept after extra view" if subir[i] else "accept", round(final[i], 3)])
 ax.scatter([100 * np.mean(~abst)], [obs], s=130, marker="*", color="#eda100", zorder=4, label="programa: 3 decisiones")
 ax.set_xlabel("respuestas aceptadas (%)"); ax.set_ylabel("error de las aceptadas (pp)")
 ax.set_title("Error frente a cobertura (pruebas internas)", fontsize=11)

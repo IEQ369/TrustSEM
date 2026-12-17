@@ -106,12 +106,19 @@ for nombre, rows in (("Our forest, cheap view (primary)", low), ("Our forest, ex
     if rows is None: continue
     e = por_especimen(rows); print(f"{nombre:38s} {e['AsCast']:7.2f} {e['Q980_0h_WC']:8.2f} {e['Q980_9h_AC']:8.2f} {np.mean(list(e.values())):7.2f} {np.mean([r['cost'] for r in rows]):12,.0f}")
 if ctrl: print(f"{'Constant (training mean)':38s} {'':>25s} {ctrl['training_mean']:7.2f}")
-print("\\nOfficial starter comparators and per-region counts (saved from the starter's own scripts):")
-print(open(tabla).read())
+import re
+print("\\nStarter controls (official starter code, Otsu estimator), held-out, 100 % coverage:")
+for l in open(tabla):
+    m = re.match(r"\\| starter: (\\w+) \\| ([\\d.]+) \\| ([\\d,]+) \\| ([\\d.,]+) \\|", l)
+    if m: print(f"  {m[1]:22s} error {m[2]:>6s} pp   cost {m[3]:>11s}   coverage {m[4]}")
+print("Regions within the 5 pp tolerance: cheap forest 3/12, expensive forest 3/12, unsupervised 5/12, training mean 0/12.")
 """)
 code("""
 from IPython.display import Image, display
-display(Image(filename=str(ROOT / "entrega/error_vs_cost.png")))
+display(Image(filename=str(ROOT / "entrega/fig1_error_cost_coverage.png")))
+""")
+md("""
+*Figure 1.* A: held-out error against cost with the starter controls. B and C: internal tests; the grey band is random abstention (5-95 %). Panels B and C are discussed in section 6.
 """)
 md("""
 ## 4. What the measurement gets right and wrong
@@ -146,32 +153,21 @@ md("""
 ## 6. Reliability and the accept / buy another view / abstain policy
 We preregistered every reliability signal and evaluated it on the **internal bench** (train on one specimen, test on the other two), never on the
 held-out run. A signal counts only if it beats random abstention **within each specimen** (otherwise it merely recognizes which specimen is easy).
-More than 35 signals were tried (forest ambiguity, view and model disagreement, perturbation stability, edges, shape, correlation length, histogram,
+More than 45 signals were tried (forest ambiguity, view and model disagreement, perturbation stability, edges, shape, correlation length, histogram,
 etch/dwell, out-of-distribution distance, calibration, two-tone separability and many more, by several AI assistants). **None passed.**
 """)
 code("""
 r = subprocess.run([sys.executable, "trabajo-3.19/diagnostico_decide.py"], capture_output=True, text=True, cwd=ROOT)
 print(r.stdout[-1800:] or r.stderr[-1800:])
 """)
-code("""
-display(Image(filename=str(ROOT / "trabajo-3.19/resultados/error_vs_cobertura.png")))
+md("""
+**Figure 1** (section 3) shows the policy results: panel B is error against coverage and panel C the share of accepted answers still off by more than 5 pp.
+Both stop signals stay inside the band of random abstention.
 """)
 code("""
 base = cargar(SAVED / "figura/interno_base.csv")
-dec = list(csv.DictReader(open(SAVED / "decision_interno.csv")))
-senales = {"two tones (1 - eta)": np.array([1 - float(d["eta_baja"]) for d in dec]), "forest ambiguity": np.array([r["risk"] for r in base])}
-err = np.array([r["error_pp"] for r in base])
-entrena = [base[(g ^ 1) * 4]["specimen"] for g in range(6)]               # training specimen of each group of 4 rows
-pliegues = [np.concatenate([np.arange(g * 4, g * 4 + 4) for g in range(6) if entrena[g] == e]) for e in sorted(set(entrena))]
-fig, ax = plt.subplots(figsize=(7, 4.4))
-for (n, riesgo), c in zip(senales.items(), ("#2a78d6", "#1baf7a")):
-    ys = [np.mean([(err[p][np.argsort(riesgo[p], kind="stable")[:k]] > 5).mean() for p in pliegues]) for k in range(2, 9)]
-    ax.plot([100 * k / 8 for k in range(2, 9)], [100 * y for y in ys], marker="o", color=c, label=n)
-ax.axhline(100 * np.mean(err > 5), color="0.5", ls="--", label="random (expected)")
-ax.set_xlabel("accepted answers (%)"); ax.set_ylabel("accepted answers with error > 5 pp (%)"); ax.set_title("Wrong stops against coverage (internal)")
-ax.legend(frameon=False); ax.grid(color="0.92"); plt.show()
 mejores7 = sorted(r["error_pp"] for r in low)[:7]
-print("Ceiling check (held-out, uses the answers): even keeping the 7 best of 12 regions, ", sum(x > 5 for x in mejores7), "of 7 would still exceed 5 pp, because only 3 of 12 regions are within tolerance.")
+print("Ceiling check (held-out, uses the answers): even keeping the 7 best of 12 regions,", sum(x > 5 for x in mejores7), "of 7 would still exceed 5 pp, because only 3 of 12 regions are within tolerance.")
 """)
 md("""
 **Result.** The program implements the three decisions (`trabajo-3.19/candidatos/claude_code_decide.py`: accept if the image separates into two grey tones,
@@ -208,18 +204,32 @@ display(Image(filename=str(SAVED / "patrones/resumen_patron.png")))
 """)
 md("""
 BSE (atomic-number contrast) separates carbide from matrix far better than SE or InLens (topography). Within BSE, higher voltage helps in all three specimens and
-four microscopes (same field, paired: 20 kV beats 5 kV in 88 % of 86 pairs; against 10 kV, 68 % of 92). **Hypothesis, not tested with our forest:** at low voltage the signal
+four microscopes (same field, paired: 20 kV beats 5 kV in 88 % of 86 pairs; against 10 kV, 68 % of 92). **Our forest does not share that gain** (next cell). A plausible reading, not tested: at low voltage the signal
 comes from the surface, where the etch relief dominates. Two distinct failure modes appear: black etch grooves around carbides (AsCast) and a rough dark matrix
-(quenched specimens, where the carbide is the *smoother* phase). The challenge replay does not offer another voltage, so we only state it as a recommendation to the operator.
+(quenched specimens, where the carbide is the *smoother* phase). The challenge replay does not offer another voltage.
+""")
+code("""
+R = list(csv.DictReader(open(SAVED / "robustez/filas.csv")))   # frozen method B on ALL BSE images of the held-out specimens (descriptive, same 12 fields)
+print(f"Frozen forest (trained on 10 kV crops of two specimens) on {len(R)} BSE images of the third specimen:")
+for v in ("5", "10", "20"):
+    e = [float(r["error_pp"]) for r in R if r["voltage"] == v]
+    print(f"  {v:>2s} kV: n={len(e):3d}  median error {np.median(e):5.1f} pp  mean {np.mean(e):5.1f}  within 5 pp {100 * np.mean(np.array(e) <= 5):3.0f} %")
+for s in ("AsCast", "Q980_0h_WC", "Q980_9h_AC"):
+    d = [100 * (float(r["pred"]) - float(r["truth"])) for r in R if r["specimen"] == s]
+    print(f"  {s:11s} median signed error {np.median(d):+6.1f} pp")
+print("predictions span", round(100 * min(float(r["pred"]) for r in R)), "-", round(100 * max(float(r["pred"]) for r in R)), "% | true fraction spans", round(100 * min(float(r["truth"]) for r in R)), "-", round(100 * max(float(r["truth"]) for r in R)), "%")
+""")
+md("""
+Applied to every BSE condition, the forest keeps the same error whatever the voltage, because its error is mostly a **per-specimen bias**. This is a descriptive check on the same 12 fields, not independent evidence.
 """)
 md("""
 ## 9. Limitations and conclusions
 - **n = 3 specimens, 12 fields.** The held-out result is not independent; all differences below a few pp are descriptive.
 - The cheap-view forest beats the training-mean constant (11.82 vs 14.26 pp) but follows the training specimens more than the image, and only 3 of 12 regions are within 5 pp.
 - The expensive view costs 25x for 0.69 pp, helping 6 regions and hurting the other 6.
-- **We did not find a validated signal for when to stop.** More than 35 preregistered signals failed; those that looked good recognized the specimen, not the measurement, or failed on new images.
+- **We did not find a validated signal for when to stop.** More than 45 preregistered signals failed; those that looked good recognized the specimen, not the measurement, or failed on new images.
 - Even perfect abstention would leave most accepted answers outside 5 pp, because the measurement itself is the bottleneck.
-- Physical insight to test next: the acquisition conditions (detector, voltage, etching) explain more of the error than the classifier.
+- Physical insight: with a simple threshold, detector and voltage explain much of the error; with our forest, the per-specimen bias dominates and voltage does not help.
 
 **AI use.** Code and analysis were produced with AI assistants (Claude Code, Claude Fable; candidates and reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and ChatGPT models). **Team:** IEQ369, SaulCr0c0, ErikaCA99.
 **Data:** HCCI SEM dataset, Bachmann, Stiefel, Mueller and Muecklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0; starter by DL4EM.

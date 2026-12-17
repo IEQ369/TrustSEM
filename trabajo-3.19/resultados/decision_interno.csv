@@ -1,25 +1,25 @@
-roi,entrena,eta_baja,decision,error_pp
-Q980_0h_WC_Detail_Nital,Q980_9h_AC,0.7274,aceptar,14.882
-Q980_0h_WC_Detail_Vilella,Q980_9h_AC,0.7676,aceptar,12.725
-Q980_0h_WC_Overview_Nital,Q980_9h_AC,0.6812,abstenerse,2.882
-Q980_0h_WC_Overview_Vilella,Q980_9h_AC,0.7296,aceptar,0.071
-Q980_9h_AC_Detail_Nital,Q980_0h_WC,0.7237,abstenerse,2.565
-Q980_9h_AC_Detail_Vilella,Q980_0h_WC,0.7025,abstenerse,8.296
-Q980_9h_AC_Overview_Nital,Q980_0h_WC,0.6999,aceptar tras otra vista,4.292
-Q980_9h_AC_Overview_Vilella,Q980_0h_WC,0.7005,abstenerse,1.522
-AsCast_Detail_Nital,Q980_9h_AC,0.7749,aceptar,36.245
-AsCast_Detail_Vilella,Q980_9h_AC,0.7252,aceptar,18.837
-AsCast_Overview_Nital,Q980_9h_AC,0.7254,aceptar,14.497
-AsCast_Overview_Vilella,Q980_9h_AC,0.771,aceptar,6.152
-Q980_9h_AC_Detail_Nital,AsCast,0.7237,abstenerse,17.293
-Q980_9h_AC_Detail_Vilella,AsCast,0.7025,abstenerse,25.803
-Q980_9h_AC_Overview_Nital,AsCast,0.6999,aceptar tras otra vista,24.141
-Q980_9h_AC_Overview_Vilella,AsCast,0.7005,abstenerse,20.895
-AsCast_Detail_Nital,Q980_0h_WC,0.7749,aceptar,31.487
-AsCast_Detail_Vilella,Q980_0h_WC,0.7252,abstenerse,6.562
-AsCast_Overview_Nital,Q980_0h_WC,0.7254,aceptar tras otra vista,11.125
-AsCast_Overview_Vilella,Q980_0h_WC,0.771,aceptar,6.113
-Q980_0h_WC_Detail_Nital,AsCast,0.7274,abstenerse,3.857
-Q980_0h_WC_Detail_Vilella,AsCast,0.7676,aceptar,5.829
-Q980_0h_WC_Overview_Nital,AsCast,0.6812,abstenerse,21.588
-Q980_0h_WC_Overview_Vilella,AsCast,0.7296,abstenerse,14.201
+roi,trained_on,eta_low,decision,error_pp
+Q980_0h_WC_Detail_Nital,Q980_9h_AC,0.7274,accept,14.882
+Q980_0h_WC_Detail_Vilella,Q980_9h_AC,0.7676,accept,12.725
+Q980_0h_WC_Overview_Nital,Q980_9h_AC,0.6812,abstain,2.882
+Q980_0h_WC_Overview_Vilella,Q980_9h_AC,0.7296,accept,0.071
+Q980_9h_AC_Detail_Nital,Q980_0h_WC,0.7237,abstain,2.565
+Q980_9h_AC_Detail_Vilella,Q980_0h_WC,0.7025,abstain,8.296
+Q980_9h_AC_Overview_Nital,Q980_0h_WC,0.6999,accept after extra view,4.292
+Q980_9h_AC_Overview_Vilella,Q980_0h_WC,0.7005,abstain,1.522
+AsCast_Detail_Nital,Q980_9h_AC,0.7749,accept,36.245
+AsCast_Detail_Vilella,Q980_9h_AC,0.7252,accept,18.837
+AsCast_Overview_Nital,Q980_9h_AC,0.7254,accept,14.497
+AsCast_Overview_Vilella,Q980_9h_AC,0.771,accept,6.152
+Q980_9h_AC_Detail_Nital,AsCast,0.7237,abstain,17.293
+Q980_9h_AC_Detail_Vilella,AsCast,0.7025,abstain,25.803
+Q980_9h_AC_Overview_Nital,AsCast,0.6999,accept after extra view,24.141
+Q980_9h_AC_Overview_Vilella,AsCast,0.7005,abstain,20.895
+AsCast_Detail_Nital,Q980_0h_WC,0.7749,accept,31.487
+AsCast_Detail_Vilella,Q980_0h_WC,0.7252,abstain,6.562
+AsCast_Overview_Nital,Q980_0h_WC,0.7254,accept after extra view,11.125
+AsCast_Overview_Vilella,Q980_0h_WC,0.771,accept,6.113
+Q980_0h_WC_Detail_Nital,AsCast,0.7274,abstain,3.857
+Q980_0h_WC_Detail_Vilella,AsCast,0.7676,accept,5.829
+Q980_0h_WC_Overview_Nital,AsCast,0.6812,abstain,21.588
+Q980_0h_WC_Overview_Vilella,AsCast,0.7296,abstain,14.201

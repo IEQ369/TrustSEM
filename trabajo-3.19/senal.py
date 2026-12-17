@@ -21,17 +21,17 @@ def movimiento(filas):
         v = np.array([float(f["verdad"]) for f in filas[i:i + 4]])
         disp.append(p.std() / v.std() if v.std() else 0.0)
         corr.append(float(np.corrcoef(p, v)[0, 1]) if p.std() and v.std() else 0.0)
-    return (f"predicción frente a verdad por grupo: dispersión {np.mean(disp):.2f} (base 0,20), "
-            f"correlación media {np.mean(corr):+.2f} (base +0,25)")
+    return (f"prediction vs truth per group: spread {np.mean(disp):.2f} (base 0.20), "
+            f"mean correlation {np.mean(corr):+.2f} (base +0.25)")
 
 
 def informe(filas):
     if len(filas) != 24:
-        return f"riesgo: sin evaluar (se esperan 24 filas internas, hay {len(filas)})"
+        return f"risk: not evaluated (24 internal rows expected, got {len(filas)})"
     riesgo = np.array([float(f["risk"]) for f in filas])
     error = np.array([float(f["error_pp"]) for f in filas])
     if not np.isfinite(riesgo).all() or np.ptp(riesgo) == 0:
-        return "riesgo: sin señal (constante o ausente)"
+        return "risk: no signal (constant or missing)"
     # El banco da grupos de 4 (una muestra de prueba); dos grupos seguidos comparten la muestra excluida.
     grupos = [list(range(i, i + 4)) for i in range(0, 24, 4)]
     por_entrenamiento = {}
@@ -53,9 +53,9 @@ def informe(filas):
     p2, p5 = np.mean(azar <= obs + 1e-9), np.mean(dentro <= obs + 1e-9)
     from scipy.stats import spearmanr
     rho = [spearmanr(riesgo[g], error[g]).statistic if np.ptp(riesgo[g]) and np.ptp(error[g]) else 0.0 for g in grupos]
-    return (f"riesgo-error por grupo (Spearman): {' '.join(f'{x:+.2f}' for x in rho)}\n"
-            f"riesgo, abstenerse al 50 %: aceptadas {obs:.2f} pp (todas {error.mean():.2f})\n"
-            f"  P2 frente a azar {azar.mean():.2f} (p={p2:.3f}) | P5 mezclando dentro de la muestra {dentro.mean():.2f} (p={p5:.3f})")
+    return (f"risk-error Spearman per group: {' '.join(f'{x:+.2f}' for x in rho)}\n"
+            f"risk, abstaining on the riskier 50 %: accepted {obs:.2f} pp (all {error.mean():.2f})\n"
+            f"  P2 vs random {azar.mean():.2f} (p={p2:.3f}) | P5 shuffling within specimen {dentro.mean():.2f} (p={p5:.3f})")
 
 
 if __name__ == "__main__":

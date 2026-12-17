@@ -80,3 +80,9 @@ Aceptar solo por ese dato (quitar Nital) da 11,73 pp, mejor que cualquier señal
 - AsCast con IoU<0,25 (26 imágenes): campos Detail; las 10 miradas tienen surcos negros alrededor del carburo (misma causa).
 - Sin máscara, en BSE: "dos tonos" (eta de Otsu) va con menos error (rho -0,51; 5/6 grupos). Sin probar contra el bosque.
 - Fable: el -0,82 fondo-oscuro/IoU es casi circular; no contarlo. Consultas en notas/consultas/FISICA-*.md.
+
+## Cierre del 16 dic (noche)
+- Las IAs en copias aisladas (Fable 5 ideas, MiMo 8+10, DeepSeek 9): ninguna pasó, salvo la dispersión entre árboles de MiMo (interno: 3 de 4 semillas con P5 < 0,05).
+  Confirmación preregistrada en 24 imágenes nuevas: ganancia -0,02 pp, p = 0,53. NO se confirma. Más de 45 ideas en total.
+- Prueba con todas las imágenes BSE del dataset (277 por muestra retenida, mismos 12 campos): el error del bosque no baja con el voltaje
+  (5/10/20 kV: 12,1/11,5/12,7 pp); manda el sesgo por muestra (AsCast -12, Q980_0h +4, Q980_9h +15 pp). Contar píxeles oscuros sí mejora con el voltaje.
