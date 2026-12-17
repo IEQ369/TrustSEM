@@ -1,16 +1,17 @@
-# Preregistro: U-Net pequeño con aumentos de apariencia (17 dic ~02:00, ANTES de ejecutar)
+# Written protocol (preregistration): small U-Net with appearance augmentations (17 Dec ~02:00, BEFORE running)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-**Hipótesis:** el bosque por píxel falla al cambiar de muestra porque aprende "el nivel" de la muestra de entrenamiento. Un U-Net pequeño ve la FORMA (bloques grandes frente a motas finas)
-y, entrenado con aumentos que cambian brillo, contraste y ruido, debería depender menos del nivel de gris de cada muestra. La literatura lo usa con pocos datos pero partiendo las
-imágenes al azar (las teselas de prueba vienen de las mismas imágenes); aquí se prueba entre muestras.
+**Hypothesis:** the per-pixel random forest fails on changing specimen because it learns "the level" of the training specimen. A small U-Net sees the SHAPE (large blocks versus fine specks)
+and, trained with augmentations that change brightness, contrast and noise, should depend less on the gray level of each specimen. The literature uses it with little data but splitting the
+images at random (the test tiles come from the same images); here it is tested across specimens.
 
-**Una sola configuración (U1):** vista bse_low; imagen normalizada 1-99 (`normalize`); U-Net de 4 niveles (16-32-64-128 canales, bottleneck 128, norma por lotes);
-recortes aleatorios de 192x192, lotes de 12, 1500 pasos, Adam lr 2e-3 con coseno, pérdida BCE + Dice; aumentos: giros y rotaciones de 90 grados, gamma [0,7-1,4],
-contraste [0,8-1,25], brillo +-0,12, ruido gaussiano sigma 0,03. Semilla 12345. Fracción = media de (p > 0,5) sobre la imagen completa. Solo bse_low, solo banco interno.
-**Cuenta como mejora** si MAE interno <= 12,96 (B = 13,96) y ninguna muestra empeora más de 2 pp respecto a B. Si cumple, se repite con semillas 1, 2 y 3.
-No se ajustan pasos, tamaños ni aumentos después de ver el resultado. Sin datos de prueba en el entrenamiento. El método entregado sigue siendo B.
+**One single configuration (U1):** view bse_low; image normalized 1-99 (`normalize`); U-Net of 4 levels (16-32-64-128 channels, bottleneck 128, batch norm);
+random crops of 192x192, batches of 12, 1500 steps, Adam lr 2e-3 with cosine, loss BCE + Dice; augmentations: flips and rotations of 90 degrees, gamma [0.7-1.4],
+contrast [0.8-1.25], brightness +-0.12, Gaussian noise sigma 0.03. Seed 12345. Fraction = mean of (p > 0.5) over the complete image. Only bse_low, only internal bench.
+**Counts as an improvement** if internal MAE <= 12.96 (B = 13.96) and no specimen worsens by more than 2 pp with respect to B. If it complies, it is repeated with seeds 1, 2 and 3.
+Steps, sizes and augmentations are not adjusted after seeing the result. No test data in the training. The delivered method remains B.
 
-## Resultado (17 dic ~02:25): NO cumple la regla
-MAE interno **12,95** (B 13,96; límite 12,96): cumple por 0,01. Por muestra: AsCast **21,31** (B 15,95: **+5,36**), Q980_0h 8,00 (B 10,53), Q980_9h 9,53 (B 15,41).
-Falla el criterio "ninguna muestra peor que +2". 596 s, 0,61 GB de GPU. No se repite con otras semillas. El patrón coincide con el del filtro por objetos:
-los métodos que miran forma arreglan las templadas (matriz con motas) y empeoran AsCast (carburos grises medios y surcos).
+## Result (17 Dec ~02:25): does NOT meet the rule
+Internal MAE **12.95** (B 13.96; limit 12.96): it meets it by 0.01. Per specimen: AsCast **21.31** (B 15.95: **+5.36**), Q980_0h 8.00 (B 10.53), Q980_9h 9.53 (B 15.41).
+It fails the criterion "no specimen worse than +2". 596 s, 0.61 GB of GPU. It is not repeated with other seeds. The pattern coincides with that of the filter by objects:
+the methods that look at shape fix the quenched ones (matrix with specks) and worsen AsCast (mid-gray carbides and grooves).

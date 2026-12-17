@@ -1,25 +1,26 @@
-# Preregistro (2026-12-16, escrito ANTES de ejecutar nada de esto)
+# Written protocol (preregistration) (2026-12-16, written BEFORE running any of this)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-## A. Diagnóstico IoU de B (medición, no elige modelo)
-- B = bosque de `claude_code_r2.py` sin datos extra (EXTRA=0), semilla 12345, frontera 0,5.
-- Regímenes: INTRA (mismo espécimen, deja una región entera fuera) y CRUZADO (entrena 1 espécimen, evalúa los otros 2; igual que el banco interno).
-- Métricas por región: IoU, fracción predicha-real (con signo), error en frontera (<=3 px) y en cuerpo.
-- Lectura: intra alto y cruzado bajo -> transferencia/prior; ambos bajos -> la imagen BSE no basta.
-- Referencia trivial: "todo carburo" tiene IoU = fracción real.
+## A. IoU diagnosis of B (measurement, does not choose a model)
+- B = random forest of `claude_code_r2.py` without extra data (EXTRA=0), seed 12345, decision boundary 0.5.
+- Regimes: INTRA (same specimen, leaves one whole region out) and CROSS (trains on 1 specimen, evaluates the other 2; same as the internal bench).
+- Metrics per region: IoU, predicted-real fraction (signed), error at the boundary (<=3 px) and in the body.
+- Reading: intra high and cross low -> transfer/prior; both low -> the BSE image is not enough.
+- Trivial reference: "all carbide" has IoU = real fraction.
 
-## B. Experimento SE+BSE (un solo cambio sobre B)
-- Cambio: el mismo bosque con los rasgos de `bse_low` y `se_low` concatenados. Cuesta las dos vistas.
-- UNA ejecución del banco interno, semilla 12345.
-- Éxito: MAE(todas) <= 13,5 pp (B bse_low = 14,00 ± 0,07 entre semillas).
-- Si > 13,5: refutado, no se prueban variantes para rescatarlo.
-- Secundarias (descriptivas): sesgo con signo por espécimen; comparación con B bse_high (13,20) al coste de cada uno.
-- Límite: con 24 filas y 3 especímenes, diferencias de 0,5 pp pueden ser ruido.
+## B. SE+BSE experiment (one single change on B)
+- Change: the same random forest with the features of `bse_low` and `se_low` concatenated. It costs both views.
+- ONE run of the internal bench, seed 12345.
+- Success: MAE(all) <= 13.5 pp (B bse_low = 14.00 ± 0.07 across seeds).
+- If > 13.5: refuted, no variants are tried to rescue it.
+- Secondary (descriptive): signed bias per specimen; comparison with B bse_high (13.20) at the cost of each one.
+- Limit: with 24 rows and 3 specimens, differences of 0.5 pp may be noise.
 
-## Resultados A y B (2026-12-16)
-- IoU B bse_low: intra 0,686 (|err| 7,2 pp) vs cruzado 0,586 (14,0 pp). bse_high: 0,731 (5,5) vs 0,617 (13,2) -> el problema principal es la TRANSFERENCIA/prior.
-- SE+BSE: 14,81 pp > 13,5 -> REFUTADO. No se prueban variantes.
+## Results A and B (2026-12-16)
+- IoU B bse_low: intra 0.686 (|err| 7.2 pp) vs cross 0.586 (14.0 pp). bse_high: 0.731 (5.5) vs 0.617 (13.2) -> the main problem is the TRANSFER/prior.
+- SE+BSE: 14.81 pp > 13.5 -> REFUTED. No variants are tried.
 
-## C. E2: corrección de prevalencia sin etiquetas (Saerens EM) — escrito ANTES de ejecutarlo
-- Sobre B bse_low (EXTRA=0, semilla 12345). Probabilidades OOB del bosque calibradas con regresión isotónica (clases re-ponderadas a 50/50).
-- En cada imagen de prueba: EM desde pi=0,5 (tol 1e-6, máx 500); fracción = pi. Sin hiperparámetros ajustables. UNA ejecución.
-- Refutación: MAE(todas) > 13,5, o el promedio de |sesgo por espécimen| no baja >= 30 % (de 11,66 a <= 8,16).
+## C. E2: prevalence correction without labels (Saerens EM) — written BEFORE running it
+- On B bse_low (EXTRA=0, seed 12345). OOB probabilities of the random forest calibrated with isotonic regression (classes re-weighted to 50/50).
+- On each test image: EM from pi=0.5 (tol 1e-6, max 500); fraction = pi. No adjustable hyperparameters. ONE run.
+- Refutation: MAE(all) > 13.5, or the average of |bias per specimen| does not drop >= 30 % (from 11.66 to <= 8.16).

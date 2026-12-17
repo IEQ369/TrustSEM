@@ -1,3 +1,4 @@
 
-## CIERRE FORMAL DE O1 (17 dic 2026 ~14:50)
-La evaluación apartada de O1 se propuso («una vez») y **nunca se ejecutó**. Queda cerrada: no se ejecutará. Motivos: (1) Fable mostró que el «empeora AsCast» de O1 era el signo del sesgo de B (O1 quita área donde B ya se quedaba corto); (2) el filtro por objetos forma parte de N1 (sobre una base sin sesgo ayuda a las tres muestras: 5,33/8,20/5,25 → 4,18/6,73/3,65); (3) la prueba apartada solo se usa una vez y no se gasta en un candidato superado. Estado: *superado, no evaluado en EXT*.
+## FORMAL CLOSURE OF O1 (17 Dec 2026 ~14:50)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
+The held-out evaluation of O1 was proposed («once») and **was never run**. It is closed: it will not be run. Reasons: (1) Fable showed that O1's «worsens AsCast» was the sign of B's bias (O1 removes area where B was already falling short); (2) the filter by objects is part of N1 (on a base without bias it helps the three specimens: 5.33/8.20/5.25 → 4.18/6.73/3.65); (3) the held-out evaluation is used only once and is not spent on a superseded candidate. Status: *superseded, not evaluated on EXT*.

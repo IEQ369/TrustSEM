@@ -1,49 +1,51 @@
-# Árbol común: lo que ya se recorrió (banco interno, menor es mejor; controles: media 15,36 · siempre alta 14,41)
-Lo mantiene el coordinador. Se puede volver a cualquier nodo, pero con un cambio DISTINTO.
+# Common tree: what has already been explored (internal bench, lower is better; controls: mean 15.36 · always high 14.41)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers and statuses are unchanged.
+
+Maintained by the coordinator. Any node can be revisited, but with a DIFFERENT change.
 
 ```
-raíz: medir la fracción de carburo y saber cuándo no fiarse
-├── A. medir mejor
-│   ├── A1 umbrales (Otsu y ajustado) .................. cerrada: no supera a la media
-│   ├── A2 random forest por píxel, rasgos por rango ... VIVA: 13,96 (mejor base; IoU dentro 0,69, entre muestras 0,59)
-│   │   ├── A2.1 más datos de otros microscopios ....... 15,01 y 14,53: empeora
-│   │   ├── A2.2 SE + BSE como rasgos .................. 14,81
-│   │   ├── A2.3 corregir la proporción (EM) ........... 17,46
-│   │   ├── A2.4 mezclar con la media .................. 14,66
-│   │   ├── A2.5 vista cara ............................ 13,20 (25x)
-│   │   ├── A2.6 corte de probabilidad fijo aprendido .. 22,14 (el mejor corte depende de la muestra; techo 6,0)
-│   │   ├── A2.7 sin normalización por rango ........... 19,06: las predicciones se mueven (dispersión 1,14) pero mal
-│   │   ├── A2.8 afín centrado en la moda, sin rango ... 28,95
-│   │   ├── A2.9 rango calculado en entrenamiento ...... 18,86
-│   │   ├── A2.10 mediana 3x3 antes de los rasgos ...... 13,71 (correlación por región baja a +0,09)
-│   │   ├── A2.11 rango + 8 rasgos globales del histograma ... VIVA: 13,34-13,99 (4 semillas); dispersión 0,40; corr +0,60; AsCast 20
-│   │   └── A2.12 rango + rasgos locales sin rango ..... VIVA: 12,54-13,19 (4 semillas); dispersión 0,39; corr +0,55; AsCast 19-21
-│   │   └── A2.13 A2.11 + A2.12 juntas ................ 12,74 (4 semillas); AsCast 19,8: no se adopta. Ver PROTOCOL-UNION.md
-│   ├── A3 agrupar píxeles sin etiquetas (GMM) ......... 12,01, frágil: casi no sigue las regiones dentro de cada muestra
-│   └── A4 regresión desde el histograma ............... 15,29 en su mejor variante
-├── B. saber cuándo dudar
-│   ├── B1 estabilidad / desacuerdo de umbrales, ruido, contraste, ridge ... cerrada: no ordena el error
-│   ├── B2 ambigüedad del bosque ....................... con vista cara P2 pasa, P5 no (p 0,25): reconoce la muestra
-│   ├── B3 desacuerdo vista barata / cara .............. al 50 %: 13,88 (azar 13,19)
-│   ├── B4 perturbar la imagen (ruido y 1 px) .......... P2 p 0,009 / 0,014 / 0,573 / 0,017: no estable
-│   ├── B5 bordes predichos frente a gradiente ......... al 50 %: 18,06 (azar 13,96)
-│   ├── B6 longitud de correlación de la imagen ........ al 50 %: 16,92
-│   └── B7 forma y tamaño de manchas predichas ......... P2 p 0,15; P5 p 0,48
-│   B8 desacuerdo entre base y modelo con rasgos sin rango ... P5 p 0,31: no
-│   B9 ambigüedad de la unión A2.13 en imágenes nuevas (5 y 20 kV) ... ganancia 0,90, p 0,22: NO se confirma
-└── C. cuándo pedir
-    ├── C1 puerta por ambigüedad ....................... 13,44 frente a 13,51 al azar: no
-    ├── C2 puerta por estabilidad ...................... no supera al azar
-    └── C3 SE como señal de desacuerdo con umbrales .... no (SE sola: 23-31 pp)
+root: measure the carbide fraction and know when not to trust it
+├── A. measure better
+│   ├── A1 thresholds (Otsu and tuned) ................. closed: does not beat the mean
+│   ├── A2 per-pixel random forest, rank features ...... ALIVE: 13.96 (best base; IoU within 0.69, between specimens 0.59)
+│   │   ├── A2.1 more data from other microscopes ...... 15.01 and 14.53: gets worse
+│   │   ├── A2.2 SE + BSE as features .................. 14.81
+│   │   ├── A2.3 correcting the proportion (EM) ........ 17.46
+│   │   ├── A2.4 blending with the mean ................ 14.66
+│   │   ├── A2.5 expensive view ........................ 13.20 (25x)
+│   │   ├── A2.6 fixed learned probability cut-off ..... 22.14 (the best cut-off depends on the specimen; ceiling 6.0)
+│   │   ├── A2.7 without rank normalization ............ 19.06: the predictions move (spread 1.14) but wrongly
+│   │   ├── A2.8 affine centred on the mode, no rank ... 28.95
+│   │   ├── A2.9 rank computed on training ............. 18.86
+│   │   ├── A2.10 3x3 median before the features ....... 13.71 (correlation by region drops to +0.09)
+│   │   ├── A2.11 rank + 8 global histogram features ... ALIVE: 13.34-13.99 (4 seeds); spread 0.40; corr +0.60; AsCast 20
+│   │   └── A2.12 rank + local features without rank ... ALIVE: 12.54-13.19 (4 seeds); spread 0.39; corr +0.55; AsCast 19-21
+│   │   └── A2.13 A2.11 + A2.12 together ............... 12.74 (4 seeds); AsCast 19.8: not adopted. See PROTOCOL-UNION.md
+│   ├── A3 clustering pixels without labels (GMM) ...... 12.01, fragile: it hardly follows the regions within each specimen
+│   └── A4 regression from the histogram ............... 15.29 in its best variant
+├── B. knowing when to doubt
+│   ├── B1 stability / disagreement of thresholds, noise, contrast, ridge ... closed: does not rank the error
+│   ├── B2 ambiguity of the random forest .............. with expensive view P2 passes, P5 does not (p 0.25): it recognises the specimen
+│   ├── B3 cheap / expensive view disagreement ......... at 50 %: 13.88 (chance 13.19)
+│   ├── B4 perturbing the image (noise and 1 px) ....... P2 p 0.009 / 0.014 / 0.573 / 0.017: not stable
+│   ├── B5 predicted edges versus gradient ............. at 50 %: 18.06 (chance 13.96)
+│   ├── B6 correlation length of the image ............. at 50 %: 16.92
+│   └── B7 shape and size of predicted blobs ........... P2 p 0.15; P5 p 0.48
+│   B8 disagreement between the base and the model with features without rank ... P5 p 0.31: no
+│   B9 ambiguity of the union A2.13 on new images (5 and 20 kV) ... gain 0.90, p 0.22: NOT confirmed
+└── C. when to request
+    ├── C1 gate by ambiguity ........................... 13.44 versus 13.51 by chance: no
+    ├── C2 gate by stability ........................... does not beat chance
+    └── C3 SE as disagreement signal with thresholds ... no (SE alone: 23-31 pp)
 ```
 
-Sin explorar (ejemplos, no obligatorios): juntar A2.11 y A2.12; qué le pasa a AsCast en ellas; separar el efecto del dwell (Nital 0,3 µs, Vilella 0,5 µs: ataque y dwell van juntos; aceptar solo Vilella da 11,73); señal de borde entre fases (ancho de la zona dudosa, islas pequeñas);
-acuerdo entre vista barata y cara con el mismo modelo; estabilidad ante perturbar la imagen; forma de los carburos
-predichos (tamaño, alargamiento) frente a la de entrenamiento; tratar Nital y Vilella por separado; error de falsos
-positivos frente a falsos negativos en las muestras de entrenamiento.
+Unexplored (examples, not mandatory): joining A2.11 and A2.12; what happens to AsCast in them; separating the effect of the dwell (Nital 0.3 µs, Vilella 0.5 µs: etch and dwell go together; accepting only Vilella gives 11.73); edge signal between phases (width of the doubtful zone, small islands);
+agreement between cheap and expensive view with the same model; stability under perturbing the image; shape of the predicted
+carbides (size, elongation) versus that of training; treating Nital and Vilella separately; error of false
+positives versus false negatives in the training specimens.
 
-## Árbol completo (ronda 4, 16 dic ~18:25): las 3 ramas cerradas por su regla, sin hallazgo
-- A: mimo mezcla Otsu 50/50 13,27 (no llega) · gpt sin class_weight 15,42 · gpt media de probabilidades 15,53.
-- B: deepseek desacuerdo p=0,31 · nvidia separación de histograma p=0,54 · nvidia dwell p=0,14.
-- C: deepseek ruido 13,11 y valle 13,18 (solo reconocen la muestra) · sonnet recta de ruido 13,97 · clase de dwell 13,74.
-- Sin probar (salió de `patrones.py`): quitar surcos negros antes del umbral; usar lisura además del gris.
+## Complete tree (round 4, 16 Dec ~18:25): the 3 branches closed by their rule, with no finding
+- A: mimo Otsu blend 50/50 13.27 (it falls short) · gpt without class_weight 15.42 · gpt mean of probabilities 15.53.
+- B: deepseek disagreement p=0.31 · nvidia histogram separation p=0.54 · nvidia dwell p=0.14.
+- C: deepseek noise 13.11 and valley 13.18 (they only recognise the specimen) · sonnet noise line 13.97 · dwell class 13.74.
+- Untested (came out of `patrones.py`): removing black grooves before the threshold; using smoothness in addition to the grey level.

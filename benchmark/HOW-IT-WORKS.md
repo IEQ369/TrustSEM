@@ -1,46 +1,47 @@
-# Cómo funciona el programa (para explicarlo al equipo)
+# How the program works (to explain it to the team)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers and statuses are unchanged.
 
-## La idea en una frase
-Le enseñamos a la computadora, píxel por píxel, cómo se ve un carburo; después mira una foto nueva, marca los píxeles
-que le parecen carburo y cuenta qué porcentaje son.
+## The idea in one sentence
+We teach the computer, pixel by pixel, what a carbide looks like; afterwards it looks at a new photo, marks the pixels
+that look like carbide to it and counts what percentage they are.
 
-## Los pasos (`candidates/claude_code_r2.py`)
-| Paso | Función | Qué hace |
+## The steps (`candidates/claude_code_r2.py`)
+| Step | Function | What it does |
 |---|---|---|
-| 1. Emparejar brillo | `normalize` (del starter) | Estira los grises de cada foto para que todas vayan de oscuro a claro |
-| 2. Describir cada píxel | `_rasgos` | 14 números por píxel (ver abajo) |
-| 3. Quedarse con la posición | `_rango01` | Cambia cada número por su puesto dentro de su foto (*rank normalization*) |
-| 4. Aprender | `Metodo.fit` | Toma 8000 píxeles por foto de entrenamiento, con su respuesta, y entrena el *random forest* |
-| 5. Medir | `Metodo.decidir` | Pregunta al bosque por 100 000 píxeles; fracción = los que pasan de 0,5 |
-| 6. Riesgo | dentro de `decidir` | Promedio de 4·p·(1−p): alto si el bosque duda |
+| 1. Match brightness | `normalize` (from the starter) | Stretches the greys of each photo so that all of them go from dark to light |
+| 2. Describe each pixel | `_rasgos` | 14 numbers per pixel (see below) |
+| 3. Keep the position | `_rango01` | Replaces each number with its rank within its photo (*rank normalization*) |
+| 4. Learn | `Metodo.fit` | Takes 8000 pixels per training photo, with their answer, and trains the *random forest* |
+| 5. Measure | `Metodo.decidir` | Asks the random forest about 100 000 pixels; fraction = those that go above 0.5 |
+| 6. Risk | inside `decidir` | Average of 4·p·(1−p): high if the random forest is in doubt |
 
-**Los 14 números:** el gris; el gris suavizado a 4 tamaños; la fuerza de los bordes a 2 tamaños; 3 medidas de curvatura;
-el detalle fino; cuánto varía el vecindario (2 tamaños); y la diferencia entre el más claro y el más oscuro de un cuadrito.
+**The 14 numbers:** the grey level; the grey level smoothed at 4 sizes; the strength of the edges at 2 sizes; 3 measures of curvature;
+the fine detail; how much the neighbourhood varies (2 sizes); and the difference between the lightest and the darkest in a small square.
 
-**Random forest:** 120 árboles de preguntas de sí/no ("¿este píxel es de los más oscuros de su foto?"). Cada árbol vota.
+**Random forest:** 120 trees of yes/no questions ("is this pixel among the darkest in its photo?"). Each tree votes.
 
-## El banco de pruebas (`harness.py`), para no hacer trampa
-- `VistaEntrenamiento`: el método solo puede ver las respuestas de las muestras de entrenamiento.
-- `correr_candidato`: a la foto de prueba le borra el nombre y le anota el coste de cada imagen que pide.
-- `controles`: calcula las referencias (media, siempre barata, siempre cara, azar).
-- `evaluar`: modo **interno** (entrena 1 muestra, prueba 2; para experimentar) y **externo** (entrena 2, prueba 1; una vez).
+## The test bench (`harness.py`), so as not to cheat
+- `VistaEntrenamiento`: the method can only see the answers of the training specimens.
+- `correr_candidato`: it erases the name from the test photo and records the cost of each image the method requests.
+- `controles`: computes the references (mean, always cheap, always expensive, chance).
+- `evaluar`: **internal** mode (trains on 1 specimen, tests on 2; for experimenting) and **held-out** mode (trains on 2, tests on 1; once).
 
-## Otras piezas
-- `senal.py`: ¿la predicción se mueve con la foto?, ¿el riesgo sirve para abstenerse? (P2 frente a azar; P5 dentro de cada muestra)
-- `datos_extra.py`: permite usar el dataset completo, solo de las muestras de entrenamiento.
-- `caja.sh`: encierra el código de las otras IAs (sin internet, memoria limitada).
-- `reproducir.py`, `figura_prediccion.py`: tablas y figuras.
-- `patrones.py`, `fisica.py`, `fisica_graficas.py`: exploración con gráficas (miran las respuestas; no son resultados).
+## Other pieces
+- `senal.py`: does the prediction move with the photo?, is the risk useful for abstaining? (P2 versus chance; P5 within each specimen)
+- `datos_extra.py`: allows using the full dataset, only from the training specimens.
+- `caja.sh`: encloses the code of the other AIs (no internet, limited memory).
+- `reproducir.py`, `figura_prediccion.py`: tables and figures.
+- `patrones.py`, `fisica.py`, `fisica_graficas.py`: exploration with plots (they look at the answers; they are not results).
 
-## Qué se fue añadiendo, en orden
-1. **Starter del reto:** un umbral de gris (Otsu). Sirve de referencia.
-2. **Ronda de candidatos:** umbrales, bosque por píxel (MiMo), regresión por histograma, agrupamiento sin etiquetas.
-   Ganó el bosque por píxel: es la base del método.
-3. **Interruptores para medir cada mejora:** datos extra, mezcla con la media, semilla, vista cara. Los datos extra y la
-   mezcla no ayudaron; la entrega va sin ellos (`EXTRA=0`; `reproducir.py` lo fija).
-4. **Reglas para pedir otra vista o abstenerse:** ninguna superó al azar. Se acepta siempre.
-5. **Pruebas de la debilidad:** quitar el rango, añadir rasgos sin rango, unirlos. No se adoptaron.
-6. **Confirmación con 24 imágenes nuevas** y **árbol de experimentos**: sin señal de duda validada.
+## What was added over time, in order
+1. **Challenge starter:** a grey threshold (Otsu). It serves as a reference.
+2. **Round of candidates:** thresholds, per-pixel random forest (MiMo), histogram regression, label-free clustering.
+   The per-pixel random forest won: it is the base of the method.
+3. **Switches to measure each improvement:** extra data, blend with the mean, seed, expensive view. The extra data and the
+   blend did not help; the submission goes without them (`EXTRA=0`; `reproducir.py` fixes it).
+4. **Rules for requesting another view or abstaining:** none beat chance. It always accepts.
+5. **Tests of the weakness:** removing the rank, adding rank-free features, joining them. They were not adopted.
+6. **Confirmation with 24 new images** and **tree of experiments**: no validated doubt signal.
 
-## Lo que el programa no hace
-No sabe cuándo está equivocado, y su número depende mucho de con qué muestras se entrenó.
+## What the program does not do
+It does not know when it is wrong, and its number depends a lot on which specimens it was trained with.

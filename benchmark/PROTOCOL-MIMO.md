@@ -1,5 +1,6 @@
-# Ronda MiMo (2026-12-15, escrito ANTES de lanzarla)
-- Exploratoria. 3 familias de candidato, máx. 5 ejecuciones internas cada una, registradas en intentos.log.
-- Un candidato entra al externo (como SECUNDARIO; B bse_low sigue siendo el primario) solo si: MAE interno <= 12,5 pp
-  Y mejora a B bse_low (13,96) en al menos 2 de 3 especímenes. Si no, se reporta como intento.
-- Se declara el número total de intentos. El externo no se ha corrido.
+# MiMo round (2026-12-15, written BEFORE launching it)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
+- Exploratory. 3 candidate families, max. 5 internal runs each, recorded in intentos.log.
+- A candidate enters the held-out evaluation (as SECONDARY; B bse_low remains the primary) only if: internal MAE <= 12.5 pp
+  AND it improves on B bse_low (13.96) in at least 2 of 3 specimens. If not, it is reported as an attempt.
+- The total number of attempts is declared. The held-out evaluation has not been run.

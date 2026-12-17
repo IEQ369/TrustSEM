@@ -1,30 +1,31 @@
-# Preregistro de las tres decisiones (16 dic ~19:45, escrito ANTES de calcular)
+# Written protocol (preregistration) of the three decisions (16 Dec ~19:45, written BEFORE computing)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-**Ya visto (no es una prueba ciega):** exploramos "dos tonos" sobre el dataset completo contra el error de contar píxeles
-oscuros. Nunca contra el error del bosque.
+**Already seen (it is not a blind test):** we explored "two tones" on the complete dataset against the error of counting dark
+pixels. Never against the error of the random forest.
 
-**Señal:** eta = separación de Otsu (varianza entre las dos clases / varianza total) sobre la foto normalizada (1-99) y
-suavizada (gauss 1). Riesgo = 1 - eta. No usa máscaras.
+**Signal:** eta = Otsu separation (variance between the two classes / total variance) on the photo normalized (1-99) and
+smoothed (gauss 1). Risk = 1 - eta. It does not use masks.
 
-**Prueba 1 (la señal):** sobre las predicciones internas de B (BSE barata, semilla 12345), abstenerse en el 50 % de más riesgo.
-**Pasa** si el error de las aceptadas baja >= 1 pp respecto a todas Y P5 (azar dentro de cada muestra) da p <= 0,05.
+**Test 1 (the signal):** on the internal predictions of B (cheap BSE, seed 12345), abstain on the 50 % with highest risk.
+**Passes** if the error of the accepted ones drops >= 1 pp with respect to all AND P5 (chance within each specimen) gives p <= 0.05.
 
-**Política (la que ejecuta el programa), fijada sin mirar errores:**
-1. Pide BSE barata. Si eta >= T_baja -> ACEPTA.
-2. Si no, PIDE OTRA VISTA (BSE de dwell alto). Si eta de esa foto >= T_alta -> ACEPTA la fracción de la vista cara.
-3. Si no -> SE ABSTIENE.
-T_baja y T_alta = mediana de eta de las 4 fotos de ENTRENAMIENTO en cada vista (no usan máscaras ni fotos de prueba).
+**Policy (the one the program executes), fixed without looking at errors:**
+1. Requests cheap BSE. If eta >= T_baja -> ACCEPTS.
+2. If not, REQUESTS ANOTHER VIEW (high-dwell BSE). If eta of that photo >= T_alta -> ACCEPTS the fraction of the expensive view.
+3. If not -> ABSTAINS.
+T_baja and T_alta = median of eta of the 4 TRAINING photos in each view (they use neither masks nor test photos).
 
-**Pasa** si el error de las aceptadas es menor que el de una política al azar con las mismas cantidades de vistas extra y
-abstenciones por muestra (p <= 0,05) y la cobertura es >= 50 %.
+**Passes** if the error of the accepted ones is lower than that of a random policy with the same amounts of extra views and
+abstentions per specimen (p <= 0.05) and the coverage is >= 50 %.
 
-**Si no pasa:** el programa conserva las tres salidas, declaradas EXPERIMENTALES Y NO VALIDADAS, y el resultado principal
-sigue siendo la medida de B aceptando todo. No se cambian umbrales ni señal después de ver los números.
-**Solo banco interno.** La política no se evalúa sobre la prueba externa: sería mirarla por segunda vez.
+**If it does not pass:** the program keeps the three outputs, declared EXPERIMENTAL AND NOT VALIDATED, and the main result
+remains the measurement of B accepting everything. Neither thresholds nor signal are changed after seeing the numbers.
+**Internal bench only.** The policy is not evaluated on the held-out evaluation: that would be looking at it a second time.
 
-## Resultado (16 dic ~20:00): NO PASA
-Señal: al 50 % de cobertura 12,91 frente a 13,96, P5 p=0,213 (P2 p=0,309).
-Política: cobertura 54 % (10 aceptan directo, 14 piden otra vista, 11 de ellas se abstienen), error aceptadas 14,34 frente a
-13,96 aceptando todo y 13,77 al azar (p=0,671); 85 % de las aceptadas erran > 5 pp; coste 15,6x.
-Corrección durante el análisis: la primera versión de `diagnostico_decide.py` asignaba mal la muestra de entrenamiento de
-cada fila (daba 13,79, p=0,37). El programa en el banco era correcto; corregido, coinciden las 24 filas. Regla sin cambios.
+## Result (16 Dec ~20:00): DOES NOT PASS
+Signal: at 50 % coverage 12.91 versus 13.96, P5 p=0.213 (P2 p=0.309).
+Policy: coverage 54 % (10 accept directly, 14 request another view, 11 of them abstain), error of the accepted ones 14.34 versus
+13.96 accepting everything and 13.77 at random (p=0.671); 85 % of the accepted ones err by > 5 pp; cost 15.6x.
+Correction during the analysis: the first version of `diagnostico_decide.py` wrongly assigned the training specimen of
+each row (it gave 13.79, p=0.37). The program in the bench was correct; once corrected, the 24 rows match. Rule unchanged.

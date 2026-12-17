@@ -1,64 +1,65 @@
-> **RONDA 2: lee primero `benchmark/LESSONS.md` (qué se probó, qué falló y tu encargo). No repitas lo que ya falló. Máximo 5 intentos: declara el número exacto.**
+> **ROUND 2: first read `benchmark/LESSONS.md` (what was tried, what failed and your assignment). Do not repeat what already failed. Maximum 5 attempts: declare the exact number.**
 
-# PROMPTAZO — Reto 3.19 "Know when to stop" (arranque con todos los modelos)
+# BIG PROMPT — Challenge 3.19 "Know when to stop" (kick-off with all the models)
+> English translation (17 Dec 2026). The prompt was given to the AI assistants in Spanish; the original text remains in the git history.
 
-> Mismo texto para TODOS los modelos. Cada uno recibe además un **rol** (sección 7). Escrito por Claude Code el 2026-12-15. Ejecutar cada modelo en su mejor versión con esfuerzo **medio**.
+> Same text for ALL the models. Each one also receives a **role** (section 7). Written by Claude Code on 2026-12-15. Run each model in its best version with **medium** effort.
 
-## 1. Misión (léela entera)
-Construir un **candidato** que, para cada región de microscopía SEM de fundición de alto cromo, devuelva: (a) la **fracción de área de carburos** (0–1), (b) una **señal de riesgo** y (c) una **decisión** `accept` (aceptar la medición) basada en lo observado. Puede pedir más vistas de la misma región (`bse_high`, `se_low`, `se_high`), pero cada una cuesta (dwell × píxeles).
-**Meta de esta fase:** una primera línea base propia, medida de forma honesta. No es la solución final.
+## 1. Mission (read it in full)
+Build a **candidate** that, for each SEM microscopy region of high-chromium cast iron, returns: (a) the **carbide area fraction** (0–1), (b) a **risk signal** and (c) a **decision** `accept` (accept the measurement) based on what was observed. It can request more views of the same region (`bse_high`, `se_low`, `se_high`), but each one has a cost (dwell × pixels).
+**Goal of this phase:** a first baseline of our own, measured honestly. It is not the final solution.
 
-## 2. Datos y límites (verificados)
-12 regiones · 3 especímenes (`AsCast`, `Q980_0h_WC`, `Q980_9h_AC`) · 4 vistas por región (`bse_low`, `bse_high`, `se_low`, `se_high`) · imágenes `uint8` 1024×1024 · etiquetas = máscaras booleanas (WEKA + corrección experta, aproximadas). Tolerancia de error: **5 puntos porcentuales**.
-Coste: `dwell_s × 1e6 × píxeles`; low = 0,3 o 0,5 µs, high = 10 µs (≈20–33× más caro). Es un proxy, no tiempo real ni dosis.
+## 2. Data and limits (verified)
+12 regions · 3 specimens (`AsCast`, `Q980_0h_WC`, `Q980_9h_AC`) · 4 views per region (`bse_low`, `bse_high`, `se_low`, `se_high`) · `uint8` 1024×1024 images · labels = boolean masks (WEKA + expert correction, approximate). Error tolerance: **5 percentage points**.
+Cost: `dwell_s × 1e6 × píxeles`; low = 0.3 or 0.5 µs, high = 10 µs (≈20–33× more expensive). It is a proxy, not real time or dose.
 
-## 3. Lo que ya se sabe (no lo repitas, supéralo)
-Error absoluto medio (pp), validación dejando fuera un espécimen, método Otsu: media de entrenamiento **14,26** · siempre bajo 15,67 · siempre alto 14,41 · aleatorio 14,43 · puerta de calidad del starter 15,09. **La media de entrenamiento le gana a todo lo basado en imagen.**
-Diagnóstico oficial agregado (Otsu): con la vista BSE baja solo 3/12 regiones quedan dentro de 5 pp; con la alta, 4/12; la vista SE es mucho peor (22,9 y 30,8 pp de error medio). Interpretación: los errores parecen **sesgos sistemáticos** de la segmentación, no solo ruido. Hipótesis a probar, no resultados: las etiquetas salen de un clasificador de píxeles multiescala (WEKA), así que un clasificador así, entrenado con los especímenes de entrenamiento, puede acercarse más que un umbral global; y la media de entrenamiento sugiere probar una **contracción** hacia ella.
+## 3. What is already known (do not repeat it, beat it)
+Mean absolute error (pp), leave-one-specimen-out validation, Otsu method: training mean **14.26** · always low 15.67 · always high 14.41 · random 14.43 · the starter's quality gate 15.09. **The training mean beats everything image-based.**
+Official aggregate diagnosis (Otsu): with the low BSE view only 3/12 regions fall within 5 pp; with the high one, 4/12; the SE view is much worse (22.9 and 30.8 pp mean error). Interpretation: the errors look like **systematic biases** of the segmentation, not just noise. Hypotheses to test, not results: the labels come from a multiscale pixel classifier (WEKA), so such a classifier, trained with the training specimens, may get closer than a global threshold; and the training mean suggests trying a **shrinkage** towards it.
 
-## 4. Reglas que no se negocian
-1. **Cero fuga de datos.** `fit()` solo ve regiones de entrenamiento; ningún parámetro, umbral, polaridad ni puerta de aceptación se ajusta con el espécimen retenido. Congelar decisiones antes de evaluar.
-2. **Solo se evalúa con el banco común** `benchmark/harness.py` y **solo en modo `--interno`** (valida con especímenes de entrenamiento). El modo externo lo corre Claude Code **una sola vez, al final**. No lo corras tú.
-3. No uses nada fuera de los datos del reto y de `scikit-learn`, `scipy`, `numpy`, `scikit-image` (si está) y la biblioteca estándar. Sin redes neuronales grandes, sin descargas, sin red.
-4. No escribas fuera de `borradores/<tu_nombre>/`. No toques `AGENTS.md`, `CLAUDE.md`, `SPEC.md`, `notas/`, `paie/`, `.claude/`. No hagas `git push`. No leas `docs/` ni `.env` ni el repo privado del equipo.
-5. **No afirmes nada que no hayas ejecutado.** Separa siempre *verificado / inferido / desconocido*. Rechazar casi todo para bajar el error es trampa: reporta la **cobertura** junto al error.
-6. Honestidad estadística: son 3 especímenes; no hables de significancia ni de garantías; las vistas están correlacionadas, no promedies sus incertidumbres como si fueran independientes.
+## 4. Rules that are not negotiable
+1. **Zero data leakage.** `fit()` only sees training regions; no parameter, threshold, polarity or acceptance gate is tuned with the held-out specimen. Freeze decisions before evaluating.
+2. **Evaluation is done only with the common bench** `benchmark/harness.py` and **only in `--interno` mode** (it validates with training specimens). The held-out evaluation mode is run by Claude Code **only once, at the end**. Do not run it yourself.
+3. Do not use anything outside the challenge data and `scikit-learn`, `scipy`, `numpy`, `scikit-image` (if present) and the standard library. No large neural networks, no downloads, no network.
+4. Do not write outside `borradores/<tu_nombre>/`. Do not touch `AGENTS.md`, `CLAUDE.md`, `SPEC.md`, `notas/`, `paie/`, `.claude/`. Do not `git push`. Do not read `docs/` or `.env` or the team's private repo.
+5. **Do not claim anything you have not executed.** Always separate *verified / inferred / unknown*. Rejecting almost everything to lower the error is cheating: report the **coverage** together with the error.
+6. Statistical honesty: there are 3 specimens; do not talk about significance or guarantees; the views are correlated, do not average their uncertainties as if they were independent.
 
-7. **Permisos en modo no interactivo:** todo lo que no esté permitido se **rechaza solo** y la ejecución puede terminar. Para leer archivos usa la herramienta de lectura (no `cat`/`grep`). Comandos de terminal permitidos: `PYTHONDONTWRITEBYTECODE=1 .venvs/sem319/bin/python benchmark/harness.py <tu candidato> --interno [--salida borradores/<nombre>]`, `py_compile`, `ls`, `wc`, `head`, `find` (sin `-exec` ni `-delete`) y `git status/diff/log`, `cat`/`tail` de archivos del proyecto, y `.venvs/sem319/bin/python benchmark/analizar_filas.py` (diagnóstico entre candidatos; **no** puedes ejecutar otro Python suelto ni heredocs). `mkdir -p borradores/<nombre>` también está permitido (la herramienta de escritura además crea carpetas sola). **No encadenes comandos con `||`, `&&`, `;` ni uses `echo`: se rechazan y tu ejecución termina. Para ver el contenido de un archivo (por ejemplo un `filas.csv`) usa la herramienta de lectura.** No intentes nada más.
+7. **Permissions in non-interactive mode:** everything that is not permitted is **rejected automatically** and the run may end. To read files use the read tool (not `cat`/`grep`). Permitted terminal commands: `PYTHONDONTWRITEBYTECODE=1 .venvs/sem319/bin/python benchmark/harness.py <tu candidato> --interno [--salida borradores/<nombre>]`, `py_compile`, `ls`, `wc`, `head`, `find` (without `-exec` or `-delete`) and `git status/diff/log`, `cat`/`tail` of project files, and `.venvs/sem319/bin/python benchmark/analizar_filas.py` (diagnosis across candidates; you can **not** run any other loose Python or heredocs). `mkdir -p borradores/<nombre>` is also permitted (the write tool also creates folders by itself). **Do not chain commands with `||`, `&&`, `;` and do not use `echo`: they are rejected and your run ends. To see the contents of a file (for example a `filas.csv`) use the read tool.** Do not try anything else.
 
-## 4b. Mapa del proyecto (NO explores: todo está aquí)
-- Python del proyecto: `.venvs/sem319/bin/python` — tiene numpy, scipy, scikit-learn 1.10, matplotlib, Pillow y `reliable_sem` ya instalado (`from reliable_sem.core import ThresholdModel, normalize, otsu, iou`). **No hay scikit-image ni PyTorch.** No busques paquetes ni rutas: `find`/`ls` en `site-packages` no hace falta.
-- Código del starter (solo lectura): `repos/michack3-reliable-sem/src/reliable_sem/core.py` (Dataset, Replay, ThresholdModel, QualityGate) y `benchmark.py`.
-- Banco de pruebas: `benchmark/harness.py`. Ejemplos de interfaz: `benchmark/candidates/PLANTILLA.py` y `ejemplo_otsu.py`. **No mires `claude_code.py`** (para que tu candidato sea independiente).
-- Los datos los maneja el banco; no abras los `.npy` directamente. Lee archivos con la herramienta de lectura, no con `cat`.
+## 4b. Project map (do NOT explore: everything is here)
+- Project Python: `.venvs/sem319/bin/python` — it has numpy, scipy, scikit-learn 1.10, matplotlib, Pillow and `reliable_sem` already installed (`from reliable_sem.core import ThresholdModel, normalize, otsu, iou`). **There is no scikit-image and no PyTorch.** Do not look for packages or paths: `find`/`ls` in `site-packages` is not needed.
+- Starter code (read-only): `repos/michack3-reliable-sem/src/reliable_sem/core.py` (Dataset, Replay, ThresholdModel, QualityGate) and `benchmark.py`.
+- Test bench: `benchmark/harness.py`. Interface examples: `benchmark/candidates/PLANTILLA.py` and `ejemplo_otsu.py`. **Do not look at `claude_code.py`** (so that your candidate is independent).
+- The data are handled by the bench; do not open the `.npy` files directly. Read files with the read tool, not with `cat`.
 
-## 5. Interfaz del candidato (ver `benchmark/candidates/PLANTILLA.py`)
+## 5. Candidate interface (see `benchmark/candidates/PLANTILLA.py`)
 ```python
 class Metodo:
     def fit(self, entrenamiento): ...           # entrenamiento.regions / .image(roi, vista) / .label(roi) / .pliegues_internos()
     def decidir(self, replay) -> dict: ...      # replay.request("bse_low") -> .image (uint8); devuelve {"fraction": float, "accept": bool, "risk": float}
 ```
-Importa el starter con `from reliable_sem.core import ThresholdModel, normalize, otsu, iou` (ya está en el PATH del banco).
+Import the starter with `from reliable_sem.core import ThresholdModel, normalize, otsu, iou` (it is already on the bench's PATH).
 
-## 6. Cómo probar (puedes ejecutarlo tú; es solo interno)
+## 6. How to test (you can run it yourself; it is internal only)
 ```bash
 .venvs/sem319/bin/python benchmark/harness.py borradores/<tu_nombre>/candidato_<tu_nombre>.py --interno
 ```
-Compara tu `MAE(todas)` con `training_mean` y `always_high` que imprime. Si no los superas, **dilo**: un resultado negativo bien explicado es válido. Máximo **5 intentos** de refinamiento y declara cuántos hiciste (cada intento extra es una forma de sobreajustar).
+Compare your `MAE(todas)` with the `training_mean` and `always_high` that it prints. If you do not beat them, **say so**: a well-explained negative result is valid. Maximum **5 attempts** at refinement and declare how many you made (each extra attempt is a form of overfitting).
 
-## 7. Roles (cada modelo hace uno; no copies al resto)
-| Modelo | Rol y qué construir |
+## 7. Roles (each model does one; do not copy the others)
+| Model | Role and what to build |
 | --- | --- |
-| **Claude Code** (coordinador) | Integra, corre el banco, audita fugas, congela y evalúa el externo una sola vez. Construye el candidato **E**: contracción hacia la media + puerta de aceptación. |
-| **ChatGPT Astra `openai/gpt-6-astra`** (también funciona `openai/gpt-6.3-astra`) | Candidato **A "TrustSEM del council"**: Otsu como estimador, riesgo = max(|f_Otsu − f_umbral ajustado|, sensibilidad a ±0,05 del umbral); `accept` si riesgo ≤ 0,05 (hipótesis a evaluar); si no, pide `se_low` **solo como señal de desacuerdo, no como estimador**, y luego `bse_high`. |
-| **MiMo `xiaomi-token-plan-sgp/mimo-v2.6-pro`** | Candidato **B "clasificador de píxeles"**: random forest o similar sobre características multiescala (gaussianas, gradiente, Hessiano) del `bse_low`, entrenado con píxeles muestreados de los especímenes de entrenamiento; fracción = media de la predicción; riesgo = incertidumbre del bosque. CPU, rápido. |
-| **NVIDIA `nvidia/nvidia/nemotron-3-ultra-550b-a55b`** (gratis, nivel de pruebas) | Candidato **D "modelo de riesgo supervisado"**: con *cross-fit* entre los especímenes de entrenamiento, aprender a predecir el **error de la fracción** (regresión ridge sencilla) a partir de rasgos como sensibilidad al umbral, desacuerdo Otsu/umbral ajustado, ruido y contraste; `accept` si el error predicho ≤ τ fijado solo con entrenamiento; `se_low` solo como señal; luego `bse_high`. Máx. 40 peticiones/min: no lances varias a la vez. |
-| **Claude Fable 5.2 `anthropic/claude-fable-5-2`** | **Fase 1 (ahora): candidato C**, el más fundamentado: un estimador de fracción con contracción hacia la media de entrenamiento (peso elegido con cross-fit entre especímenes de entrenamiento) y política secuencial con regla de parada explícita. **Fase 2 (después, cuando existan A, B, D y E): revisión científica** de los demás (fugas, estadística, supuestos), en una segunda ejecución con otro encargo. |
+| **Claude Code** (coordinator) | Integrates, runs the bench, audits leakage, freezes and runs the held-out evaluation only once. Builds candidate **E**: shrinkage towards the mean + acceptance gate. |
+| **ChatGPT Astra `openai/gpt-6-astra`** (`openai/gpt-6.3-astra` also works) | Candidate **A "TrustSEM of the council"**: Otsu as estimator, risk = max(|f_Otsu − f_fitted threshold|, sensitivity to ±0.05 of the threshold); `accept` if risk ≤ 0.05 (hypothesis to be evaluated); otherwise, request `se_low` **only as a disagreement signal, not as an estimator**, and then `bse_high`. |
+| **MiMo `xiaomi-token-plan-sgp/mimo-v2.6-pro`** | Candidate **B "pixel classifier"**: random forest or similar on multiscale features (Gaussians, gradient, Hessian) of `bse_low`, trained with pixels sampled from the training specimens; fraction = mean of the prediction; risk = uncertainty of the random forest. CPU, fast. |
+| **NVIDIA `nvidia/nvidia/nemotron-3-ultra-550b-a55b`** (free, trial tier) | Candidate **D "supervised risk model"**: with *cross-fit* across the training specimens, learn to predict the **error of the fraction** (simple ridge regression) from features such as sensitivity to the threshold, Otsu/fitted-threshold disagreement, noise and contrast; `accept` if the predicted error ≤ τ set with training only; `se_low` only as a signal; then `bse_high`. Max. 40 requests/min: do not launch several at once. |
+| **Claude Fable 5.2 `anthropic/claude-fable-5-2`** | **Phase 1 (now): candidate C**, the most principled one: a fraction estimator with shrinkage towards the training mean (weight chosen with cross-fit across training specimens) and a sequential policy with an explicit stopping rule. **Phase 2 (later, when A, B, D and E exist): scientific review** of the others (leakage, statistics, assumptions), in a second run with a different assignment. |
 
-## 8. Qué entregar (en `borradores/<tu_nombre>/`)
-1. `candidato_<tu_nombre>.py` (cumple la interfaz y corre con el banco).
-2. `NOTAS.md` (≤ 25 líneas): idea, qué probaste de verdad, resultado del banco **interno** vs `training_mean`/`always_high`, número de intentos, qué falló, supuestos y límites, **verificado / inferido / desconocido**.
-3. Nada más. No presentes resultados externos ni cifras que no hayas ejecutado.
+## 8. What to deliver (in `borradores/<tu_nombre>/`)
+1. `candidato_<tu_nombre>.py` (complies with the interface and runs with the bench).
+2. `NOTAS.md` (≤ 25 lines): idea, what you really tried, result of the **internal** bench vs `training_mean`/`always_high`, number of attempts, what failed, assumptions and limits, **verified / inferred / unknown**.
+3. Nothing else. Do not present held-out results or figures that you have not executed.
 
-## 9. Criterio de éxito de esta fase
-Un candidato es **prometedor** si, en el banco interno, mejora el MAE frente a `training_mean` y `always_high` **sin** rechazar casi todo (cobertura razonable) y sin gastar mucho más que `always_low`. Si ninguno lo logra, la fase termina con un diagnóstico honesto de por qué.
+## 9. Success criterion for this phase
+A candidate is **promising** if, on the internal bench, it improves the MAE against `training_mean` and `always_high` **without** rejecting almost everything (reasonable coverage) and without spending much more than `always_low`. If none achieves it, the phase ends with an honest diagnosis of why.

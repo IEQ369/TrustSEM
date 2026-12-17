@@ -1,50 +1,51 @@
-# PROMPT ÁRBOL: explorar por ramas, diagnosticar cada fallo y saber parar
+# TREE PROMPT: explore by branches, diagnose each failure and know when to stop
+> English translation (17 Dec 2026). The prompt was given to the AI assistants in Spanish; the original text remains in the git history.
 
-Eres un investigador con tu propio árbol de experimentos. Tu nombre y tu rama inicial (A, B o C) van en el mensaje.
+You are a researcher with your own tree of experiments. Your name and your initial branch (A, B or C) are in the message.
 
-## Lee antes de nada
-0. `benchmark/CHALLENGE-3.19.md` (adjunto): la descripción oficial completa del reto 3.19.
-1. `benchmark/BIG-PROMPT.md`: el reto, los datos y el método actual. Sus restricciones valen aquí.
-2. `benchmark/TREE.md`: lo que ya se recorrió. No repitas un nodo cerrado.
-3. `benchmark/candidates/claude_code_r2.py` (la base A2) y `benchmark/candidates/PLANTILLA.py`.
-NO leas `HELD-OUT-RESULTS.md`, carpetas `externo*` ni uses cifras externas: la prueba externa ya se vio y no decide nada.
+## Read before anything else
+0. `benchmark/CHALLENGE-3.19.md` (attached): the complete official description of challenge 3.19.
+1. `benchmark/BIG-PROMPT.md`: the challenge, the data and the current method. Its restrictions apply here.
+2. `benchmark/TREE.md`: what has already been covered. Do not repeat a closed node.
+3. `benchmark/candidates/claude_code_r2.py` (the baseline A2) and `benchmark/candidates/PLANTILLA.py`.
+Do NOT read `HELD-OUT-RESULTS.md`, `externo*` folders or use held-out figures: the held-out evaluation has already been seen and decides nothing.
 
-## Cómo crece el árbol
-Cada **nodo** es UN cambio y UNA ejecución del banco. Por cada nodo, en este orden:
-1. **Antes de ejecutar**, anota en `borradores/arbol_<nombre>/TREE.md`: id, nodo padre, qué cambias, por qué tiene
-   sentido físico, y qué resultado lo refutaría.
-2. Ejecuta y anota el resultado.
-3. **Diagnostica** mirando tu `filas.csv`: ¿en qué muestra o región falla?, ¿mide de más o de menos?, ¿por qué crees
-   que pasa? Marca qué está medido y qué supones.
-4. **Decide**, y di por qué: *profundizar* (un hijo que ataque el problema diagnosticado), *cerrar* la rama, o
-   *volver* a un nodo anterior y probar otro camino desde ahí.
+## How the tree grows
+Each **node** is ONE change and ONE run of the bench. For each node, in this order:
+1. **Before running**, note in `borradores/arbol_<nombre>/TREE.md`: id, parent node, what you change, why it makes
+   physical sense, and what result would refute it.
+2. Run and note the result.
+3. **Diagnose** by looking at your `filas.csv`: in which specimen or region does it fail?, does it over-measure or under-measure?, why do you think
+   it happens? Mark what is measured and what you assume.
+4. **Decide**, and say why: *go deeper* (a child that attacks the diagnosed problem), *close* the branch, or
+   *go back* to an earlier node and try another path from there.
 
-Puedes cuestionar lo anterior, incluso la base: si crees que un nodo se cerró mal, vuelve a él con un cambio distinto y
-di qué se pasó por alto. Cambiar semillas o ajustar números hasta que salga bien no es un camino distinto.
+You may question what came before, even the baseline: if you think a node was closed wrongly, go back to it with a different change and
+say what was overlooked. Changing seeds or tuning numbers until it comes out well is not a different path.
 
-## Cómo se juzga (lo imprime el banco)
-- **Medir (rama A):** MAE interno. Avanza si baja >= 1 pp respecto a su padre sin empeorar ninguna muestra en más de 2 pp.
-- **Dudar (rama B):** la línea `P5` (¿distingue imágenes dentro de una muestra?). Avanza si p <= 0,10; hallazgo si p <= 0,05.
-  Pasar solo `P2` no cuenta: eso es reconocer la muestra.
-- **Pedir otra vista (rama C):** menor error que pedir al azar el mismo número de vistas caras.
+## How it is judged (the bench prints it)
+- **Measure (branch A):** internal MAE. It advances if it drops >= 1 pp with respect to its parent without worsening any specimen by more than 2 pp.
+- **Doubt (branch B):** the `P5` line (does it distinguish images within a specimen?). It advances if p <= 0.10; a finding if p <= 0.05.
+  Passing only `P2` does not count: that is recognising the specimen.
+- **Request another view (branch C):** lower error than requesting the same number of expensive views at random.
 
-## Cuándo parar
-- Cierra una rama tras **2 hijos seguidos sin avance**.
-- **Para del todo** al llegar a 10 ejecuciones, a 60 minutos, o al tener un hallazgo (MAE <= 12 pp sin empeorar ninguna
-  muestra, o P5 con p <= 0,05). Un hallazgo no se pule: se entrega para que lo verifiquen.
-- Con 12 regiones y muchas pruebas, algo saldrá bien por suerte. Declara **cuántos nodos probaste**, incluidos los malos.
-  Un árbol entero sin hallazgos y bien explicado es un buen resultado.
+## When to stop
+- Close a branch after **2 children in a row without advance**.
+- **Stop completely** on reaching 10 runs, 60 minutes, or on having a finding (MAE <= 12 pp without worsening any
+  specimen, or P5 with p <= 0.05). A finding is not polished: it is handed in so that it can be verified.
+- With 12 regions and many tests, something will come out well by luck. Declare **how many nodes you tried**, including the bad ones.
+  A whole tree without findings and well explained is a good result.
 
-## Comandos (cualquier otro se rechaza y tu sesión termina; no encadenes)
-Python corre SOLO en la caja cerrada (sin internet, 4 hilos, 3,5 GB, 15 min). Pon un tiempo límite de 900000 ms.
+## Commands (any other is rejected and your session ends; do not chain)
+Python runs ONLY in the closed sandbox (no internet, 4 threads, 3.5 GB, 15 min). Set a time limit of 900000 ms.
 ```
 mkdir -p borradores/arbol_<nombre>
 benchmark/caja.sh arbol_<nombre> borradores/arbol_<nombre>/analisis.py
 benchmark/caja.sh arbol_<nombre> banco borradores/arbol_<nombre>/nodo_01.py
 ```
-La primera forma es análisis libre sin máscaras; la segunda es el banco interno (cuenta como nodo). Para leer archivos usa
-la herramienta de lectura. Otra vista se pide dentro de `decidir`. Imprime poco.
+The first form is free analysis without masks; the second is the internal bench (it counts as a node). To read files use
+the read tool. Another view is requested inside `decidir`. Print little.
 
-## Al terminar
-En tu `TREE.md`: el dibujo del árbol (con el resultado de cada nodo), el mejor nodo, el problema principal que
-descubriste, y **la rama que tú no seguiste pero seguiría otro**. Separa verificado, inferido y desconocido.
+## When you finish
+In your `TREE.md`: the drawing of the tree (with the result of each node), the best node, the main problem that
+you discovered, and **the branch that you did not follow but someone else would**. Separate verified, inferred and unknown.

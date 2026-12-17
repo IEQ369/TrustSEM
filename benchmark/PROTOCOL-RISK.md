@@ -1,51 +1,52 @@
-# Preregistro: ¿sirve el riesgo de B para saber cuándo parar? (16 dic ~14:00, ANTES de calcular)
+# Written protocol (preregistration): is B's risk useful for knowing when to stop? (16 Dec ~14:00, BEFORE computing)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-Datos: solo las filas del banco **interno** ya generadas (B `bse_low`, la corrida que da 13,96; y B `bse_high`, 13,20).
-No se entrena nada ni se usa el externo para decidir. Riesgo = ambigüedad del bosque, tal como está.
+Data: only the rows of the **internal** bench already generated (B `bse_low`, the run that gives 13.96; and B `bse_high`, 13.20).
+Nothing is trained and the held-out evaluation is not used to decide. Risk = ambiguity of the random forest, as it is.
 
-Ya visto antes (no es a ciegas): en el interno, como puerta para comprar la vista cara, Spearman +0,30 y 13,24 vs 13,52
-al azar (no se adoptó). En el externo, a posteriori, Spearman riesgo-error 0,64 sobre 12 regiones.
+Already seen before (it is not blind): on the internal bench, as a gate for buying the expensive view, Spearman +0.30 and 13.24 vs 13.52
+at random (it was not adopted). On the held-out evaluation, a posteriori, Spearman risk-error 0.64 over 12 regions.
 
-## Pruebas
-Un "grupo" es (muestra de entrenamiento, muestra de prueba): 6 grupos de 4 regiones.
-- **P1, por región:** Spearman(riesgo, error) dentro de cada grupo. Pasa si la media es >= 0,4 y es positiva en >= 4 de 6.
-- **P2, abstenerse:** en cada muestra de entrenamiento (8 regiones de prueba), aceptar las de menor riesgo con cobertura 50 %
-  (y 75 % como información). Comparar con aceptar al azar la misma cantidad (20000 sorteos). Pasa si el error de las
-  aceptadas es >= 2 pp menor que el azar medio y p <= 0,10.
-- **P3, por muestra:** en cada entrenamiento, ¿la muestra de prueba con más riesgo medio es la de más error medio?
-- **P4, pedir otra vista:** Spearman(riesgo, error_baja - error_alta) dentro de cada grupo. Pasa como P1.
+## Tests
+A "group" is (training specimen, test specimen): 6 groups of 4 regions.
+- **P1, per region:** Spearman(risk, error) within each group. Passes if the mean is >= 0.4 and it is positive in >= 4 of 6.
+- **P2, abstaining:** in each training specimen (8 test regions), accept those of lowest risk with coverage 50 %
+  (and 75 % as information). Compare with accepting the same amount at random (20000 draws). Passes if the error of the
+  accepted ones is >= 2 pp lower than the mean chance and p <= 0.10.
+- **P3, per specimen:** in each training run, is the test specimen with the highest mean risk the one with the highest mean error?
+- **P4, requesting another view:** Spearman(risk, error_baja - error_alta) within each group. Passes like P1.
 
-## Regla de decisión
-- Se adopta "abstenerse por riesgo" solo si **P2 pasa**.
-- Si P2 pasa pero P1 no: el riesgo distingue **muestras**, no regiones, y así se dirá.
-- Si P2 falla: no se cambia la política; se anota y el siguiente paso es otra señal de riesgo.
-- n efectivo = 3 muestras. Nada de esto se puede confirmar en datos nuevos: es exploratorio.
+## Decision rule
+- "Abstaining by risk" is adopted only if **P2 passes**.
+- If P2 passes but P1 does not: the risk distinguishes **specimens**, not regions, and it will be stated so.
+- If P2 fails: the policy is not changed; it is noted and the next step is another risk signal.
+- effective n = 3 specimens. None of this can be confirmed on new data: it is exploratory.
 
-## Añadido tras P1-P4 (escrito antes de mirar estas dos cosas)
-P2 pasó solo con `bse_high`. Se comprueba (a) qué muestras quedan aceptadas, y (b) UNA vez, descriptivo, sobre las filas
-externas ya guardadas: la misma regla sin cambios (B `bse_high`, aceptar el 50 % y el 75 % de menor riesgo entre las 12).
-(b) no confirma nada: el externo ya se había visto y no se ajusta nada con él.
+## Added after P1-P4 (written before looking at these two things)
+P2 passed only with `bse_high`. It is checked (a) which specimens end up accepted, and (b) ONCE, descriptive, on the held-out
+rows already saved: the same rule unchanged (B `bse_high`, accept the 50 % and the 75 % of lowest risk among the 12).
+(b) confirms nothing: the held-out evaluation had already been seen and nothing is adjusted with it.
 
-## Resultados (16 dic ~14:15). Reproducir: `python benchmark/diagnostico_riesgo.py`
-- `bse_low`: P1 media +0,03 (3/6); P2 50 % 12,37 vs azar 13,96 (p=0,23). **No pasa.**
-- `bse_high`: P1 media +0,37 (3/6), no pasa; **P2 pasa**: 50 % 8,16 vs 13,20 (p=0,002), 75 % 10,18 (p=0,006); P3 3/3.
-- P4 media +0,10: el riesgo barato no dice cuándo conviene pedir la cara.
-- (a) En 2 de 3 entrenamientos acepta solo Q980_0h: distingue sobre todo **muestras** (la fácil), no regiones.
-- (b) Externo, descriptivo: aceptar 6/12 -> 5,67 pp (constante en esas mismas regiones: 9,45); 9/12 -> 10,33; todas 11,13.
-  Acepta 4 de Q980_0h y 2 de AsCast. Solo 3/6 dentro de 5 pp.
-- Reservas: el p supone regiones independientes y no lo son (optimista); se probaron dos vistas; una sola semilla;
-  cuesta la vista cara (25x); n efectivo = 3.
+## Results (16 Dec ~14:15). Reproduce: `python benchmark/diagnostico_riesgo.py`
+- `bse_low`: P1 mean +0.03 (3/6); P2 50 % 12.37 vs chance 13.96 (p=0.23). **Does not pass.**
+- `bse_high`: P1 mean +0.37 (3/6), does not pass; **P2 passes**: 50 % 8.16 vs 13.20 (p=0.002), 75 % 10.18 (p=0.006); P3 3/3.
+- P4 mean +0.10: the cheap risk does not say when it is worth requesting the expensive one.
+- (a) In 2 of 3 training runs it accepts only Q980_0h: it distinguishes above all **specimens** (the easy one), not regions.
+- (b) Held-out evaluation, descriptive: accepting 6/12 -> 5.67 pp (constant on those same regions: 9.45); 9/12 -> 10.33; all 11.13.
+  It accepts 4 from Q980_0h and 2 from AsCast. Only 3/6 within 5 pp.
+- Caveats: the p assumes independent regions and they are not (optimistic); two views were tested; a single seed;
+  it costs the expensive view (25x); effective n = 3.
 
-## Semillas (criterio escrito antes de ver los resultados)
-B `bse_high` interno con SEED=1, 2 y 3. La señal **se mantiene** solo si P2 al 50 % pasa (>= 2 pp y p <= 0,10) en las tres.
-Son repeticiones de robustez, no selección de candidato (se suman a las corridas ya declaradas de claude_code_r2).
+## Seeds (criterion written before seeing the results)
+B `bse_high` internal with SEED=1, 2 and 3. The signal **holds** only if P2 at 50 % passes (>= 2 pp and p <= 0.10) in all three.
+They are robustness repetitions, not candidate selection (they are added to the already declared runs of claude_code_r2).
 
-## P5, propuesta por MiMo (escrita antes de correrla): ¿detecta mediciones malas o solo la muestra?
-Igual que P2 al 50 %, pero la referencia al azar permuta el riesgo SOLO entre las 4 regiones de la misma muestra de prueba.
-Pasa (hay señal dentro de la muestra) si p <= 0,10. Si no pasa: el efecto de P2 es identificar la muestra fácil.
+## P5, proposed by MiMo (written before running it): does it detect bad measurements or only the specimen?
+Same as P2 at 50 %, but the random reference permutes the risk ONLY among the 4 regions of the same test specimen.
+Passes (there is signal within the specimen) if p <= 0.10. If it does not pass: the effect of P2 is identifying the easy specimen.
 
-**P5 resultado:** `bse_high` aceptadas 8,16 vs permutado dentro de la muestra 9,20 (p=0,25) -> **no pasa**. De la mejora de
-13,2 a 8,2, unos 4 pp vienen de elegir la muestra fácil y 1 pp (no distinguible del azar) de elegir regiones.
+**P5 result:** `bse_high` accepted ones 8.16 vs permuted within the specimen 9.20 (p=0.25) -> **does not pass**. Of the improvement from
+13.2 to 8.2, about 4 pp come from choosing the easy specimen and 1 pp (not distinguishable from chance) from choosing regions.
 
-**Semillas 1-3 (`bse_high`):** P2 al 50 % pasa en las tres (8,29 / 8,12 / 8,13 vs azar 13,45 / 13,12 / 13,18; p <= 0,002):
-la señal **se mantiene**. P5 no pasa en ninguna (p = 0,16 / 0,25 / 0,27): sigue siendo identificación de la muestra fácil.
+**Seeds 1-3 (`bse_high`):** P2 at 50 % passes in all three (8.29 / 8.12 / 8.13 vs chance 13.45 / 13.12 / 13.18; p <= 0.002):
+the signal **holds**. P5 does not pass in any (p = 0.16 / 0.25 / 0.27): it is still identification of the easy specimen.

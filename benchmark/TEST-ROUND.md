@@ -1,32 +1,33 @@
-# Ronda de pruebas con el promptazo: cómo trabajar
+# Test round with the big prompt: how to work
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers and rules are unchanged.
 
-Adjuntos: `CHALLENGE-3.19.md` (reto oficial completo), `BIG-PROMPT.md` (datos, lo ya probado y la pregunta) y este archivo.
-Tu nombre y tu ángulo van en el mensaje. Aquí no solo opinas: **lee, escribe tu código, ejecútalo e informa**.
+Attachments: `CHALLENGE-3.19.md` (complete official challenge), `BIG-PROMPT.md` (data, what has already been tried and the question) and this file.
+Your name and your angle are in the message. Here you do not just give an opinion: **read, write your code, run it and report**.
 
-Estas instrucciones prevalecen sobre `CONTEXT.md` y `AGENTS.md` en lo que difieran.
+These instructions prevail over `CONTEXT.md` and `AGENTS.md` wherever they differ.
 
-## Pasos
-1. Lee `benchmark/candidates/claude_code_r2.py` (método base) y `benchmark/candidates/PLANTILLA.py` (interfaz).
-2. ANTES de ejecutar nada, escribe en `borradores/r3_<nombre>/NOTAS.md`, para cada misión: fórmula, signo, parámetros,
-   vista (`bse_low` o `bse_high`), por qué tiene sentido físico y qué resultado lo refutaría.
-3. Ejecución 1 = misión Medir (`medir.py`). Ejecución 2 = misión Dudar (`dudar.py`: la base cambiando solo `risk`).
-   **Esas dos son las que cuentan.** Hasta 3 ejecuciones más SOLO para corregir errores de código, nunca para retocar
-   después de ver el resultado. Registra todas. Máximo 5 en total.
-4. El banco imprime error, P2, P5, los 6 Spearman riesgo-error y cuánto se mueven las predicciones (dispersión y
-   correlación). P5 es exploratorio: ningún resultado confirma nada.
-5. Completa `NOTAS.md` (máximo 30 líneas): p, tamaño del efecto en pp, tabla por región, en qué muestra falla y por qué
-   crees, verificado / inferido / desconocido.
+## Steps
+1. Read `benchmark/candidates/claude_code_r2.py` (baseline method) and `benchmark/candidates/PLANTILLA.py` (interface).
+2. BEFORE running anything, write in `borradores/r3_<nombre>/NOTAS.md`, for each mission: formula, sign, parameters,
+   view (`bse_low` or `bse_high`), why it makes physical sense and what result would refute it.
+3. Run 1 = Measure mission (`medir.py`). Run 2 = Doubt mission (`dudar.py`: the baseline changing only `risk`).
+   **Those two are the ones that count.** Up to 3 more runs ONLY to fix code errors, never to retouch
+   after seeing the result. Record all of them. Maximum 5 in total.
+4. The bench prints error, P2, P5, the 6 Spearman risk-error values and how much the predictions move (spread and
+   correlation). P5 is exploratory: no result confirms anything.
+5. Complete `NOTAS.md` (maximum 30 lines): p, effect size in pp, table per region, in which specimen it fails and why
+   you think so, verified / inferred / unknown.
 
-## Reglas
-- Escribe solo en `borradores/r3_<nombre>/`. No leas `HELD-OUT-RESULTS.md` ni carpetas `externo*`: ya no deciden nada.
-- Nada se ajusta con la muestra de prueba.
-- Todo se ejecuta dentro de una CAJA CERRADA (sin internet, sin tu carpeta personal, 4 hilos, 3,5 GB, 15 min).
-  Cualquier otro comando se rechaza y tu sesión termina; no encadenes. Pon en la herramienta de terminal un tiempo límite de 900000 ms.
+## Rules
+- Write only in `borradores/r3_<nombre>/`. Do not read `HELD-OUT-RESULTS.md` or `externo*` folders: they no longer decide anything.
+- Nothing is tuned with the test specimen.
+- Everything is run inside a CLOSED SANDBOX (no internet, without your personal folder, 4 threads, 3.5 GB, 15 min).
+  Any other command is rejected and your session ends; do not chain. Set a time limit of 900000 ms in the terminal tool.
 ```
 mkdir -p borradores/r3_<nombre>
 benchmark/caja.sh r3_<nombre> borradores/r3_<nombre>/analisis.py
 benchmark/caja.sh r3_<nombre> banco borradores/r3_<nombre>/medir.py
 ```
-  La primera forma ejecuta el Python que quieras (numpy, scipy, scikit-learn) pero SIN máscaras: úsala para mirar imágenes,
-  probar rasgos o depurar. La segunda es el banco interno y es la única que cuenta como ejecución. Imprime poco.
-Para leer archivos usa la herramienta de lectura. NUNCA uses `sed`, `awk`, `cat` encadenado, `;`, `|` ni `&&`: se rechazan y pierdes la sesión. Otra vista se pide con `replay.request("bse_high")`, entrenándola en `fit`.
+  The first form runs whatever Python you want (numpy, scipy, scikit-learn) but WITHOUT masks: use it to look at images,
+  try features or debug. The second is the internal bench and is the only one that counts as a run. Print little.
+To read files use the read tool. NEVER use `sed`, `awk`, chained `cat`, `;`, `|` or `&&`: they are rejected and you lose the session. Another view is requested with `replay.request("bse_high")`, training it in `fit`.

@@ -1,21 +1,23 @@
-# Resultados externos (ejecutados UNA vez, 2026-12-16 ~00:55, según FROZEN-PLAN.md)
-Entrena con 2 especímenes y prueba en el tercero. 12 regiones. Error en pp (menor es mejor).
+# Held-out evaluation results (run ONCE, 2026-12-16 ~00:55, according to FROZEN-PLAN.md)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers and statuses are unchanged.
 
-| Método | AsCast | Q980_0h | Q980_9h | Media | Coste | Papel |
+Trains on 2 specimens and tests on the third. 12 regions. Error in pp (lower is better).
+
+| Method | AsCast | Q980_0h | Q980_9h | Mean | Cost | Role |
 |---|---|---|---|---|---|---|
-| Constante (media de entrenamiento) | 17,91 | 8,33 | 16,53 | 14,26 | — | control |
-| **B, BSE barata** | 14,85 | 4,53 | 16,07 | **11,82** | 1× | **primario** |
-| B, BSE cara | 17,04 | 3,74 | 12,61 | 11,13 | 25× | secundario |
-| No supervisado (GMM) | 19,38 | 10,42 | 6,21 | 12,01 | 1× | secundario |
-| No supervisado, promedio por espécimen | 8,55 | 8,33 | 4,65 | 7,18 | 1× | preregistrado, ver aviso |
-| B barata, promedio por espécimen | 14,85 | 8,33 | 16,07 | 13,08 | 1× | control del promedio |
+| Constant (training mean) | 17.91 | 8.33 | 16.53 | 14.26 | — | control |
+| **B, cheap BSE** | 14.85 | 4.53 | 16.07 | **11.82** | 1× | **primary** |
+| B, expensive BSE | 17.04 | 3.74 | 12.61 | 11.13 | 25× | secondary |
+| Unsupervised (GMM) | 19.38 | 10.42 | 6.21 | 12.01 | 1× | secondary |
+| Unsupervised, average per specimen | 8.55 | 8.33 | 4.65 | 7.18 | 1× | preregistered, see warning |
+| B cheap, average per specimen | 14.85 | 8.33 | 16.07 | 13.08 | 1× | control for the average |
 
-Controles del starter: siempre baja 15,67 · siempre alta 14,41. Paradas erróneas (tolerancia 5 pp): B 0,75; no supervisado 0,58.
+Starter controls: always low 15.67 · always high 14.41. Wrong stops (tolerance 5 pp): B 0.75; unsupervised 0.58.
 
-## Cómo leerlo (obligatorio citar)
-- **B (primario) mejora a la constante en los 3 especímenes** (11,82 vs 14,26). Aun así predice casi lo mismo en todas las regiones (desviación 2 a 5 puntos).
-- **El externo no es independiente:** las etiquetas de los 3 especímenes ya influyeron en la elección de B.
-- **El 7,18 NO es una confirmación nueva.** El método no supervisado casi no usa el entrenamiento (el bosque solo elige el grupo), así que
-  sus predicciones externas dan las mismas cifras que las internas, donde se descubrió la idea. El preregistro no podía fallar y no aporta evidencia extra.
-  Además supone saber que las 4 imágenes son de la misma muestra, y es una estimación del nivel de la muestra, no de cada región.
-- n efectivo = 3: sin pruebas de significancia. Ninguna regla de decisión superó al azar.
+## How to read it (citing this is mandatory)
+- **B (primary) improves on the constant in the 3 specimens** (11.82 vs 14.26). Even so, it predicts almost the same in all the regions (deviation 2 to 5 points).
+- **The held-out evaluation is not independent:** the labels of the 3 specimens had already influenced the choice of B.
+- **The 7.18 is NOT a new confirmation.** The unsupervised method hardly uses the training (the random forest only chooses the cluster), so
+  its held-out predictions give the same numbers as the internal ones, where the idea was discovered. The written protocol (preregistration) could not fail and adds no extra evidence.
+  Moreover, it assumes knowing that the 4 images are from the same specimen, and it is an estimate of the specimen's level, not of each region.
+- effective n = 3: no significance tests. No decision rule beat chance.

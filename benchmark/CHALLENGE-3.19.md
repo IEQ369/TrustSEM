@@ -1,14 +1,15 @@
-# RETO 3.19 "Know when to stop" (Microscopy Hackathon 3): descripción oficial completa
+# CHALLENGE 3.19 "Know when to stop" (Microscopy Hackathon 3): full official description
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers and rules are unchanged.
 
-Todo lo que hagas es para ESTE reto. Entrega: 17 dic 2026, 23:59 EST. Se entrega un video de ~2 min, un resumen de 1-2
-páginas y el código público con README. Jurado (rúbrica no publicada): comprensión del problema, significado físico y
-robustez de la solución.
+Everything you do is for THIS challenge. Submission: 17 Dec 2026, 23:59 EST. What is submitted: a video of ~2 min, a summary of 1-2
+pages and the public code with README. Jury (rubric not published): understanding of the problem, physical meaning and
+robustness of the solution.
 
-Abajo va el texto oficial, sin cambios (DL4EM/michack3-reliable-sem, commit 9521d94, licencia MIT). Es contexto:
-sus comandos de instalación NO se ejecutan aquí.
+Below is the official text, unchanged (DL4EM/michack3-reliable-sem, commit 9521d94, MIT license). It is context:
+its installation commands are NOT run here.
 
 ---
-*Archivo oficial: README.md*
+*Official file: README.md*
 
 # Know when to stop
 
@@ -93,7 +94,7 @@ The downloader retrieves selected members of the 4.3 GB source archive using HTT
 Starter code: [MIT](LICENSE). Dataset: **CC BY 4.0**, © its original creators. Cite Bachmann, Stiefel, Müller and Mücklich, *A Systematically Designed Open-Access SEM Dataset and Robustness Benchmark for Machine Learning-Based Microstructure Segmentation: A High-Chromium Cast Iron Case Study*, Zenodo v1, DOI [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379). Dataset rights are separate from the code license.
 
 ---
-*Archivo oficial: docs/challenge.md*
+*Official file: docs/challenge.md*
 
 # Challenge: Know when to stop
 
@@ -112,7 +113,7 @@ Starter code: [MIT](LICENSE). Dataset: **CC BY 4.0**, © its original creators. 
 **Limits.** Public labels are approximate microstructure references, not perfect physical truth. There are only three specimens. Replay omits microscope overhead, registration costs, simultaneous-detector behavior, drift and specimen damage. Its cost is a numeric dwell-based proxy on the registered crop, never a measured electron dose or real acquisition time.
 
 ---
-*Archivo oficial: docs/evaluation.md*
+*Official file: docs/evaluation.md*
 
 # Evaluation protocol
 
@@ -130,7 +131,7 @@ Starter code: [MIT](LICENSE). Dataset: **CC BY 4.0**, © its original creators. 
 `Replay` stores no labels and returns only the requested view. Keep test labels and test-set diagnostics out of acquisition decisions and method tuning.
 
 ---
-*Archivo oficial: docs/plan.md*
+*Official file: docs/plan.md*
 
 # Three-day working plan
 
@@ -143,7 +144,7 @@ Starter code: [MIT](LICENSE). Dataset: **CC BY 4.0**, © its original creators. 
 **Suggested division of work.** One person handles data/registration checks, one prediction, one reliability/policy, and one evaluation/visualization; combine roles for smaller teams. A GPU is optional. Strong results can come from careful measurement and honest evaluation of simple methods.
 
 ---
-*Archivo oficial: docs/baseline-results.md*
+*Official file: docs/baseline-results.md*
 
 # Baseline results
 
@@ -178,7 +179,7 @@ With optional abstention, fitted mode accepts 1/12 regions, with conditional MAE
 See [evaluation](evaluation.md) for specimen splits, scoring and acquisition costs, and [the data guide](../data/README.md) for annotation limits.
 
 ---
-*Archivo oficial: data/README.md*
+*Official file: data/README.md*
 
 # Public data and reproducibility
 

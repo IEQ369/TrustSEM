@@ -1,5 +1,5 @@
 # Code and results
-File names, identifiers (functions, variables, column names), printed messages and the working notes (`*.md`) in this folder are in Spanish, the language the team worked in. Comments and docstrings of every script are in English.
+The team worked in Spanish. Script names, identifiers (functions, variables, column names), printed messages and the names of the result folders are still in Spanish. Comments and docstrings of every script are in English, and the working notes (`*.md`: written protocols, findings, prompts) are English translations of the Spanish originals, which remain in the git history.
 
 From the repository root (Python 3.10+):
 ```bash

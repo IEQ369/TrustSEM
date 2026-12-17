@@ -1,22 +1,23 @@
-# Preregistro U1: unir los rasgos sin rango de Fable y de NVIDIA (16 dic ~16:00, ANTES de ejecutar)
+# Written protocol (preregistration) U1: joining the features without rank of Fable and of NVIDIA (16 Dec ~16:00, BEFORE running)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-**Una sola configuración:** 14 rasgos de rango (base) + 5 locales sin rango (NVIDIA) + 8 globales del histograma (Fable).
-Mismo bosque, muestreo, umbral 0,5 y vista `bse_low`. Semillas 12345, 1, 2 y 3: son repeticiones, no selección.
+**One single configuration:** 14 rank features (baseline) + 5 local ones without rank (NVIDIA) + 8 global ones from the histogram (Fable).
+Same random forest, sampling, threshold 0.5 and view `bse_low`. Seeds 12345, 1, 2 and 3: they are repetitions, not selection.
 
-**Referencias (media de 4 semillas):** base 14,00 · NVIDIA 12,93 · Fable 13,64 · AsCast de la base 15,95.
+**References (mean of 4 seeds):** baseline 14.00 · NVIDIA 12.93 · Fable 13.64 · AsCast of the baseline 15.95.
 
-**Criterios (sobre la media de las 4 semillas)**
-- **Aporta** si MAE <= 12,43 (0,5 pp mejor que la mejor por separado) y correlación por región >= 0,55.
-- **Mejora útil** solo si además AsCast <= 17,95 (no más de 2 pp peor que la base).
-- En cualquier otro caso no se adopta. No se prueban variantes de la unión.
+**Criteria (on the mean of the 4 seeds)**
+- **It contributes** if MAE <= 12.43 (0.5 pp better than the best one separately) and correlation per region >= 0.55.
+- **Useful improvement** only if, in addition, AsCast <= 17.95 (no more than 2 pp worse than the baseline).
+- In any other case it is not adopted. No variants of the union are tried.
 
-El método entregado sigue siendo B pase lo que pase: esto es un hallazgo interno, sobre 12 regiones ya muy usadas.
+The delivered method remains B whatever happens: this is an internal finding, on 12 regions already heavily used.
 
-## Resultado (16 dic ~16:07)
-MAE medio **12,74** (12,64-12,93) · AsCast **19,75** · correlación +0,62 · dispersión ~0,43.
-No llega a <= 12,43 ni cumple AsCast <= 17,95: **no se adopta**.
+## Result (16 Dec ~16:07)
+Mean MAE **12.74** (12.64-12.93) · AsCast **19.75** · correlation +0.62 · dispersion ~0.43.
+It does not reach <= 12.43 nor meet AsCast <= 17.95: **it is not adopted**.
 
-**Observación NO prerregistrada** (exploratoria): la ambigüedad del bosque de U1 pasa P5 en las 4 semillas
-(p = 0,008 / 0,014 / 0,017 / 0,015) y al aceptar el 50 % el error queda en 7,6-9,2 pp. Es la primera vez que una señal
-ordena regiones dentro de la muestra de forma estable entre semillas. Reservas: apareció mirando, tras muchas pruebas,
-sobre las mismas 12 regiones; las semillas no sustituyen datos nuevos.
+**Observation NOT preregistered** (exploratory): the ambiguity of U1's random forest passes P5 in the 4 seeds
+(p = 0.008 / 0.014 / 0.017 / 0.015) and on accepting the 50 % the error stays at 7.6-9.2 pp. It is the first time that a signal
+ranks regions within the specimen in a stable way across seeds. Caveats: it appeared while looking, after many tests,
+on the same 12 regions; the seeds do not substitute for new data.

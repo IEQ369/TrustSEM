@@ -1,18 +1,19 @@
-# Preregistro: ¿la dispersión entre árboles (S9 de MiMo) ordena imágenes que nunca usamos? (16 dic ~23:45, ANTES de ejecutar)
+# Written protocol (preregistration): does the dispersion among trees (MiMo's S9) rank images we never used? (16 Dec ~23:45, BEFORE running)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-**Señal:** riesgo = desviación típica entre los 120 árboles de la fracción que cada uno predice (`candidates/mimo2_s9_sem.py`).
-Sin máscaras. **Ya visto (no es ciego):** en el banco interno, P5 p = 0,009 (semilla 12345), 0,568 (1), 0,035 (2), 0,037 (3): 3 de 4 semillas bajo 0,05, aceptadas 9,1-9,8 frente a 13,9-14,1 (la 1: 13,5).
-Probada ~45 ideas el mismo día: una p de 0,009 entre tantas puede ser suerte.
+**Signal:** risk = standard deviation among the 120 trees of the fraction that each one predicts (`candidates/mimo2_s9_sem.py`).
+No masks. **Already seen (it is not blind):** on the internal bench, P5 p = 0.009 (seed 12345), 0.568 (1), 0.035 (2), 0.037 (3): 3 of 4 seeds below 0.05, accepted ones 9.1-9.8 versus 13.9-14.1 (seed 1: 13.5).
+~45 ideas tested the same day: a p of 0.009 among so many may be luck.
 
-**Prueba (idéntica a `PROTOCOL-CONFIRMATION.md`):** 24 imágenes Helios NanoLab, BSE dwell bajo, 5 y 20 kV (8 por muestra), que no
-sirvieron para elegir la señal. Se entrena con las 4 regiones de UNA muestra (10 kV) y se evalúan las 16 imágenes de las otras dos; tres
-entrenamientos. Semillas 12345, 1, 2 y 3: riesgo y error de cada imagen se PROMEDIAN; una sola prueba.
-**Estadístico:** error medio de las 8 (50 %) de menor riesgo; referencia: permutar el riesgo dentro de cada muestra y kV.
-**Se confirma** solo si p <= 0,05 (una cola), ganancia >= 1 pp y ganancia positiva en los 3 entrenamientos.
-Si no, se cierra como las demás. Se informa también el proxy "fracción predicha". No se cambia nada después de ver los números.
-El método entregado sigue siendo B pase lo que pase; no se evalúa la prueba externa.
+**Test (identical to `PROTOCOL-CONFIRMATION.md`):** 24 Helios NanoLab images, BSE low dwell, 5 and 20 kV (8 per specimen), which were not
+used to choose the signal. Training is on the 4 regions of ONE specimen (10 kV) and the 16 images of the other two are evaluated; three
+training runs. Seeds 12345, 1, 2 and 3: risk and error of each image are AVERAGED; a single test.
+**Statistic:** mean error of the 8 (50 %) with lowest risk; reference: permute the risk within each specimen and kV.
+**Confirmed** only if p <= 0.05 (one-tailed), gain >= 1 pp and positive gain in the 3 training runs.
+If not, it is closed like the others. The proxy "predicted fraction" is also reported. Nothing is changed after seeing the numbers.
+The delivered method remains B whatever happens; the held-out evaluation is not evaluated.
 
-## Resultado (16 dic ~23:30): NO SE CONFIRMA
-Imágenes nuevas (24, 5 y 20 kV): error medio 14,75 pp; dispersión entre árboles: aceptadas 13,42 pp, ganancia **-0,02 pp**, **p = 0,525**;
-por entrenamiento -0,17, +0,12, +0,00. Proxy (fracción predicha): ganancia -0,12, p = 0,541. Cerrada: no es una señal de duda.
-La señal pasó el banco interno en 3 de 4 semillas (12 regiones), pero no mejora nada en imágenes que no sirvieron para elegirla.
+## Result (16 Dec ~23:30): NOT CONFIRMED
+New images (24, 5 and 20 kV): mean error 14.75 pp; dispersion among trees: accepted ones 13.42 pp, gain **-0.02 pp**, **p = 0.525**;
+per training run -0.17, +0.12, +0.00. Proxy (predicted fraction): gain -0.12, p = 0.541. Closed: it is not a doubt signal.
+The signal passed the internal bench in 3 of 4 seeds (12 regions), but it improves nothing on images that were not used to choose it.

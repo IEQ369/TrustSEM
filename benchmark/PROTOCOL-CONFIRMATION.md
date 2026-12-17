@@ -1,22 +1,23 @@
-# Preregistro C1: ¿la duda de U1 ordena imágenes que nunca usamos? (16 dic, ANTES de ejecutar)
+# Written protocol (preregistration) C1: does U1's doubt rank images we never used? (16 Dec, BEFORE running)
+> English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 
-Diseño revisado con Fable y MiMo (notas/consultas/CONFIRMACION-*.md).
+Design reviewed with Fable and MiMo (notas/consultas/CONFIRMACION-*.md).
 
-**Imágenes nuevas:** Helios NanoLab, BSE, dwell bajo, **5 y 20 kV** (las del reto son de 10 kV): 24, 8 por muestra.
-**Entrenamiento:** las 4 regiones de UNA muestra (10 kV); se evalúa en las 16 imágenes de las otras dos. Tres entrenamientos.
-**Semillas 12345, 1, 2, 3:** el riesgo y el error de cada imagen se PROMEDIAN; hay una sola prueba (no cuentan como réplicas).
-**Estadístico:** error medio de las 8 (50 %) de menor riesgo. Referencia: permutar el riesgo dentro de cada muestra y kV.
-Ganancia = referencia - observado, promediada en los 3 entrenamientos.
+**New images:** Helios NanoLab, BSE, low dwell, **5 and 20 kV** (those of the challenge are 10 kV): 24, 8 per specimen.
+**Training:** the 4 regions of ONE specimen (10 kV); evaluation is on the 16 images of the other two. Three training runs.
+**Seeds 12345, 1, 2, 3:** the risk and the error of each image are AVERAGED; there is a single test (they do not count as replicates).
+**Statistic:** mean error of the 8 (50 %) with lowest risk. Reference: permute the risk within each specimen and kV.
+Gain = reference - observed, averaged over the 3 training runs.
 
-**Se confirma la señal** solo si: p <= 0,05 (una cola), ganancia >= 1 pp y ganancia positiva en los 3 entrenamientos.
-**Es mérito de U1** solo si además su ganancia supera a la del método base en >= 1 pp.
-**Se informa también:** la misma prueba usando como riesgo la fracción predicha (proxy trivial) y el riesgo medio por kV.
+**The signal is confirmed** only if: p <= 0.05 (one-tailed), gain >= 1 pp and positive gain in the 3 training runs.
+**It is to U1's credit** only if, in addition, its gain exceeds that of the baseline method by >= 1 pp.
+**Also reported:** the same test using as risk the predicted fraction (trivial proxy) and the mean risk per kV.
 
-No se cambia nada después de ver los resultados. Límites: son las mismas 3 muestras (quizá los mismos campos a otro voltaje);
-no prueba nada sobre muestras, materiales ni equipos nuevos.
+Nothing is changed after seeing the results. Limits: they are the same 3 specimens (perhaps the same fields at another voltage);
+it proves nothing about new specimens, materials or instruments.
 
-## Resultado (16 dic ~16:33). `python benchmark/confirmacion.py` (`--informe` relee las filas)
-U1, imágenes nuevas: error 14,11 pp · al 50 % por duda 11,51 · ganancia **+0,90** · **p=0,224** · por entrenamiento -0,42 +0,79 +2,33.
-Base: error 14,74 · al 50 % 13,70 · ganancia +0,37 · p=0,366. Proxy (fracción predicha): sin señal.
-**No se confirma** (p > 0,05, ganancia < 1 y un entrenamiento negativo). La señal vista en la unión no aguanta imágenes nuevas.
-Descriptivo, no era la prueba: U1 se equivoca algo menos que la base en 5 y 20 kV (14,11 frente a 14,74).
+## Result (16 Dec ~16:33). `python benchmark/confirmacion.py` (`--informe` re-reads the rows)
+U1, new images: error 14.11 pp · at 50 % by doubt 11.51 · gain **+0.90** · **p=0.224** · per training run -0.42 +0.79 +2.33.
+Baseline: error 14.74 · at 50 % 13.70 · gain +0.37 · p=0.366. Proxy (predicted fraction): no signal.
+**Not confirmed** (p > 0.05, gain < 1 and one negative training run). The signal seen in the union does not hold up on new images.
+Descriptive, it was not the test: U1 errs somewhat less than the baseline at 5 and 20 kV (14.11 versus 14.74).
