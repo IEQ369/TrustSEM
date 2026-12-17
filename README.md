@@ -62,7 +62,7 @@ Code, analyses and reviews were produced with AI assistants (Claude Code and Cla
 
 ## Credits and licenses
 
-- **Team:** Isai Espinoza Quiroga ([IEQ369](https://github.com/IEQ369)), Saul Cordova Villaroel ([SaulCr0c0](https://github.com/SaulCr0c0)) and [ErikaCA99](https://github.com/ErikaCA99).
+- **Team:** Isai Espinoza Quiroga ([IEQ369](https://github.com/IEQ369)), Saul Cordova Villaroel ([SaulCr0c0](https://github.com/SaulCr0c0)) and [ErikaCA99](https://github.com/ErikaCA99); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia.
 - **Our code and documents:** MIT, see [`LICENSE`](LICENSE).
 - **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), **CC BY 4.0**.
 - **Starter code:** MIT (DL4EM/michack3-reliable-sem).

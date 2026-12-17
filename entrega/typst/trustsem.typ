@@ -28,7 +28,7 @@
   #v(-0.45em)
   #text(font: "Liberation Sans", size: 15pt, weight: "bold", hyphenate: false)[TrustSEM: Is Another Image Worth Taking?]
   #v(-0.55em)
-  #text(font: "Liberation Sans", size: 7.4pt, fill: grey)[Isai Espinoza Quiroga · Saul Cordova Villaroel · ErikaCA99 · Machine Learning for Microscopy Hackathon 3 · 17 December 2026]
+  #text(font: "Liberation Sans", size: 7.4pt, fill: grey)[Isai Espinoza Quiroga · Saul Cordova Villaroel · ErikaCA99 — Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia · MicHack 3 · 17 December 2026]
   #v(-0.15em)
   #line(length: 100%, stroke: 0.6pt + ink)
   #v(-0.4em)
