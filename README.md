@@ -4,7 +4,7 @@
 
 A scanning electron microscope can take a fast, noisy image or a slow, clean one. We measure the eutectic-carbide area fraction in high-chromium cast-iron SEM images and ask two things: does the slow image (≈25× the cost, 20–33× by field) improve the measurement enough to pay for it, and can a program tell when it does?
 
-[2-page summary (PDF)](submission/typst/TrustSEM-summary.pdf) · [notebook](contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](submission/CIFRAS_CONGELADAS.md)
+[2-page summary (PDF)](submission/TrustSEM-summary.pdf) · [notebook](submission/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/submission/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](submission/CIFRAS_CONGELADAS.md)
 
 ## The answer in four lines
 
@@ -25,14 +25,14 @@ Every published number is traced to a file in [`submission/CIFRAS_CONGELADAS.md`
 
 ## Reproduce
 
-The notebook rebuilds the tables and figures from the saved results in `benchmark/resultados/`; nothing is trained.
+The notebook (`submission/TrustSEM_notebook.ipynb`, saved with its outputs) rebuilds every table and figure from the saved results in `benchmark/resultados/`, including the exploratory checks of N1; nothing is trained. It runs in well under a minute.
 
 ```bash
 git clone https://github.com/IEQ369/TrustSEM && cd TrustSEM
 python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -r contributions/SaulCr0c0/ronda2/requirements.txt
+python -m pip install -r submission/requirements.txt
 python -m pip install jupyterlab ipykernel
-jupyter lab contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
+jupyter lab submission/TrustSEM_notebook.ipynb
 ```
 
 - **Data:** `data/datos_procesados.zip` (48 images, 12 masks, CC BY 4.0).
@@ -43,10 +43,10 @@ jupyter lab contributions/SaulCr0c0/ronda2/TrustSEM_notebook.ipynb
 
 | Folder | Content |
 |---|---|
-| `submission/` | 2-page summary (PDF and Typst source), Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
+| `submission/` | 2-page summary (PDF and Typst source), the notebook and its builder, Markdown summaries (`SUMMARY_EN.md`, `RESUMEN_ES.md`), figures, frozen numbers |
 | `benchmark/` | benchmark harness, candidates, written protocols (`PREREGISTRO-*.md`), saved results |
 | `agent-reports/` | reports of the independent AI agents and our audits of them |
-| `contributions/` | each team member's contributions (notebook, figures, image inspection) |
+| `contributions/` | each team member's working contributions (earlier notebook versions, figures, image inspection) |
 | `RESEARCH.md` | the whole trail: hypotheses, negative results, findings and audits |
 | `docs/`, `team/` | the team's learning notes, task sheets and working files (Spanish; start at `team/README_equipo.md`) |
 
@@ -63,7 +63,7 @@ Code, analyses and reviews were produced with AI assistants (Claude Code and Cla
 ## Credits and licenses
 
 - **Team:** Isai Espinoza Quiroga ([IEQ369](https://github.com/IEQ369)), Saul Cordova Villaroel ([SaulCr0c0](https://github.com/SaulCr0c0)) and [ErikaCA99](https://github.com/ErikaCA99); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia.
-- **External advisor and reviewer:** Willy Menacho (ICMAB-CSIC, Barcelona), who advised the team on the submission and reviewed the repository independently ([issue #1](https://github.com/IEQ369/TrustSEM/issues/1)).
+- **Supervising researcher:** Willy Menacho (ICMAB-CSIC, Barcelona), who also reviewed the repository independently ([issue #1](https://github.com/IEQ369/TrustSEM/issues/1)).
 - **Our code and documents:** MIT, see [`LICENSE`](LICENSE).
 - **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), **CC BY 4.0**.
 - **Starter code:** MIT (DL4EM/michack3-reliable-sem).
