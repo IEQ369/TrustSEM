@@ -6,7 +6,7 @@ We estimate the eutectic-carbide area fraction in high-Cr cast-iron SEM images a
 
 ## 2. The tree (status of every line of work)
 ```mermaid
-flowchart TD
+flowchart LR
   R["Measure the carbide fraction and know when not to trust it"]
   R --> A["A. Measure"]
   R --> B["B. Decide: accept, buy another view, abstain"]
@@ -26,11 +26,17 @@ flowchart TD
   B --> B6["Ceiling for buying the second view: 1.0 to 1.3 pp [E]"]
   P --> P1["Voltage: BSE error falls from 5 to 20 kV for a threshold, not for the forest [E]"]
   P --> P2["N1 estimate falls 4.4 pp from 10 to 20 kV [E]"]
-  classDef ok fill:#e8e8e8,stroke:#171717;
-  classDef bad fill:#f4e3df,stroke:#A33D2D;
+  classDef head fill:#171717,stroke:#171717,color:#ffffff,font-weight:bold;
+  classDef ok fill:#dfe9df,stroke:#2f5d2f,color:#171717;
+  classDef bad fill:#f4d9d3,stroke:#A33D2D,color:#171717;
+  classDef open fill:#f2f2f2,stroke:#737373,color:#171717;
+  class R,A,B,P head;
   class A2,N1,NN,B6,P1,P2 ok;
   class A3,A4,N6,B1,B2,B4 bad;
+  class A1,B3,B5 open;
 ```
+
+Colours: green = kept as a result (confirmatory or exploratory), red = worse or refuted, grey = control or inconclusive. Every box has dark text on a light fill, so it reads the same in GitHub's light and dark themes.
 
 ## 3. Chronology
 | When (Bolivia) | What happened | Where |
