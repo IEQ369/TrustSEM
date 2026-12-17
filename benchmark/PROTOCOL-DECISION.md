@@ -27,5 +27,5 @@ remains the measurement of B accepting everything. Neither thresholds nor signal
 Signal: at 50 % coverage 12.91 versus 13.96, P5 p=0.213 (P2 p=0.309).
 Policy: coverage 54 % (10 accept directly, 14 request another view, 11 of them abstain), error of the accepted ones 14.34 versus
 13.96 accepting everything and 13.77 at random (p=0.671); 85 % of the accepted ones err by > 5 pp; cost 15.6x.
-Correction during the analysis: the first version of `diagnostico_decide.py` wrongly assigned the training specimen of
+Correction during the analysis: the first version of `diagnostic_decide.py` wrongly assigned the training specimen of
 each row (it gave 13.79, p=0.37). The program in the bench was correct; once corrected, the 24 rows match. Rule unchanged.

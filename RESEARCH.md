@@ -61,10 +61,10 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 | Fine-tuned MicroNet U-Net | 8.12 (3 seeds), AsCast Nital −45 pp every seed | [E] promising, internal only | `agentes-17dic/RESULTADO_sonnet_fable.md` |
 | Stop signals (>50) | none confirmed on new images; the two best failed | [R] | `PROTOCOL-DISPERSION.md`, `-RISK.md` |
 | I1, I2, D1 | p=0.935 / coverage 26 % / p=0.058 | [R] / [R] / inconclusive | `PROTOCOL-AUTONOMY.md` |
-| Second view (BSE low→high) | ceiling 1.30 internal, 1.03 (B), 1.33 (N1) pp; high dwell worse on average | [E] bounded benefit | `autonomia_hc_ha.py` |
+| Second view (BSE low→high) | ceiling 1.30 internal, 1.03 (B), 1.33 (N1) pp; high dwell worse on average | [E] bounded benefit | `autonomy_hc_ha.py` |
 | Retrospective oracles, 136 pairs (within 5 pp) | B cheap 29, N1 cheap 59, N1 choosing the view 69, choosing B or N1 on the cheap view 76, everything 90 | [E] headroom, not a policy | `archive/agent-reports/agentes-17dic-revision/` |
 | E1 secondary carbides; E2 unseen tiles | refuted / partial (macro 7.79; AsCast 12.37) | [R] / [E] | `PROTOCOL-AUTONOMY.md` |
-| Forest B against N1 on the 114 unseen tiles (protocol written first, run once) | B 15.31, N1 7.79, training mean 17.84 (AsCast 16.17 / 12.37 / 18.31; Q980 0h 17.22 / 7.64 / 19.14; Q980 9h 12.54 / 3.35 / 16.07); N1 lower in 3 of 3 specimens and 11 of 11 fields; no p-values | [E] same 12 fields, tiles not independent; B stays the delivered method | `PROTOCOL-AUTONOMY.md`, `b_vs_n1_teselas.py` |
+| Forest B against N1 on the 114 unseen tiles (protocol written first, run once) | B 15.31, N1 7.79, training mean 17.84 (AsCast 16.17 / 12.37 / 18.31; Q980 0h 17.22 / 7.64 / 19.14; Q980 9h 12.54 / 3.35 / 16.07); N1 lower in 3 of 3 specimens and 11 of 11 fields; no p-values | [E] same 12 fields, tiles not independent; B stays the delivered method | `PROTOCOL-AUTONOMY.md`, `b_vs_n1_tiles.py` |
 
 ## 5. What we decided, and why
 1. **Deliver B** as the measurement (`fraction`); `accept` is always true and `risk` is the forest ambiguity, **not validated as confidence**. N1 is reported as an exploratory finding, not as the delivered method.

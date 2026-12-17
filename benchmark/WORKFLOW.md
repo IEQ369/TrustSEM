@@ -12,7 +12,7 @@ One cycle = one small question. Another one is not started without noting down t
 
 ## Tree exploration (separate from the council)
 The council gives opinions; the tree **tests**. Each AI receives `PROMPT-TREE.md` and a branch (A measure, B doubt, C request view):
-`benchmark/lanzar_arbol.sh <modelo> <nombre> <rama>`. They do not see each other. The coordinator verifies the findings
+`benchmark/launch_tree.sh <modelo> <nombre> <rama>`. They do not see each other. The coordinator verifies the findings
 (3 seeds), merges what is new into `TREE.md` and, if there is time left, launches another generation from the best nodes.
 
 | Council role | Model |

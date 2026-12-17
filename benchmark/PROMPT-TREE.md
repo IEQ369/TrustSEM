@@ -40,8 +40,8 @@ say what was overlooked. Changing seeds or tuning numbers until it comes out wel
 Python runs ONLY in the closed sandbox (no internet, 4 threads, 3.5 GB, 15 min). Set a time limit of 900000 ms.
 ```
 mkdir -p borradores/arbol_<nombre>
-benchmark/caja.sh arbol_<nombre> borradores/arbol_<nombre>/analisis.py
-benchmark/caja.sh arbol_<nombre> banco borradores/arbol_<nombre>/nodo_01.py
+benchmark/sandbox.sh arbol_<nombre> borradores/arbol_<nombre>/analisis.py
+benchmark/sandbox.sh arbol_<nombre> banco borradores/arbol_<nombre>/nodo_01.py
 ```
 The first form is free analysis without masks; the second is the internal bench (it counts as a node). To read files use
 the read tool. Another view is requested inside `decidir`. Print little.

@@ -7,8 +7,8 @@ AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 os.environ["EXTRA"] = "0"
 import claude_code_r2 as b
-import datos_extra, harness
-from campana_final import leer, MAGENTA
+import extra_data, harness
+from final_campaign import leer, MAGENTA
 b.VISTA = "bse_low"
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
 L = lambda p: list(csv.DictReader(open(p)))
@@ -16,7 +16,7 @@ tes = L(AQUI / "results/campana_final/e2_teselas.csv")
 salida = AQUI / "results/campana_final"; filas = []
 for ret in sorted({r["specimen"] for r in tes}):
     m = b.Metodo(); m.fit(harness.VistaEntrenamiento(ds, [r for r in ds.regions if r["specimen"] != ret]))
-    ex = datos_extra.DatosExtra({ret}); cache = {}
+    ex = extra_data.DatosExtra({ret}); cache = {}
     for r in [t for t in tes if t["specimen"] == ret]:
         if r["id"] not in cache: cache[r["id"]] = leer(ex, r["id"])
         img, rgb = cache[r["id"]]; y, x = int(r["y"]), int(r["x"]); tile = img[y:y + 512, x:x + 512]

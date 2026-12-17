@@ -1,5 +1,5 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-"""Generates archive/notebook_16dec/TrustSEM.ipynb (without outputs). Run it with ejecutar_notebook.py to embed the outputs."""
+"""Generates archive/notebook_16dec/TrustSEM.ipynb (without outputs). Run it with run_notebook.py to embed the outputs."""
 import json
 from pathlib import Path
 
@@ -158,7 +158,7 @@ More than 45 signals were tried (forest ambiguity, view and model disagreement, 
 etch/dwell, out-of-distribution distance, calibration, two-tone separability and many more, by several AI assistants). **None was validated.**
 """)
 code("""
-r = subprocess.run([sys.executable, "benchmark/diagnostico_decide.py"], capture_output=True, text=True, cwd=ROOT)
+r = subprocess.run([sys.executable, "benchmark/diagnostic_decide.py"], capture_output=True, text=True, cwd=ROOT)
 print(r.stdout[-1800:] or r.stderr[-1800:])
 """)
 md("""

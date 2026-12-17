@@ -25,8 +25,8 @@ These instructions prevail over `CONTEXT.md` and `AGENTS.md` wherever they diffe
   Any other command is rejected and your session ends; do not chain. Set a time limit of 900000 ms in the terminal tool.
 ```
 mkdir -p borradores/r3_<nombre>
-benchmark/caja.sh r3_<nombre> borradores/r3_<nombre>/analisis.py
-benchmark/caja.sh r3_<nombre> banco borradores/r3_<nombre>/medir.py
+benchmark/sandbox.sh r3_<nombre> borradores/r3_<nombre>/analisis.py
+benchmark/sandbox.sh r3_<nombre> banco borradores/r3_<nombre>/medir.py
 ```
   The first form runs whatever Python you want (numpy, scipy, scikit-learn) but WITHOUT masks: use it to look at images,
   try features or debug. The second is the internal bench and is the only one that counts as a run. Print little.

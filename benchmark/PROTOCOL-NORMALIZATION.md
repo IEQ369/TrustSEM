@@ -22,4 +22,4 @@ Per specimen: AsCast 23.06 · Q980_0h 26.48 · Q980_9h 7.64.
 According to the criteria: **inconclusive** (the dispersion rises but the correlation drops). **There is no useful improvement.**
 Measured: the rank is what flattens the predictions. Without it they move, but often in the opposite direction to the truth
 (AsCast: correlation -0.73 and -0.52). Inferred: the brightness it lets through is not equivalent to amount of carbide.
-Reproduce: `python benchmark/diagnostico_norm.py claude_code_r2_R2-1 claude_code_n1`
+Reproduce: `python benchmark/diagnostic_norm.py claude_code_r2_R2-1 claude_code_n1`

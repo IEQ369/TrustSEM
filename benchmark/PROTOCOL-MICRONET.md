@@ -20,7 +20,7 @@ GPU memory.
 
 ## Result (16 Dec ~19:40): REFUTED
 Internal MAE **19.66** (B 13.96) · AsCast 23.74 · 0h 28.16 · 9h 7.09 · dispersion 1.04 · correlation -0.22 · P5 p=0.317.
-74 s, 0.08 GB of GPU. Diagnosis (`diagnostico_micronet.py`): within the same specimen IoU 0.635 (B 0.686), so the
+74 s, 0.08 GB of GPU. Diagnosis (`diagnostic_micronet.py`): within the same specimen IoU 0.635 (B 0.686), so the
 features are wired correctly; on changing specimen it falls to 0.540 (B 0.586). No variants are tried.
 
 Limit (consultation with Fable and MiMo): the features and the rank normalization change at the same time; the result holds for the

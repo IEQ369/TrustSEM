@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 # Closed sandbox (bubblewrap) so that AIs can run Python with no network, without your home folder and with limits.
-#   benchmark/caja.sh <nombre> borradores/<nombre>/analisis.py         free analysis (WITHOUT masks)
-#   benchmark/caja.sh <nombre> banco borradores/<nombre>/candidato.py  internal bench (never the held-out evaluation)
+#   benchmark/sandbox.sh <nombre> borradores/<nombre>/analisis.py         free analysis (WITHOUT masks)
+#   benchmark/sandbox.sh <nombre> banco borradores/<nombre>/candidato.py  internal bench (never the held-out evaluation)
 set -o pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"
-uso(){ echo "uso: benchmark/caja.sh <nombre> [banco] borradores/<nombre>/<archivo>.py"; exit 2; }
+uso(){ echo "uso: benchmark/sandbox.sh <nombre> [banco] borradores/<nombre>/<archivo>.py"; exit 2; }
 N="$1"; shift
 [[ "$N" =~ ^[a-z0-9_]{1,30}$ ]] || uso
 MODO=libre; [ "$1" = banco ] && { MODO=banco; shift; }

@@ -10,7 +10,7 @@ class Metodo:
 ```
 Environment: `.venvs/sem319/bin/python` (numpy, scipy, scikit-learn; `from reliable_sem.core import normalize, otsu, ThresholdModel`). No scikit-image or PyTorch. **Do not read `harness.py`, `core.py` or other people's candidates** unless something fails.
 ## Testing (internal mode only; the bench counts your runs, maximum 5)
-`benchmark/caja.sh <nombre> banco borradores/<nombre>/candidato_<nombre>.py` (closed box; without `banco` it runs your free script, without masks)
+`benchmark/sandbox.sh <nombre> banco borradores/<nombre>/candidato_<nombre>.py` (closed box; without `banco` it runs your free script, without masks)
 Compare your `MAE(todas)` with the controls it prints. Short session: maximum ~8 turns, command outputs ≤30 lines.
 ## Controls (internal MAE): training mean 15.36 · always low 15.67 · always high 14.41 · random 14.43
 ## Lessons in force (measured; do not repeat them)

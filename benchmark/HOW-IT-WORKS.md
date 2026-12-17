@@ -27,18 +27,18 @@ the fine detail; how much the neighbourhood varies (2 sizes); and the difference
 - `evaluar`: **internal** mode (trains on 1 specimen, tests on 2; for experimenting) and **held-out** mode (trains on 2, tests on 1; once).
 
 ## Other pieces
-- `senal.py`: does the prediction move with the photo?, is the risk useful for abstaining? (P2 versus chance; P5 within each specimen)
-- `datos_extra.py`: allows using the full dataset, only from the training specimens.
-- `caja.sh`: encloses the code of the other AIs (no internet, limited memory).
-- `reproducir.py`, `figura_prediccion.py`: tables and figures.
-- `patrones.py`, `fisica.py`, `fisica_graficas.py`: exploration with plots (they look at the answers; they are not results).
+- `stop_signal.py`: does the prediction move with the photo?, is the risk useful for abstaining? (P2 versus chance; P5 within each specimen)
+- `extra_data.py`: allows using the full dataset, only from the training specimens.
+- `sandbox.sh`: encloses the code of the other AIs (no internet, limited memory).
+- `reproduce.py`, `figure_prediction.py`: tables and figures.
+- `patterns.py`, `physics.py`, `physics_plots.py`: exploration with plots (they look at the answers; they are not results).
 
 ## What was added over time, in order
 1. **Challenge starter:** a grey threshold (Otsu). It serves as a reference.
 2. **Round of candidates:** thresholds, per-pixel random forest (MiMo), histogram regression, label-free clustering.
    The per-pixel random forest won: it is the base of the method.
 3. **Switches to measure each improvement:** extra data, blend with the mean, seed, expensive view. The extra data and the
-   blend did not help; the submission goes without them (`EXTRA=0`; `reproducir.py` fixes it).
+   blend did not help; the submission goes without them (`EXTRA=0`; `reproduce.py` fixes it).
 4. **Rules for requesting another view or abstaining:** none beat chance. It always accepts.
 5. **Tests of the weakness:** removing the rank, adding rank-free features, joining them. They were not adopted.
 6. **Confirmation with 24 new images** and **tree of experiments**: no validated doubt signal.

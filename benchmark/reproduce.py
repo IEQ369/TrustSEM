@@ -2,7 +2,7 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """Regenerates from scratch the per-region table, the official comparators and the final figure.
 
-Usage (from the root):  python benchmark/reproducir.py
+Usage (from the root):  python benchmark/reproduce.py
 This is not a new evaluation: it repeats the frozen held-out runs (FROZEN-PLAN.md) to reproduce them,
 without tuning anything and without writing to intentos.log. Outputs in benchmark/results/reproduccion/.
 """

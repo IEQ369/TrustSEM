@@ -7,7 +7,7 @@ from PIL import Image
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 os.environ["EXTRA"] = "0"
-import raiz_n1_fable as n1, datos_extra, harness
+import raiz_n1_fable as n1, extra_data, harness
 L = lambda p: list(csv.DictReader(open(p)))
 VERDE = (0, 255, 0); MAGENTA = (255, 0, 255)
 salida = AQUI / "results/campana_final"; salida.mkdir(parents=True, exist_ok=True)
@@ -22,7 +22,7 @@ def e1():
     ids = {r["specimen"]: [] for r in rows}
     camp = {}
     for r in rows:
-        ex = datos_extra.DatosExtra({r["specimen"]})
+        ex = extra_data.DatosExtra({r["specimen"]})
         img, rgb = leer(ex, r["id"]); h, w = img.shape; sh, sw = min(1024, h), min(1024, w); t, l = (h - sh) // 2, (w - sw) // 2
         c = rgb[t:t + sh, l:l + sw]; mag = np.all(c == MAGENTA, -1).mean(); ver = np.all(c == VERDE, -1).mean()
         key = (r["specimen"], r["kind"], r["etching"], r["mag"], r["sem"] if "sem" in r else "")
@@ -37,11 +37,11 @@ def e1():
 
 def e2():
     ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
-    meta = datos_extra._leer_meta(datos_extra.XLSX)
+    meta = extra_data._leer_meta(extra_data.XLSX)
     filas = []
     for ret in sorted({r["specimen"] for r in ds.regions}):
         m = n1.Metodo(); m.fit(harness.VistaEntrenamiento(ds, [r for r in ds.regions if r["specimen"] != ret]))
-        ex = datos_extra.DatosExtra({ret})
+        ex = extra_data.DatosExtra({ret})
         cand = [f for f in ex.filas(detector="BSE", dwell="low") if f["voltage"] == 10000 and f["sem"].startswith("Helios")]
         vistos = set()
         for f in cand:

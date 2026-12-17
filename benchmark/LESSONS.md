@@ -19,7 +19,7 @@ Internal bench (trains on 1 specimen, validates on another). Controls: training_
 4. **The drift between specimens dominates:** the definition of "carbide" changes from one specimen to another. A random forest trained on one specimen anchors itself to its prior (B, attempt 1: 17.8 pp); the EM prior correction **makes it worse** (22.4 pp).
 5. What DID improve things somewhat: **normalising by range within each image** (B) and **blending the image estimate with the training mean** (E). Both improve in all 3 specimens versus the mean (differences of 1–3 pp; no significance with n = 3).
 
-## Diagnosis across candidates (`analizar_filas.py`, 21:30) — verified
+## Diagnosis across candidates (`analyze_rows.py`, 21:30) — verified
 6. **The bias changes sign depending on the specimen:** the 5 candidates underestimate one (−10 to −18 pp) and overestimate the other two (+4 to +19 pp). A sign that the image→label relationship depends on the specimen, not only on the noise.
 7. **The true fractions differ a lot between specimens** (one is around 32–62 %, others 19–42 %): an estimator anchored to its training specimen fails systematically on the other.
 8. **One region of extreme fraction dominates the MAE** (error of 34–51 pp in all methods). The stability-based acceptance gates **accepted exactly that one**: stability is high where the histogram is cleanly bimodal, even if the label does not match.
@@ -29,7 +29,7 @@ Internal bench (trains on 1 specimen, validates on another). Controls: training_
 
 12. **More data from other conditions did NOT help** (Claude, R2-2): adding 30 BSE images per training specimen from other microscopes/voltages made B worse, from 13.96 to 15.01 pp, in all 3 specimens. Do not repeat it as is; it is tested only with the same microscope.
 
-## CORRECTIONS after consultation 01 with Fable (21:25; verified by Claude with `analizar_vs_constante.py`)
+## CORRECTIONS after consultation 01 with Fable (21:25; verified by Claude with `analyze_vs_constant.py`)
 - **Lesson 6 qualified:** the "sign change" is **mostly arithmetic** of leaving one specimen out when their mean fractions differ (AsCast ≈ 45 %, Q980_0h ≈ 32 %, Q980_9h ≈ 22 %). A **constant** predictor (the mean of the training specimen) already gives biases of −17.9 / +1.4 / +16.5 pp. The candidates look a lot like that constant: **B departs from it by only 3.2 pp on average**; Fable (C) 0.4 pp.
 - **Lesson 8 and section 4 of the diagnosis withdrawn as evidence:** the "no high view" cases (n = 2) of E and GPT were exactly the extreme region, so that comparison measures regions, not views. "The gates accepted the worst region" is **an anecdote** (2–4 rows out of 24), not a proven mechanism.
 - **"The 5 agree" is not 5 confirmations:** they share folds, prior and the extreme region.

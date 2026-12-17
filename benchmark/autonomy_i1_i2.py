@@ -44,14 +44,14 @@ def i2():
     from scipy.ndimage import binary_erosion, binary_dilation, generate_binary_structure, iterate_structure
     sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
     os.environ["EXTRA"] = "0"
-    import raiz_n1_fable as n1, datos_extra, harness
+    import raiz_n1_fable as n1, extra_data, harness
     yy, xx = np.ogrid[-3:4, -3:4]; st = (yy * yy + xx * xx) <= 9   # disk r=3
     ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
     salida = R / "i2_intervalo"; salida.mkdir(parents=True, exist_ok=True)
     filas = []
     for ret in sorted({r["specimen"] for r in ds.regions}):
         m = n1.Metodo(); m.fit(harness.VistaEntrenamiento(ds, [r for r in ds.regions if r["specimen"] != ret]))
-        ex = datos_extra.DatosExtra({ret})
+        ex = extra_data.DatosExtra({ret})
         for f in ex.filas(detector="BSE"):
             try: img, mk = ex.cargar(f["id"], lado=1024)
             except FileNotFoundError: continue

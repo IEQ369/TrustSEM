@@ -27,7 +27,7 @@ P2 passed only with `bse_high`. It is checked (a) which specimens end up accepte
 rows already saved: the same rule unchanged (B `bse_high`, accept the 50 % and the 75 % of lowest risk among the 12).
 (b) confirms nothing: the held-out evaluation had already been seen and nothing is adjusted with it.
 
-## Results (16 Dec ~14:15). Reproduce: `python benchmark/diagnostico_riesgo.py`
+## Results (16 Dec ~14:15). Reproduce: `python benchmark/diagnostic_risk.py`
 - `bse_low`: P1 mean +0.03 (3/6); P2 50 % 12.37 vs chance 13.96 (p=0.23). **Does not pass.**
 - `bse_high`: P1 mean +0.37 (3/6), does not pass; **P2 passes**: 50 % 8.16 vs 13.20 (p=0.002), 75 % 10.18 (p=0.006); P3 3/3.
 - P4 mean +0.10: the cheap risk does not say when it is worth requesting the expensive one.

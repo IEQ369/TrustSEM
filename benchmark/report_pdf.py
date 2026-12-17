@@ -1,7 +1,7 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """Composes the 2-page report (A4) with HTML + headless Firefox and saves it as submission/TrustSEM-summary.pdf.
 Sober style: almost everything in greys, one rust-red accent, black headings, tables without grid. The numbers come from the saved
-CSVs (see SUMMARY_EN.md for the same text in Markdown). Usage: python benchmark/informe_pdf.py"""
+CSVs (see SUMMARY_EN.md for the same text in Markdown). Usage: python benchmark/report_pdf.py"""
 import re
 import subprocess
 import tempfile

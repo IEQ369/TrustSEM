@@ -50,9 +50,9 @@ class VistaEntrenamiento:
         # Extra data from the full dataset: ONLY from the training specimens of this fold.
         self.extra = None
         try:
-            import datos_extra
-            if datos_extra.disponible():
-                self.extra = datos_extra.DatosExtra({r["specimen"] for r in self.regions})
+            import extra_data
+            if extra_data.disponible():
+                self.extra = extra_data.DatosExtra({r["specimen"] for r in self.regions})
         except ImportError:
             pass
 
@@ -190,10 +190,10 @@ def main(argv=None):
     for p in res["por_espécimen"]:
         print(f"  {p['specimen']:12s} n={p['n']} cobertura={p['cobertura']:.2f} MAE(todas)={p['mae_todas_pp']:.2f} "
               f"mejoras={p['mejoras_bse_high']}")
-    if a.interno:  # reports only; does not change any result (see senal.py)
-        import senal
-        print(senal.movimiento(filas))
-        print(senal.informe(filas))
+    if a.interno:  # reports only; does not change any result (see stop_signal.py)
+        import stop_signal
+        print(stop_signal.movimiento(filas))
+        print(stop_signal.informe(filas))
     salida = (a.salida or (RAIZ / "benchmark" / "results" / (a.candidato.stem + ("_interno" if a.interno else "_externo")))).resolve()
     salida.mkdir(parents=True, exist_ok=True)
     with (salida / "filas.csv").open("w", newline="") as f:

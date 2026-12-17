@@ -48,4 +48,4 @@ positives versus false negatives in the training specimens.
 - A: mimo Otsu blend 50/50 13.27 (it falls short) · gpt without class_weight 15.42 · gpt mean of probabilities 15.53.
 - B: deepseek disagreement p=0.31 · nvidia histogram separation p=0.54 · nvidia dwell p=0.14.
 - C: deepseek noise 13.11 and valley 13.18 (they only recognise the specimen) · sonnet noise line 13.97 · dwell class 13.74.
-- Untested (came out of `patrones.py`): removing black grooves before the threshold; using smoothness in addition to the grey level.
+- Untested (came out of `patterns.py`): removing black grooves before the threshold; using smoothness in addition to the grey level.

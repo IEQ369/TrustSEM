@@ -5,7 +5,7 @@
 Idea: in the internal bench each fold trains on one specimen; the `PLANTILLA` control predicts the mean of
 that specimen (a constant). If a candidate barely departs from that constant, it adds no image signal.
 All internal `filas.csv` files have the same 24 rows in the same order, so they are aligned by position.
-Usage: .venvs/sem319/bin/python benchmark/analizar_vs_constante.py
+Usage: .venvs/sem319/bin/python benchmark/analyze_vs_constant.py
 """
 import csv
 import sys

@@ -27,7 +27,7 @@ pp = percentage points of error in the amount of carbide. "In the program" = it 
 ## Next step (untested)
 "Two tones" as the program's doubt signal · 20 kV as another view · removing grooves and using smoothness · estimating the offset.
 
-How to repeat it: `patrones.py`, `fisica.py`, `fisica_graficas.py`. Figures in `results/patrones/`.
+How to repeat it: `patterns.py`, `physics.py`, `physics_plots.py`. Figures in `results/patrones/`.
 
 ## Test with MicroNet (16 Dec)
 Network pretrained on microscopy + the same random forest: **19.66 versus 13.96**. Within a specimen it works (IoU 0.64),

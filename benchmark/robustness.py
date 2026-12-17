@@ -2,7 +2,7 @@
 """DESCRIPTIVE: the frozen method B against ALL the BSE images of the held-out specimen in the full dataset
 (other voltages, microscopes, magnifications). Trains on the 2 training specimens (10 kV crops) and measures on the third.
 Tunes nothing. The images are the SAME 12 fields under other conditions: it is not an independent test.
-Usage: python benchmark/robustez.py  ->  results/robustez/filas.csv"""
+Usage: python benchmark/robustness.py  ->  results/robustez/filas.csv"""
 import csv
 import os
 import sys
@@ -14,7 +14,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 os.environ["EXTRA"] = "0"
 import claude_code_r2 as b
-import datos_extra
+import extra_data
 import harness
 
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
@@ -25,7 +25,7 @@ with (salida / "filas.csv").open("w", newline="") as fh:
     for retenida in sorted({r["specimen"] for r in ds.regions}):
         b.VISTA = "bse_low"
         m = b.Metodo(); m.fit(harness.VistaEntrenamiento(ds, [r for r in ds.regions if r["specimen"] != retenida]))
-        extra = datos_extra.DatosExtra({retenida})
+        extra = extra_data.DatosExtra({retenida})
         filas = extra.filas(detector="BSE")
         for n, f in enumerate(filas, 1):
             try:

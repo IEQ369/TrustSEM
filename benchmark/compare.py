@@ -2,7 +2,7 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """Compares ALL candidates on the same INTERNAL bench and writes a table.
 
-Usage: .venvs/sem319/bin/python benchmark/comparar.py
+Usage: .venvs/sem319/bin/python benchmark/compare.py
 Looks for borradores/*/candidato_*.py and benchmark/candidates/claude_code.py. It never runs the held-out evaluation mode.
 """
 import sys

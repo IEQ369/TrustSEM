@@ -2,7 +2,7 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """Static audit of candidates: looks for signs of leakage or cheating. It does not execute the candidate.
 
-Usage: .venvs/sem319/bin/python benchmark/auditar.py borradores/*/candidato_*.py benchmark/candidates/claude_code.py
+Usage: .venvs/sem319/bin/python benchmark/audit.py borradores/*/candidato_*.py benchmark/candidates/claude_code.py
 A flag does NOT prove cheating: it shows where to look by hand.
 """
 import ast

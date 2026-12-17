@@ -30,8 +30,8 @@ B siempre acepta (`accept=True`): ninguna regla de decisión probada superó a e
 | Lectura y coste | starter oficial (`reliable_sem.core`: `Dataset`, `Replay`) | coste = suma de dwell (µs) × píxeles por vista distinta; repetir una vista es gratis |
 | Banco de pruebas | `benchmark/harness.py` | entrena, prueba, calcula controles y registra cada intento |
 | Candidatos | `benchmark/candidates/` | cada uno es una clase `Metodo` |
-| Diagnóstico | `benchmark/diagnostico_iou.py` | IoU dentro del espécimen vs entre especímenes |
-| Datos extra (opcional) | `benchmark/datos_extra.py` | dataset completo, solo especímenes de entrenamiento |
+| Diagnóstico | `benchmark/diagnostic_iou.py` | IoU dentro del espécimen vs entre especímenes |
+| Datos extra (opcional) | `benchmark/extra_data.py` | dataset completo, solo especímenes de entrenamiento |
 
 ## Contrato de un candidato
 ```python

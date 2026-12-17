@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-# Test round with the big prompt (BIG-PROMPT.md). Usage: benchmark/lanzar_ronda.sh <nombre>   (gpt|deepseek|mimo|nvidia|gemini|sonnet|fable)
+# Test round with the big prompt (BIG-PROMPT.md). Usage: benchmark/launch_round.sh <nombre>   (gpt|deepseek|mimo|nvidia|gemini|sonnet|fable)
 cd "$(dirname "$0")/.." || exit 1
 V=()
 case "$1" in

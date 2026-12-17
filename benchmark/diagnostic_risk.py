@@ -27,7 +27,7 @@ def col(filas, k):
     return np.array([float(f[k]) for f in filas])
 
 
-# Optional: python diagnostico_riesgo.py <carpeta_baja> <carpeta_alta> (to repeat with other seeds)
+# Optional: python diagnostic_risk.py <carpeta_baja> <carpeta_alta> (to repeat with other seeds)
 cb, ca = sys.argv[1:3] if len(sys.argv) > 2 else ("claude_code_r2_R2-1", "claude_code_r2_alta")
 baja, alta = leer(cb), leer(ca)
 

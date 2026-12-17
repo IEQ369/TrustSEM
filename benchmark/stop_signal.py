@@ -3,7 +3,7 @@
 
 P2: accepting the lower-risk half versus a random half.
 P5: the same, but the random draw only shuffles the risk among regions of the same specimen (does it detect measurements or specimens?).
-Standalone usage: python benchmark/senal.py <carpeta_o_filas.csv>. The bench prints it only in --interno mode.
+Standalone usage: python benchmark/stop_signal.py <carpeta_o_filas.csv>. The bench prints it only in --interno mode.
 """
 import csv
 import sys

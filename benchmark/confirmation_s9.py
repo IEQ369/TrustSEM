@@ -8,8 +8,8 @@ from pathlib import Path
 os.environ["EXTRA"] = "0"
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
-import confirmacion as c  # noqa: E402  (reuses the image loading and the permutation test)
-import datos_extra  # noqa: E402
+import confirmation as c  # noqa: E402  (reuses the image loading and the permutation test)
+import extra_data  # noqa: E402
 import mimo2_s9_sem as s9  # noqa: E402
 from harness import Dataset, VistaEntrenamiento  # noqa: E402
 
@@ -19,7 +19,7 @@ SALIDA = AQUI / "results" / "confirmacion_s9"
 def medir():
     ds = Dataset(AQUI.parent / "repos/michack3-reliable-sem/data/processed")
     muestras = sorted({r["specimen"] for r in ds.regions})
-    extra = datos_extra.DatosExtra(set(muestras))
+    extra = extra_data.DatosExtra(set(muestras))
     nuevas = sorted((f for f in extra.filas(detector="BSE", dwell="low")
                      if f["sem"] == "Helios NanoLab" and f["voltage"] in (5000, 20000)), key=lambda f: int(f["id"]))
     assert len(nuevas) == 24, len(nuevas)

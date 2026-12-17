@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
-# Usage: benchmark/lanzar_arbol.sh <modelo> <nombre> <rama A|B|C> [variante]   (from the project root)
+# Usage: benchmark/launch_tree.sh <modelo> <nombre> <rama A|B|C> [variante]   (from the project root)
 cd "$(dirname "$0")/.." || exit 1
 [ -n "$3" ] || { echo "uso: $0 <modelo> <nombre> <A|B|C> [variante]"; exit 1; }
 mkdir -p "borradores/arbol_$2"

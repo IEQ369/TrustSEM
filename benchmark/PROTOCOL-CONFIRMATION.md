@@ -16,7 +16,7 @@ Gain = reference - observed, averaged over the 3 training runs.
 Nothing is changed after seeing the results. Limits: they are the same 3 specimens (perhaps the same fields at another voltage);
 it proves nothing about new specimens, materials or instruments.
 
-## Result (16 Dec ~16:33). `python benchmark/confirmacion.py` (`--informe` re-reads the rows)
+## Result (16 Dec ~16:33). `python benchmark/confirmation.py` (`--informe` re-reads the rows)
 U1, new images: error 14.11 pp · at 50 % by doubt 11.51 · gain **+0.90** · **p=0.224** · per training run -0.42 +0.79 +2.33.
 Baseline: error 14.74 · at 50 % 13.70 · gain +0.37 · p=0.366. Proxy (predicted fraction): no signal.
 **Not confirmed** (p > 0.05, gain < 1 and one negative training run). The signal seen in the union does not hold up on new images.

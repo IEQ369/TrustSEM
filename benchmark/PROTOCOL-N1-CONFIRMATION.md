@@ -2,12 +2,12 @@
 > English translation (17 Dec 2026) of the Spanish original, which remains in the git history; numbers, rules and verdicts are unchanged.
 **Origin:** agent Fable (raiz_fable) proposed N1 (`candidates/raiz_n1_fable.py`, unchanged copy): Gaussian smoothing sigma 4 px, threshold at the midpoint between the two gray modes of the image itself, objects < 1000 px removed; if there are not two modes it uses the mean of the training specimens. Internal bench reproduced by me: 4.85 pp (AsCast 4.18 / 0h 6.73 / 9h 3.65) [C]. Limitation declared by Fable: it was designed after seeing the 12 images with their mask (there is no independent image).
 **Hypothesis:** if N1 captures something real (two gray phases) and not a fit to 12 images, it must keep giving low error on the other ~277 BSE images per specimen (other kV, magnifications, microscopes, dwell) of the SAME 12 fields. (It is not an independent test of fields; it is one of imaging conditions.)
-**Configuration:** N1 with constants untouched; polarity (carbide darker) and fallback mean taken from the 2 training specimens, as in the bench; images = `datos_extra` BSE detector, crop 1024, as in `robustez.py`. Without adjusting anything.
+**Configuration:** N1 with constants untouched; polarity (carbide darker) and fallback mean taken from the 2 training specimens, as in the bench; images = `datos_extra` BSE detector, crop 1024, as in `robustness.py`. Without adjusting anything.
 **Success:** MAE per held-out specimen <= 8 pp in all three (frozen B gave 12.1 / 11.5 / 12.7 on the same images). I also report: per kV, fallback rate (without two modes), signed bias.
 **Refutes:** any specimen > 12 pp (ties with or loses to B) or fallback rate > 25 %.
 **Does not do:** it does not use the held-out evaluation (the one with 12 external regions), does not adjust constants, does not choose among candidates. Any use of N1 on the held-out evaluation requires explicit authorization from the team lead and is declared post-hoc.
 
-## RESULT (17 Dec ~02:33; run once, 277 BSE images of the same 12 fields, `robustez_n1.py`, `results/robustez_n1/filas.csv`)
+## RESULT (17 Dec ~02:33; run once, 277 BSE images of the same 12 fields, `robustness_n1.py`, `results/robustez_n1/filas.csv`)
 **Correction:** above I cited "B gave 12.1/11.5/12.7" as figures per specimen; they are figures PER kV (5/10/20). Per specimen B gives 14.50 / 6.45 / 15.42 (mean 12.13) on those same images.
 | | AsCast | Q980_0h | Q980_9h | mean |
 |---|---|---|---|---|

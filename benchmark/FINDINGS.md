@@ -8,7 +8,7 @@ pp = percentage points of error in the carbide fraction. "Internal" = trains on 
 | Measure the area fraction | Per-pixel random forest. Held-out evaluation 11.82 (constant 14.26); internal 13.96 | Done, weak |
 | Confidence or reliability | Ambiguity of the random forest: it distinguishes specimens, not images | Partial |
 | Accept / request a view / abstain | Request: no rule beats chance. Abstain at 50 % (expensive view): 13.2 -> 8.2 internal, by choosing the easy specimen | Partial |
-| Error, cost, coverage and 5 controls | Table and plot (`reproducir.py`) at 100 % coverage | The curve by coverage is missing |
+| Error, cost, coverage and 5 controls | Table and plot (`reproduce.py`) at 100 % coverage | The curve by coverage is missing |
 | IoU | 0.69 within a specimen, 0.59 between specimens | Done |
 | Per specimen and wrong stops | Table by region; 3 of 12 within 5 pp | Done |
 | Examples of a useful view and a confident error | In `submission/SUMMARY_EN.md` | Done |
@@ -58,12 +58,12 @@ Accepting by that fact alone (removing Nital) gives 11.73 pp, better than any im
   why (the prediction hardly varies within a specimen) and the tests that support it.
 
 ## Submission and round 4 (16 Dec ~18:00)
-- Summary rewritten (`submission/SUMMARY_EN.md`, less than 2 pages; `RESUMEN_ES.md`) and predicted/actual figure (`figura_prediccion.py`).
+- Summary rewritten (`submission/SUMMARY_EN.md`, less than 2 pages; `RESUMEN_ES.md`) and predicted/actual figure (`figure_prediction.py`).
 - In the held-out evaluation the spread is 0.51 (correlation +0.29); the 0.20 is from the internal tests. Do not mix them.
 - Round 4 (tree) PARTIAL: DeepSeek only branch B (2 nodes); MiMo (branch A) blocked, 0 nodes; branch C not launched.
 - Missing for the submission: error-cost-COVERAGE curve (the current one is only at 100 % coverage).
 
-## Patterns with 256 px patches (16 Dec ~18:30, EXPLORATORY, uses masks; `patrones.py`)
+## Patterns with 256 px patches (16 Dec ~18:30, EXPLORATORY, uses masks; `patterns.py`)
 - 192 patches (not independent). In 10 of 12 images, the dark pixels (Otsu) follow the real carbide with r 0.81-1.00
   and slope ~1; what changes is the OFFSET per image (from +0 to -19 pp). Error per patch 14.4 pp; 9.1 if the offset were known.
 - AsCast_Detail_Nital (r 0.21; +51 pp): the etch leaves black grooves at the edges; Otsu separates the grooves and lumps carbide together with matrix.
@@ -74,7 +74,7 @@ Accepting by that fact alone (removing Nital) gives 11.73 pp, better than any im
 - Fable and MiMo on the pattern: exploratory; do not count it as a finding (real n 12 images; the 9.1 is an oracle).
   Fable: a single preregistered test of grooves+smoothness. MiMo: do not touch the method; at most an appendix.
 
-## Physical review of the 774 images (16 Dec ~19:00, EXPLORATORY; `fisica.py`, `fisica_graficas.py`; Otsu, NOT the random forest)
+## Physical review of the 774 images (16 Dec ~19:00, EXPLORATORY; `physics.py`, `physics_plots.py`; Otsu, NOT the random forest)
 - NOTE: the 774 images are only 12 FIELDS (specimen x etch x Detail/Overview), each photographed ~64 times. effective n = 12.
 - Error when counting dark pixels: BSE 10.7 · SE 28.4 · InLens 32.1 pp.
 - Voltage in BSE: 5 kV 18.9 · 10 kV 12.4 · 20 kV 5.0. Paired (same field and condition): 20 kV beats 5 kV in 88 % of 86 pairs;

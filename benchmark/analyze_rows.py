@@ -2,7 +2,7 @@
 # Note: identifiers (functions, variables, file and column names) and printed messages are in Spanish, the language the team worked in; comments are in English.
 """Cross-candidate diagnostics from their `filas.csv` files (INTERNAL results already computed).
 
-Usage: .venvs/sem319/bin/python benchmark/analizar_filas.py
+Usage: .venvs/sem319/bin/python benchmark/analyze_rows.py
 Prints: (1) error per region and candidate, (2) signed bias (over/underestimation), (3) relationship between
 risk and error, (4) whether requesting the high view helped. Read-only; it trains nothing.
 Methodological WARNING: these figures cover the 12 regions; use them to form hypotheses and test those with

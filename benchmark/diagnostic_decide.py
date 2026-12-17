@@ -13,7 +13,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(AQUI / "candidates"), str(AQUI.parent / "repos/michack3-reliable-sem/src")]
 import claude_code_decide as dec
 import harness
-import senal
+import stop_signal
 
 RES = AQUI / "results"
 ds = harness.Dataset(harness.RAIZ / "repos/michack3-reliable-sem/data/processed")
@@ -24,9 +24,9 @@ eta = {(r["roi"], v): dec.dos_tonos(ds.image(r["roi"], v)) for r in ds.regions f
 
 print("== Test 1: the 'two tones' signal on method B (cheap BSE view)")
 filas = [dict(f, risk=1 - eta[f["roi"], "bse_low"]) for f in baja]
-print(senal.informe(filas))
+print(stop_signal.informe(filas))
 print("== Reference: forest ambiguity (the risk B already computed)")
-print(senal.informe(baja))
+print(stop_signal.informe(baja))
 
 # error-coverage curve (ordered by risk within each training run) against random abstention
 grupos = [list(range(i, i + 4)) for i in range(0, 24, 4)]
