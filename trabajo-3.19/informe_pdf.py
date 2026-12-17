@@ -46,8 +46,8 @@ P1 = """
 <hr>
 <p class="res"><b>Abstract.</b> We estimate the eutectic-carbide area fraction of high-chromium cast iron from a cheap back-scattered-electron (BSE) view
 and ask when a 25&times; more expensive view, or abstention, is warranted. A pixel random forest on 14 multiscale features reaches
-<b>11.8 pp</b> held-out error against 14.3 pp for the training-mean constant (3 specimens; not independent). The expensive view lowers the mean by only
-0.7 pp: it helps six regions and hurts six. Predictions follow the training specimens more than the image, and none of more than 45 stop signals we tested
+<b>11.8 pp</b> held-out error against 14.3 pp for the training-mean constant, a modest gain on 3 specimens that is not independent. The expensive view lowers the mean by only
+0.7 pp: it improves six regions and worsens six. Predictions follow the training specimens more than the image, and none of more than 45 stop signals we tested
 survived confirmation on unseen images. We report this negative result, its failure modes and the imaging physics behind them.</p>
 <div class="fig"><img src="figA_micrographs.png" style="width:66%;margin:0 auto"></div>
 <p class="cap"><b>Fig. 1 | One region, three views.</b> Q980 9 h, detail, Vilella etch (BSE low and high dwell aligned to 0–1 px). The reference mask marks only the large grey
@@ -77,23 +77,32 @@ Reliability signals were judged on an internal bench (train on one specimen, tes
 """
 
 P2 = """
-<div class="fig"><img src="figC_paired_prediction.png"></div>
-<p class="cap"><b>Fig. 3 | What the measurement gets right and wrong.</b> (a) Held-out error with the cheap (open) and expensive (filled) view for each region; the expensive view improves six regions and worsens six, 0.69 pp on average at about 25&times; the cost. (b) Predicted against true fraction: predictions span 26–42&nbsp;% while the truth spans 19–62&nbsp;%; only 3 of 12 regions are within 5&nbsp;pp (Pearson &minus;0.31).</p>
+<div class="fig"><img src="figC_paired_prediction.png" style="width:82%;margin:0 auto"></div>
+<p class="cap"><b>Fig. 3 | What the measurement gets right and wrong.</b> (a) Held-out error with the cheap (open) and expensive (filled) view for each region; the expensive view improves six regions and worsens six, 0.69 pp on average at about 25&times; the cost. (b) Predicted against true fraction: predictions span 26–42&nbsp;% while the truth spans 19–62&nbsp;%; only 3 of 12 regions are within 5&nbsp;pp (Pearson &minus;0.31). Confident error: AsCast detail, Nital, predicted 27.6&nbsp;% against a true 62.0&nbsp;% with a risk value at the median.</p>
+<p class="cap" style="margin-bottom:2px"><b>Table 2 | Per specimen: measurement and decision policy.</b> Held-out error and IoU are for the frozen cheap-view forest; the policy columns are from the internal bench (8 rows per specimen, trained on one specimen), where accepting everything gives 13.96 pp.</p>
+<table>
+<tr><th>Specimen</th><th>Held-out error (pp)</th><th>IoU within / across</th><th>Accept at once / extra view / abstain</th><th>Accepted error (pp)</th><th>Wrong stops (&gt;5 pp)</th></tr>
+<tr><td>AsCast</td><td>14.85</td><td>0.69 / 0.57</td><td>6 / 2 / 1</td><td>17.78</td><td>7 of 7</td></tr>
+<tr><td>Q980 0 h</td><td>4.53</td><td>0.70 / 0.65</td><td>4 / 4 / 4</td><td>8.38</td><td>3 of 4</td></tr>
+<tr class="fin"><td>Q980 9 h</td><td>16.07</td><td>0.67 / 0.54</td><td>0 / 8 / 6</td><td>14.22</td><td>1 of 2</td></tr>
+<tr class="fin"><td><b>All</b></td><td><b>11.82</b></td><td><b>0.69 / 0.59</b></td><td><b>10 / 14 / 11</b></td><td><b>14.34</b></td><td><b>11 of 13</b></td></tr>
+</table>
+<p class="nota">Extra views are requested before accepting or abstaining, so the second and third counts overlap.</p>
 <div class="cols">
 <h2>3&nbsp; Can it know when to stop?</h2>
 <p>Not with what we tested. Rejecting the riskier half by forest ambiguity gives 12.4 against 14.0 pp at random on the cheap view, not distinguishable; on the expensive view it reaches 8.2 against 13.2 pp but mostly by picking the easy specimen.
 Two signals looked real on the internal bench, the ambiguity of an extended model and later the disagreement among the 120 trees (3 of 4 seeds, <i>p</i>&nbsp;&lt;&nbsp;0.05). Each was tried on 24 images that played no part in choosing it (same specimens, 5 and 20&nbsp;kV): gains of 0.9 pp
-(<i>p</i>&nbsp;=&nbsp;0.22) and &minus;0.02 pp (<i>p</i>&nbsp;=&nbsp;0.53). <b>Neither confirmed.</b> More than 45 signals were tried in total: view and model disagreement, perturbation stability, shape, edges, histogram, etch and dwell, out-of-distribution distance, calibration, grey-tone separability.</p>
-<p>We implemented the three decisions (accept, buy the expensive view, abstain) with preregistered thresholds: 54&nbsp;% coverage, accepted error 14.3 pp against 14.0 accepting everything and 13.8 deciding at random (<i>p</i>&nbsp;=&nbsp;0.67). The rule runs but is <b>experimental and not validated</b>.
+(<i>p</i>&nbsp;=&nbsp;0.22) and &minus;0.02 pp (<i>p</i>&nbsp;=&nbsp;0.53). <b>Neither confirmed.</b> More than 45 signals were tried in total (disagreement, stability, shape, histogram, etch and dwell, calibration, grey-tone separability and more).</p>
+<p>We implemented the three decisions (accept, buy the expensive view, abstain) with preregistered thresholds: 54&nbsp;% coverage, accepted error 14.3 pp against 14.0 accepting everything and 13.8 deciding at random (<i>p</i>&nbsp;=&nbsp;0.67): we detected no difference, and with so few images a modest effect cannot be excluded. The rule runs but is <b>experimental and not validated</b>.
 Our reported measurement therefore accepts everything (9 of 12 held-out answers exceed 5&nbsp;pp) and the risk value is not presented as a confidence. Even an oracle keeping the best 7 of 12 regions would still leave 4 of 7 above 5&nbsp;pp.</p>
 <h2>4&nbsp; Why: the number follows the training specimens</h2>
-<p>Inside a held-out specimen the predictions vary 0.2 times as much as the truth (0.5 in the held-out run). Rank-normalising each feature inside its image protects against brightness shifts but also flattens predictions; removing it moved them the wrong way (error 14.0 to 19.1 pp).
+<p>Inside a held-out specimen the predictions vary 0.2 times as much as the truth. Rank-normalising each feature inside its image was meant to resist brightness shifts and also appears to flatten predictions; removing it moved them the wrong way (error 14.0 to 19.1 pp).
 Adding unranked features tracked regions better (correlation 0.62 against 0.25) but worsened AsCast (16.0 to 19.8 pp). A frozen ResNet18 pretrained on microscopy (MicroNet) with the same forest failed the adoption rule (19.66 against 13.96 pp); since the encoder and the normalisation changed together, this does not rule out transfer learning.</p>
 <h2>5&nbsp; Imaging physics (exploratory)</h2>
 <p>Counting dark pixels with reference masks, the error is 10.7 pp in BSE (atomic-number contrast) against 28.4 in SE and 32.1 in InLens (topography), and in BSE it falls with voltage (5 / 10 / 20&nbsp;kV: 18.9 / 12.4 / 5.0 pp; 20 kV beats 5 kV in 88&nbsp;% of 86 paired images).
-<b>Our forest does not share that gain</b>: on all 277 BSE images of each held-out specimen its error is flat (12.1 / 11.5 / 12.7 pp) because specimen bias dominates (median signed error AsCast &minus;12, Q980 0 h +4, Q980 9 h +15 pp). Two failure modes appear: etch grooves around carbides (AsCast) and a rough dark matrix in the quenched specimens.</p>
+<b>Our forest does not share that gain</b>: on all 277 BSE images of each held-out specimen its error is flat (12.1 / 11.5 / 12.7 pp), with specimen bias dominating. Two failure modes appear: etch grooves around carbides (AsCast) and a rough dark matrix in the quenched specimens.</p>
 <h2>6&nbsp; Limitations and conclusion</h2>
-<p>Three specimens and twelve fields: every difference is descriptive. The held-out run is not independent, the physics analysis used reference masks, and 82 internal bench runs were logged (the delivered method had 10, above our own limit of 5), so an isolated good result may be luck.
+<p>Three specimens and twelve fields: every difference is descriptive. The held-out run is not independent, the physics analysis used reference masks, and 82 internal bench runs were logged (10 for the delivered method, above our own limit of 5), so an isolated good result may be luck.
 <b>We did not find a validated rule for when to stop.</b> What we can state is that a costlier image is not a better measurement here, that the bottleneck is the measurement itself rather than the stop rule, and where it fails.</p>
 </div>
 """
@@ -101,7 +110,7 @@ PIE = '<div class="pie"><span>TrustSEM · Challenge 3.19 · github.com/IEQ369/Tr
 CREDITOS = ('<p class="nota"><b>Data</b> HCCI SEM dataset, Bachmann, Stiefel, M&uuml;ller &amp; M&uuml;cklich, Zenodo 10.5281/zenodo.21931379, CC BY 4.0; starter code DL4EM/michack3-reliable-sem. '
             '<b>Reference</b> MicroNet pretrained encoders, npj Computational Materials (2022), doi:10.1038/s41524-022-00878-5. '
             '<b>AI use</b> Code and analysis were produced with AI assistants (Claude Code and Claude Fable; candidates and reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and ChatGPT models). '
-            '<b>Reproduce</b> <code>entrega/TrustSEM.ipynb</code>.</p>')
+            '<b>Reproduce</b> <code>entrega/TrustSEM.ipynb</code> at tag <code>v1.0-submission</code>.</p>')
 
 
 def main():
