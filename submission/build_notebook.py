@@ -814,8 +814,8 @@ enough to regenerate every table and figure. The frozen method and the test benc
 executed **once** during the project and is not repeated here. The 2-page summary is `submission/TrustSEM-summary.pdf` and
 the full research trail, negative results included, is `RESEARCH.md`.
 
-**Team:** Isai Espinoza Quiroga (IEQ369; coordination, method, evaluation), Saul Cordova Villaroel (SaulCr0c0; evaluation
-checks, plots and the first version of this notebook) and Erika Chino Alanoca (ErikaCA99; data and image inspection); Universidad Mayor de San
+**Team:** Isai Espinoza (IEQ369; coordination, method, evaluation), Saul Cordova (SaulCr0c0; evaluation
+checks, plots and the first version of this notebook) and Erika Chino (ErikaCA99; data and image inspection); Universidad Mayor de San
 Simón (UMSS), Cochabamba, Bolivia. **Supervising researcher:** Willy Menacho (ICMAB-CSIC, Barcelona), who also reviewed
 the repository independently (issue #1).
 

@@ -6,7 +6,7 @@
 #let rust = rgb("#A33D2D")
 #let repo = "https://github.com/IEQ369/TrustSEM"
 
-#set document(title: "TrustSEM: Is Another Image Worth Taking?", author: ("Isai Espinoza Quiroga", "Saul Cordova Villaroel", "Erika Chino Alanoca"))
+#set document(title: "TrustSEM: Is Another Image Worth Taking?", author: ("Erika Chino", "Isai Espinoza", "Saul Cordova", "Willy Menacho"))
 #set page(paper: "a4", margin: (x: 1.5cm, top: 1.35cm, bottom: 1.45cm),
   footer: context [#set text(6.8pt, fill: grey, font: "Liberation Sans")
     #grid(columns: (1fr, auto), [TrustSEM · Microscopy Hackathon 3 · challenge 3.19 · code and full research trail: #link(repo)[github.com/IEQ369/TrustSEM]], counter(page).display("1 / 1", both: true))])
@@ -24,12 +24,17 @@
 #show link: set text(fill: rgb("#7A2D21"))
 
 #block(width: 100%)[
-  #text(font: "Liberation Sans", size: 7pt, fill: rust, weight: "bold", tracking: 0.08em)[CHALLENGE 3.19 · KNOW WHEN TO STOP]
-  #v(-0.45em)
-  #text(font: "Liberation Sans", size: 15pt, weight: "bold", hyphenate: false)[TrustSEM: Is Another Image Worth Taking?]
-  #v(-0.55em)
-  #text(font: "Liberation Sans", size: 7.4pt, fill: grey)[Isai Espinoza Quiroga · Saul Cordova Villaroel · Erika Chino Alanoca — Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia · 17 Dec 2026]
-  #v(-0.15em)
+  #align(center)[
+    #text(font: "Liberation Sans", size: 16pt, weight: "bold", hyphenate: false)[TrustSEM: Is Another Image Worth Taking?]
+    #v(-0.15em)
+    #text(size: 10.5pt)[Erika Chino#super[1], Isai Espinoza#super[1], Saul Cordova#super[1], Willy Menacho#super[2]]
+    #v(-0.2em)
+    #set par(justify: false, leading: 0.45em)
+    #text(size: 7.8pt, style: "italic", fill: graphite)[#super[1] Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia. \
+    #super[2] Institut de Ciència de Materials de Barcelona (ICMAB-CSIC), Campus UAB, 08193 Bellaterra, Spain. \
+    Challenge 3.19 “Know when to stop”, Machine Learning for Microscopy Hackathon 3, UMSS site, 17 December 2026.]
+  ]
+  #v(-0.1em)
   #line(length: 100%, stroke: 0.6pt + ink)
   #v(-0.4em)
   #text(size: 8.8pt)[*Answer.* In this dataset, not on average, and we could not tell in advance when. A random-forest pixel classifier on the cheap (short-dwell) back-scattered-electron (BSE) image estimates the carbide area fraction with a held-out mean absolute error of *11.82 percentage points (pp)*, against 14.26 pp for a constant (the training mean); 12 fields from 3 specimens, not independent. The expensive (long-dwell) image costs ≈25× more (20–33× by region) and lowers the mean error by only 0.69 pp; even an oracle that always picked the better image would gain only 1.0–1.3 pp. More than 50 candidate stop signals, an interval and a disagreement rule were examined; none was confirmed. The forest’s predictions stay close to the mean fraction of its training specimens. A two-mode grey-level threshold rule with no trained classifier (N1; _exploratory_, same 12 fields, not the delivered method) has lower error at 10–20 kV and on unseen tiles of the same fields (7.79 vs 15.31 pp; AsCast 12.37) but fails at 5 kV.]
@@ -100,7 +105,7 @@ The forest’s predictions stay close to the mean fraction of its training speci
 Three specimens, 12 fields: every difference is descriptive, and the 277 images and 114 tiles are *not* independent samples. N1 was designed while looking at the 12 images. The official crop over-represents carbide in AsCast (45.4 % against 32.4 % over the full frame) and a pixel is 74 nm in Overview but 13.5 nm in Detail, so filters defined in pixels (such as the 1 000 px limit) span different physical sizes. Most written rules entered git together with their results; only the held-out rule is verifiably prior. The final held-out run was used once and *not repeated*.
 
 == 8  Reproduce, credits
-Code, written protocols, CSVs and the full trail, negative results included: #link(repo)[`github.com/IEQ369/TrustSEM`], #link(repo + "/blob/main/RESEARCH.md")[`RESEARCH.md`]. The notebook rebuilds Tables and Figures from the saved results. Built with AI assistants (Claude Code, Claude Fable; reviews and candidates from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and Google models), declared in the README. Supervising researcher: Willy Menacho (ICMAB-CSIC, Barcelona; also reviewer, issue 1). Data: HCCI SEM dataset, Bachmann, Stiefel, Müller, Mücklich, Zenodo #link("https://doi.org/10.5281/zenodo.21931379")[10.5281/zenodo.21931379], CC BY 4.0; starter code MIT.
+Code, written protocols, CSVs and the full trail, negative results included: #link(repo)[`github.com/IEQ369/TrustSEM`], #link(repo + "/blob/main/RESEARCH.md")[`RESEARCH.md`]. The notebook rebuilds Tables and Figures from the saved results. Built with AI assistants (Claude Code, Claude Fable; reviews and candidates from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and Google models), declared in the README. W. Menacho supervised the team and reviewed the repository (issue 1). Data: HCCI SEM dataset, Bachmann, Stiefel, Müller, Mücklich, Zenodo #link("https://doi.org/10.5281/zenodo.21931379")[10.5281/zenodo.21931379], CC BY 4.0; starter code MIT.
 
 #v(0.4em)
 #block(width: 100%, stroke: (left: 2pt + rust), inset: (left: 7pt, y: 3pt))[

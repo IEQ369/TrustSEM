@@ -4,7 +4,7 @@
 
 A scanning electron microscope can take a fast, noisy image or a slow, clean one. We measure the eutectic-carbide area fraction in high-chromium cast-iron SEM images and ask two things: does the slow image (≈25× the cost, 20–33× by field) improve the measurement enough to pay for it, and can a program tell when it does?
 
-[2-page summary (PDF)](submission/TrustSEM-summary.pdf) · [notebook](submission/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/submission/TrustSEM_notebook.ipynb) · [full research trail](RESEARCH.md) · [frozen numbers](submission/FROZEN_NUMBERS.md)
+[2-page summary (PDF)](submission/TrustSEM-summary.pdf) · [notebook](submission/TrustSEM_notebook.ipynb) · [open the notebook in Colab](https://colab.research.google.com/github/IEQ369/TrustSEM/blob/main/submission/TrustSEM_notebook.ipynb) · [video (2 min)](https://youtu.be/18DIhEl3Omc) · [full research trail](RESEARCH.md) · [frozen numbers](submission/FROZEN_NUMBERS.md)
 
 ## The answer in four lines
 
@@ -71,7 +71,7 @@ Code, analyses and reviews were produced with AI assistants (Claude Code and Cla
 
 ## Credits and licenses
 
-- **Team:** Isai Espinoza Quiroga ([IEQ369](https://github.com/IEQ369)), Saul Cordova Villaroel ([SaulCr0c0](https://github.com/SaulCr0c0)) and Erika Chino Alanoca ([ErikaCA99](https://github.com/ErikaCA99)); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia.
+- **Team:** Isai Espinoza ([IEQ369](https://github.com/IEQ369)), Saul Cordova ([SaulCr0c0](https://github.com/SaulCr0c0)) and Erika Chino ([ErikaCA99](https://github.com/ErikaCA99)); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia.
 - **Supervising researcher:** Willy Menacho (ICMAB-CSIC, Barcelona), who also reviewed the repository independently ([issue #1](https://github.com/IEQ369/TrustSEM/issues/1)).
 - **Our code and documents:** MIT, see [`LICENSE`](LICENSE). The license covers what the team wrote; it does not cover third-party material (the dataset is CC BY 4.0 and the starter code has its own MIT license).
 - **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), **CC BY 4.0**.
