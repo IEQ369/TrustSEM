@@ -177,7 +177,11 @@ def per_specimen(rows):
 def within(rows, tol=5.0):
     return sum(r["error_pp"] <= tol for r in rows)
 
-print("repository:", REPO_ROOT.name, "| results folder:", RESULTS_DIR)
+try:
+    shown = RESULTS_DIR.resolve().relative_to(REPO_ROOT)      # print the path relative to the repository, not the machine path
+except ValueError:
+    shown = RESULTS_DIR
+print("repository:", REPO_ROOT.name, "| results folder:", shown)
 print("python", sys.version.split()[0], "| numpy", np.__version__, "| matplotlib", matplotlib.__version__)
 """)
 
