@@ -42,22 +42,44 @@ jupyter lab submission/TrustSEM_notebook.ipynb
 ## What is where
 
 ```
-README.md      this file
-RESEARCH.md    the whole trail: hypotheses, negative results, findings and audits
-LICENSE        MIT
-submission/    what we deliver: 2-page PDF (and its Typst source), notebook, summaries, figures, frozen numbers
-benchmark/     the code: evaluation harness, candidates, written protocols, saved results
-data/          the 48 images and 12 reference masks (CC BY 4.0)
-archive/       how we got there: everything from the working process, kept for traceability
+TrustSEM/
+├── README.md                      this file
+├── RESEARCH.md                    the whole trail: hypotheses, negative results, findings and audits
+├── LICENSE                        MIT
+│
+├── submission/                    WHAT WE DELIVER
+│   ├── TrustSEM-summary.pdf       the 2-page summary
+│   ├── TrustSEM_notebook.ipynb    notebook that recomputes the published numbers (saved with its outputs)
+│   ├── build_notebook.py          builds that notebook
+│   ├── requirements.txt           numpy and matplotlib
+│   ├── SUMMARY_EN.md              longer summary in Markdown
+│   ├── FROZEN_NUMBERS.md          every published number, with its source file
+│   ├── notebook_figures/          figures written by the notebook (PNG and SVG)
+│   ├── typst/                     source of the PDF (trustsem.typ) and of its Figure 3 (fig_n1.py)
+│   └── *.png                      figures used by the summaries
+│
+├── benchmark/                     THE CODE AND THE RESULTS
+│   ├── README.md                  how to run it
+│   ├── harness.py                 evaluation bench (always run it with --interno)
+│   ├── candidates/                the methods: claude_code_r2.py (delivered forest), raiz_n1_fable.py (N1), ...
+│   ├── results/                   saved outputs of every run (CSV, logs, figures)
+│   ├── PROTOCOL-*.md              written protocols, each with its result
+│   ├── FINDINGS.md, TREE.md, HELD-OUT-RESULTS.md, ...   working notes
+│   └── *.py                       analyses: robustness*.py, confirmation*.py, diagnostic_*.py, physics*.py, ...
+│
+├── data/                          THE DATA
+│   ├── processed_data.zip         48 images and 12 reference masks (CC BY 4.0)
+│   └── kv_examples/               the same field at 5, 10 and 20 kV
+│
+└── archive/                       HOW WE GOT THERE (working process, kept for traceability; mostly in Spanish)
+    ├── agent-reports/             reports of the independent AI agents and our audits of them
+    ├── ai-council/                the councils of AI advisers and their verdicts
+    ├── contributions/             each team member's working files (earlier notebook, figures, image inspection)
+    ├── team/                      task sheets and working files (start at README_equipo.md)
+    ├── docs/                      learning notes: how the system works, the challenge, what was tried
+    ├── notebook_16dec/            the first notebook, superseded by submission/TrustSEM_notebook.ipynb
+    └── RESUMEN_ES.md              summary in Spanish (version of 16 December)
 ```
-
-| Inside `archive/` | Content |
-|---|---|
-| `agent-reports/` | reports of the independent AI agents and our audits of them |
-| `ai-council/` | the councils of AI advisers and their verdicts |
-| `contributions/` | each team member's working contributions (earlier notebook versions, figures, image inspection) |
-| `team/`, `docs/` | task sheets, learning notes and working files (Spanish; start at `archive/team/README_equipo.md`) |
-| `notebook_16dec/` | the first notebook, superseded by `submission/TrustSEM_notebook.ipynb` |
 
 The team worked in Spanish. The working notes in `benchmark/` (written protocols, findings) are English translations of the originals, which remain in the git history; the identifiers of the code, the candidate file names and the names of the saved result folders are still in Spanish (script names and code comments are in English), and `archive/` is kept as it was written; everything a reviewer needs is in English in this file, the PDF, the notebook, `submission/SUMMARY_EN.md` and `RESEARCH.md`.
 
