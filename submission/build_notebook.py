@@ -811,7 +811,7 @@ executed **once** during the project and is not repeated here. The 2-page summar
 the full research trail, negative results included, is `RESEARCH.md`.
 
 **Team:** Isai Espinoza Quiroga (IEQ369; coordination, method, evaluation), Saul Cordova Villaroel (SaulCr0c0; evaluation
-checks, plots and the first version of this notebook) and ErikaCA99 (data and image inspection); Universidad Mayor de San
+checks, plots and the first version of this notebook) and Erika Chino Alanoca (ErikaCA99; data and image inspection); Universidad Mayor de San
 Simón (UMSS), Cochabamba, Bolivia. **Supervising researcher:** Willy Menacho (ICMAB-CSIC, Barcelona), who also reviewed
 the repository independently (issue #1).
 

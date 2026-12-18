@@ -6,7 +6,7 @@
 #let rust = rgb("#A33D2D")
 #let repo = "https://github.com/IEQ369/TrustSEM"
 
-#set document(title: "TrustSEM: Is Another Image Worth Taking?", author: ("Isai Espinoza Quiroga", "Saul Cordova Villaroel", "ErikaCA99"))
+#set document(title: "TrustSEM: Is Another Image Worth Taking?", author: ("Isai Espinoza Quiroga", "Saul Cordova Villaroel", "Erika Chino Alanoca"))
 #set page(paper: "a4", margin: (x: 1.5cm, top: 1.35cm, bottom: 1.45cm),
   footer: context [#set text(6.8pt, fill: grey, font: "Liberation Sans")
     #grid(columns: (1fr, auto), [TrustSEM · Microscopy Hackathon 3 · challenge 3.19 · code and full research trail: #link(repo)[github.com/IEQ369/TrustSEM]], counter(page).display("1 / 1", both: true))])
@@ -28,7 +28,7 @@
   #v(-0.45em)
   #text(font: "Liberation Sans", size: 15pt, weight: "bold", hyphenate: false)[TrustSEM: Is Another Image Worth Taking?]
   #v(-0.55em)
-  #text(font: "Liberation Sans", size: 7.4pt, fill: grey)[Isai Espinoza Quiroga · Saul Cordova Villaroel · ErikaCA99 — Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia · MicHack 3 · 17 December 2026]
+  #text(font: "Liberation Sans", size: 7.4pt, fill: grey)[Isai Espinoza Quiroga · Saul Cordova Villaroel · Erika Chino Alanoca — Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia · 17 Dec 2026]
   #v(-0.15em)
   #line(length: 100%, stroke: 0.6pt + ink)
   #v(-0.4em)
