@@ -69,7 +69,7 @@ TrustSEM/
 │
 ├── data/                          THE DATA
 │   ├── processed_data.zip         48 images and 12 reference masks (CC BY 4.0)
-│   └── kv_examples/               the same field at 5, 10 and 20 kV
+│   └── kv_examples/               example fields at 5, 10 and 20 kV, with their masks
 │
 └── archive/                       HOW WE GOT THERE (working process, kept for traceability; mostly in Spanish)
     ├── agent-reports/             reports of the independent AI agents and our audits of them
