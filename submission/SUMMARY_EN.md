@@ -106,6 +106,6 @@ Three specimens and 12 fields: every gap is descriptive. The official crop over-
 85 logged test-bench runs up to the held-out evaluation (82 internal, 3 held-out) plus later internal checks; the delivered method had 10 internal runs, above
 our own limit of 5. With 12 regions, an isolated good result may be luck. Reproduce: `benchmark/reproduce.py`
 (table, error–cost plot), `benchmark/figure_prediction.py` and `benchmark/diagnostic_decide.py` (decisions).
-**Team:** IEQ369 (coordination, method, evaluation), SaulCr0c0 (check of evaluation and plots), ErikaCA99 (data and image inspection). Built with AI
+**Team:** Isai Espinoza Quiroga (IEQ369; coordination, method, evaluation), Saul Cordova Villaroel (SaulCr0c0; check of evaluation and plots, notebook) and ErikaCA99 (data and image inspection); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia. Supervising researcher: Willy Menacho (ICMAB-CSIC, Barcelona), who also reviewed the repository (issue #1). Built with AI
 assistants: Claude Code and Claude Fable; candidates or reviews from OpenAI, Xiaomi MiMo, DeepSeek, NVIDIA and Google
 models. **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo 21931379, CC BY 4.0.
