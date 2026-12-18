@@ -58,8 +58,9 @@ from pathlib import Path
 IN_COLAB = "google.colab" in sys.modules
 REPO_URL = "https://github.com/IEQ369/TrustSEM.git"
 
-def find_repo_root(start=Path.cwd()):
+def find_repo_root(start=None):
     '''The repository root: the nearest folder that contains benchmark/results.'''
+    start = Path(start) if start is not None else Path.cwd()   # read the current folder at call time (it changes after the clone in Colab)
     for p in [start.resolve(), *start.resolve().parents]:
         if (p / "benchmark" / "results").is_dir():
             return p
