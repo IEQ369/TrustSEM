@@ -73,7 +73,7 @@ Code, analyses and reviews were produced with AI assistants (Claude Code and Cla
 
 - **Team:** Isai Espinoza Quiroga ([IEQ369](https://github.com/IEQ369)), Saul Cordova Villaroel ([SaulCr0c0](https://github.com/SaulCr0c0)) and [ErikaCA99](https://github.com/ErikaCA99); Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia.
 - **Supervising researcher:** Willy Menacho (ICMAB-CSIC, Barcelona), who also reviewed the repository independently ([issue #1](https://github.com/IEQ369/TrustSEM/issues/1)).
-- **Our code and documents:** MIT, see [`LICENSE`](LICENSE).
+- **Our code and documents:** MIT, see [`LICENSE`](LICENSE). The license covers what the team wrote; it does not cover third-party material (the dataset is CC BY 4.0 and the starter code has its own MIT license).
 - **Data:** HCCI SEM dataset, Bachmann, Stiefel, Müller and Mücklich, Zenodo [10.5281/zenodo.21931379](https://doi.org/10.5281/zenodo.21931379), **CC BY 4.0**.
 - **Starter code:** MIT (DL4EM/michack3-reliable-sem).
 - **Pre-trained MicroNet encoder (NASA):** MIT, downloaded separately and not redistributed here.

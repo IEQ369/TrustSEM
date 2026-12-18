@@ -94,7 +94,7 @@ The forest's predictions stay close to the mean fraction of its training specime
 The full dataset is the **same 12 fields** imaged many times. Median fraction error of counting dark pixels: BSE 10.7,
 SE 28.4, InLens 32.1 pp. BSE by voltage: 5 kV 18.9, 10 kV 12.4, **20 kV 5.0** (same field and settings: 20 kV beats 10 kV
 in 68% of 92 pairs, only 50% for AsCast). Two different failure modes: etch grooves around carbides (AsCast) and a rough
-dark matrix (quenched specimens). **Our forest does not share that gain:** applied to all 277 BSE images (91–93 per held-out specimen; trained on 10 kV crops), its mean error is flat across voltage (5 / 10 / 20 kV: 12.1 / 11.5 / 12.7 pp). Specimen bias dominates (median signed error: AsCast −12, Q980 0h +4, Q980 9h +15 pp; predictions span 24–48 % against a true 19–62 %). Voltage helps a threshold, not this classifier; a classifier trained at higher voltage is untested.
+dark matrix (the two heat-treated Q980 specimens). **Our forest does not share that gain:** applied to all 277 BSE images (91–93 per held-out specimen; trained on 10 kV crops), its mean error is flat across voltage (5 / 10 / 20 kV: 12.1 / 11.5 / 12.7 pp). Specimen bias dominates (median signed error: AsCast −12, Q980 0h +4, Q980 9h +15 pp; predictions span 24–48 % against a true 19–62 %). Voltage helps a threshold, not this classifier; a classifier trained at higher voltage is untested.
 
 ![Exploratory physics](fig3_physics.png)
 *Figure 3 (exploratory, reference masks used to look). Left: darker tiles hold more carbide, but each image needs its own starting offset (right). Hollow markers: etch grooves (AsCast) and a dark mottled matrix (Q980 0h).*

@@ -14,4 +14,4 @@ Steps, sizes and augmentations are not adjusted after seeing the result. No test
 ## Result (17 Dec ~02:25): does NOT meet the rule
 Internal MAE **12.95** (B 13.96; limit 12.96): it meets it by 0.01. Per specimen: AsCast **21.31** (B 15.95: **+5.36**), Q980_0h 8.00 (B 10.53), Q980_9h 9.53 (B 15.41).
 It fails the criterion "no specimen worse than +2". 596 s, 0.61 GB of GPU. It is not repeated with other seeds. The pattern coincides with that of the filter by objects:
-the methods that look at shape fix the quenched ones (matrix with specks) and worsen AsCast (mid-gray carbides and grooves).
+the methods that look at shape fix the heat-treated (Q980) ones (matrix with specks) and worsen AsCast (mid-gray carbides and grooves).

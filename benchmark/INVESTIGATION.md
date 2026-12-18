@@ -19,7 +19,7 @@ pp = percentage points of error in the amount of carbide. "In the program" = it 
 - **Detector:** BSE 10.7 · SE 28.4 · InLens 32.1 pp. BSE sees the composition; the others, mostly the shape of the surface.
 - **Voltage (BSE):** 5 kV 18.9 · 10 kV 12.4 · 20 kV 5.0 pp. In the same zone, 20 kV beats 5 kV in 88 % of the cases and
   10 kV in 68 % (in AsCast, 50 %). The explanation (less weight of the etched surface) is an assumption.
-- **Two failures:** AsCast has black grooves from the etch around the carbide; the quenched ones, a rough and dark background
+- **Two failures:** AsCast has black grooves from the etch around the carbide; the heat-treated (Q980) ones, a rough and dark background
   where the carbide is distinguished by being smooth.
 - **Offset:** within a photo, darker = more carbide; what changes from photo to photo is where to start counting from.
 - **Without seeing the answer:** the photos with two well-separated tones err less.

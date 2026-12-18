@@ -91,5 +91,5 @@ Accepting by that fact alone (removing Nital) gives 11.73 pp, better than any im
 
 ## Object filter (17 Dec ~01:15, O1, internal): idea born from looking at the images
 Removing from the predicted mask what is thin (opening r=3) and what is small (<1000 px): internal MAE 13.96 -> 11.67 (4 seeds: -2.15 to -2.35); 3 -> 8 regions within 5 pp.
-Bias of the quenched ones almost disappears (9 h: +15.4 -> +7.4); AsCast worsens +2.0 to +2.3 (it underpredicts more). It does NOT pass the rule written beforehand (AsCast > +2 in the 12345).
+Bias of the heat-treated (Q980) ones almost disappears (9 h: +15.4 -> +7.4); AsCast worsens +2.0 to +2.3 (it underpredicts more). It does NOT pass the rule written beforehand (AsCast > +2 in the 12345).
 Not evaluated in the held-out evaluation. Delivered method: B.

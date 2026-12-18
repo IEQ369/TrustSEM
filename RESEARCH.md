@@ -55,7 +55,7 @@ Colours: green = kept as a result (confirmatory or exploratory), red = worse or 
 | Idea | Result | Verdict | Source |
 |---|---|---|---|
 | Forest B on 14 rank-normalised features | held-out 11.82 vs 14.26; follows the training specimen's level (spread 0.2 internal, 0.51 held-out); a constant between 23.5 and 40 % ties it | [C] delivered, weak transfer | `PROTOCOL-CONFIRMATION.md` |
-| Shape-aware fixes (O1 object filter, U-Net) | helped quenched specimens, hurt AsCast | [E] mixed; one reading (not tested) is that it follows the sign of B's bias in each specimen | `PROTOCOL-OBJECTS.md`, `-UNET.md` |
+| Shape-aware fixes (O1 object filter, U-Net) | helped the heat-treated (Q980) specimens, hurt AsCast | [E] mixed; one reading (not tested) is that it follows the sign of B's bias in each specimen | `PROTOCOL-OBJECTS.md`, `-UNET.md` |
 | N1: threshold at the midpoint of the two grey modes | 4.85 internal (4.20 without 2 fallback rows); 9.80 vs B 12.13 on 277; 7.79 vs 17.84 (constant) on tiles; 17.8 at 5 kV | [E] promising | `PROTOCOL-N1-CONFIRMATION.md` |
 | N6c, phase-anchored forest | 10.59 internal, 12.92 on 277 | [R] copies training level again | `agentes-17dic/RESULTADO_mimo.md` |
 | Fine-tuned MicroNet U-Net | 8.12 (3 seeds), AsCast Nital −45 pp every seed | [E] promising, internal only | `agentes-17dic/RESULTADO_sonnet_fable.md` |

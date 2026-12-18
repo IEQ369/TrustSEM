@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-This license covers the code and documents written by the team in this
-repository. It does not cover third-party material: the HCCI SEM dataset
-(Bachmann, Stiefel, Müller and Mücklich, Zenodo 10.5281/zenodo.21931379) is
-distributed under CC BY 4.0, and the challenge starter code
-(DL4EM/michack3-reliable-sem) under its own MIT license.
