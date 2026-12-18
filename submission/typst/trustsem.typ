@@ -6,7 +6,7 @@
 #let rust = rgb("#A33D2D")
 #let repo = "https://github.com/IEQ369/TrustSEM"
 
-#set document(title: "TrustSEM: Is Another Image Worth Taking?", author: ("Erika Chino", "Isai Espinoza", "Saul Cordova"))
+#set document(title: "TrustSEM: Is Another Image Worth Taking?", author: ("Erika Chino", "Isai Espinoza", "Saul Cordova", "Willy Menacho"))
 #set page(paper: "a4", margin: (x: 1.5cm, top: 1.35cm, bottom: 1.45cm),
   footer: context [#set text(6.8pt, fill: grey, font: "Liberation Sans")
     #grid(columns: (1fr, auto), [TrustSEM · Microscopy Hackathon 3 · challenge 3.19 · code and full research trail: #link(repo)[github.com/IEQ369/TrustSEM]], counter(page).display("1 / 1", both: true))])
@@ -27,10 +27,8 @@
   #align(center)[
     #text(font: "Liberation Sans", size: 16pt, weight: "bold", hyphenate: false)[TrustSEM: Is Another Image Worth Taking?]
     #v(-0.15em)
-    #text(size: 10.5pt)[Erika Chino#super[1], Isai Espinoza#super[1], Saul Cordova#super[1]]
-    #v(-0.4em)
-    #text(size: 8.6pt)[Supervising researcher: Willy Menacho#super[2]]
-    #v(-0.05em)
+    #text(size: 10.5pt)[Erika Chino#super[1], Isai Espinoza#super[1], Saul Cordova#super[1], Willy Menacho#super[2]]
+    #v(-0.2em)
     #set par(justify: false, leading: 0.45em)
     #text(size: 7.8pt, style: "italic", fill: graphite)[#super[1] Universidad Mayor de San Simón (UMSS), Cochabamba, Bolivia. \
     #super[2] Institut de Ciència de Materials de Barcelona (ICMAB-CSIC), Campus UAB, 08193 Bellaterra, Spain. \
