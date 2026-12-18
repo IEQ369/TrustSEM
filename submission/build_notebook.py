@@ -717,7 +717,7 @@ print(f"\nC. N1 with abstention instead of the fallback: accepts {accepted.sum()
       f"{int(np.sum(n_low[accepted] > tol))} of {accepted.sum()} accepted answers off by more than 5 pp")
 
 # --- D. Forest (delivered) against N1 on 114 tiles outside the central crop (protocol written before the run, run once).
-print(f"\nD. {len(tiles)} unseen tiles, {len({(r["specimen"], r["kind"], r["etching"]) for r in tiles})} fields")
+print(f"\nD. {len(tiles)} unseen tiles, {len({(r['specimen'], r['kind'], r['etching']) for r in tiles})} fields")
 print(f"   {'specimen':10s} {'tiles':>6s} {'training mean':>14s} {'forest':>8s} {'N1':>8s} {'N1 better in':>14s}")
 for s in SPECIMENS:
     t = [r for r in tiles if r["specimen"] == s]
